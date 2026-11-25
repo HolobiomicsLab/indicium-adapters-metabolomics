@@ -3,6 +3,7 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sepio: <http://purl.obolibrary.org/obo/SEPIO_> .
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
@@ -73,14 +74,23 @@ msa:ObservationShape
         sh:maxCount 1 ;
         sh:hasValue "observed"
     ] ;
-    # One rdf:JSON literal per measurement (several per observation).
+    sh:property [
+        sh:path sepio:0000427 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class asb:Claim
+    ] ;
+    # Measurement payloads are opaque rdf:JSON literals. SHACL deliberately
+    # does not inspect their status/value pairs; the Python model enforces them.
     sh:property [
         sh:path msa:measurement ;
         sh:datatype rdf:JSON
     ] ;
     sh:property [
         sh:path msa:dependsOn ;
-        sh:nodeKind sh:IRI
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Observation
     ] ;
     sh:property [
         sh:path msa:probeStrength ;
@@ -194,6 +204,46 @@ msa:InterpretationShape
         sh:path msa:superseded ;
         sh:maxCount 1 ;
         sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path prov:wasRevisionOf ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Interpretation
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Every cited observation or interpretation must concern the interpretation's claim." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX sepio: <http://purl.obolibrary.org/obo/SEPIO_>
+            SELECT $this ?evidence
+            WHERE {
+                $this msa:aboutClaim ?claim ;
+                      msa:citesEvidence ?evidence .
+                FILTER NOT EXISTS {
+                    { ?evidence a msa:Observation ; sepio:0000427 ?claim . }
+                    UNION
+                    { ?evidence a msa:Interpretation ; msa:aboutClaim ?claim . }
+                }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A revision must be a different interpretation concerning the same claim." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this ?previous
+            WHERE {
+                $this msa:aboutClaim ?claim ;
+                      prov:wasRevisionOf ?previous .
+                FILTER (
+                    $this = ?previous ||
+                    NOT EXISTS { ?previous msa:aboutClaim ?claim . }
+                )
+            }
+        """
     ] .
 
 msa:DecisionShape
@@ -216,10 +266,30 @@ msa:DecisionShape
         sh:class msa:Interpretation
     ] ;
     sh:property [
+        sh:path msa:aboutClaim ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class asb:Claim
+    ] ;
+    sh:property [
         sh:path prov:wasAttributedTo ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:nodeKind sh:IRI
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Every interpretation cited by a decision must concern the decision's claim." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?interpretation
+            WHERE {
+                $this msa:aboutClaim ?claim ;
+                      msa:citesEvidence ?interpretation .
+                FILTER NOT EXISTS { ?interpretation msa:aboutClaim ?claim . }
+            }
+        """
     ] .
 
 # Plain-SHACL conditional: claims outside this adapter's level qualifier take

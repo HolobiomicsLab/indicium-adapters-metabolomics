@@ -1,8 +1,7 @@
 """Adapter vocabulary and SHACL shapes for auditable MS annotation curation.
 
-The bundled shapes use plain SHACL constraints, including class constraints on
-cross-node evidence citations, so :func:`indicium.validate_graph` evaluates the
-full contract without pySHACL ``advanced=True`` or SPARQL mode.
+The bundled shapes combine structural SHACL constraints with SPARQL constraints
+for cross-node claim consistency. :func:`indicium.validate_graph` evaluates both.
 """
 from __future__ import annotations
 

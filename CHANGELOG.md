@@ -27,18 +27,25 @@ All notable changes to this project will be documented in this file.
 - CI now tests Python 3.11, the declared floor, as well as 3.12 and 3.13; the
   classifiers list the same three versions and ruff targets py311.
 
-## [0.9.0] — 2026-11-25
+## [0.9.0] — Unreleased
 
 ### Added
 - **`MsAnnotationAdapter`** with a closed vocabulary for annotation levels,
   evidence levels, nuanced verdicts, evidence directions, actor kinds,
   epistemic statuses and curation decisions.
-- Plain SHACL shapes for observations, interpretations and decisions, including
+- SHACL shapes for observations, interpretations and decisions, including
   typed non-dangling evidence citations, tool-only observations, required
   reasons for non-computed observations and valid MS annotation-level claims.
   New qualifiers `has_molecular_formula`, `has_ion_form`, `ms_annotation_level`;
   curated candidates reuse `identifies` (metabolomics) and `has_chemical_class`
   (emi), so qualifier sets stay disjoint across the four adapters.
+
+### Fixed
+- Observation claim links and evidence dependencies now require typed nodes in
+  the graph. SPARQL constraints reject cross-claim citations, self/cross-claim
+  interpretation revisions, and decisions that omit or disagree on their claim.
+- Measurement JSON remains opaque to SHACL; the Python model owns status/value
+  consistency such as computed values being present and unavailable values absent.
 
 ## [0.8.0] — 2026-07-10
 

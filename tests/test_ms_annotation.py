@@ -19,6 +19,7 @@ from indicium_adapters_metabolomics.ms_annotation import (
 
 ASB = rdflib.Namespace(ASB_BASE)
 PROV = rdflib.Namespace("http://www.w3.org/ns/prov#")
+SEPIO = rdflib.Namespace("http://purl.obolibrary.org/obo/SEPIO_")
 EX = rdflib.Namespace("https://example.org/")
 
 
@@ -42,6 +43,7 @@ def _valid_graph() -> rdflib.Graph:
     graph.add((EX.observation, PROV.wasGeneratedBy, EX.probe_activity))
     graph.add((EX.observation, MSA.actorKind, rdflib.Literal("tool")))
     graph.add((EX.observation, MSA.epistemicStatus, rdflib.Literal("observed")))
+    graph.add((EX.observation, SEPIO["0000427"], EX.claim))
 
     graph.add((EX.interpretation, rdflib.RDF.type, MSA.Interpretation))
     graph.add((EX.interpretation, MSA.evidenceLevel, rdflib.Literal("signal")))
@@ -56,6 +58,7 @@ def _valid_graph() -> rdflib.Graph:
 
     graph.add((EX.decision, rdflib.RDF.type, MSA.Decision))
     graph.add((EX.decision, MSA.decision, rdflib.Literal("proceed")))
+    graph.add((EX.decision, MSA.aboutClaim, EX.claim))
     graph.add((EX.decision, MSA.citesEvidence, EX.interpretation))
     graph.add((EX.decision, PROV.wasAttributedTo, EX.agent))
     return graph
@@ -63,6 +66,34 @@ def _valid_graph() -> rdflib.Graph:
 
 def _conforms(graph: rdflib.Graph) -> tuple[bool, str]:
     return validate_graph(graph, extra_shapes=MsAnnotationAdapter().shacl_shapes())
+
+
+def _copy_interpretation(
+    graph: rdflib.Graph,
+    node: rdflib.URIRef,
+    claim: rdflib.URIRef,
+    citation: rdflib.URIRef,
+) -> None:
+    for predicate, value in graph.predicate_objects(EX.interpretation):
+        if predicate not in {MSA.aboutClaim, MSA.citesEvidence, PROV.wasRevisionOf}:
+            graph.add((node, predicate, value))
+    graph.add((node, MSA.aboutClaim, claim))
+    graph.add((node, MSA.citesEvidence, citation))
+
+
+def _add_second_claim_chain(graph: rdflib.Graph) -> None:
+    for predicate, value in graph.predicate_objects(EX.claim):
+        graph.add((EX.other_claim, predicate, value))
+    for predicate, value in graph.predicate_objects(EX.observation):
+        if predicate not in {SEPIO["0000427"], MSA.dependsOn}:
+            graph.add((EX.other_observation, predicate, value))
+    graph.add((EX.other_observation, SEPIO["0000427"], EX.other_claim))
+    _copy_interpretation(
+        graph,
+        EX.other_interpretation,
+        EX.other_claim,
+        EX.other_observation,
+    )
 
 
 def test_satisfies_protocols():
@@ -146,6 +177,115 @@ def test_shapes_accept_several_measurements_per_observation():
         )
     conforms, report = _conforms(graph)
     assert conforms, report
+
+
+def test_shapes_leave_measurement_status_value_semantics_to_python_model():
+    graph = _valid_graph()
+    for payload in (
+        '{"name":"signal_to_noise","status":"computed","value":null}',
+        '{"name":"blank_ratio","status":"not_observed","value":42}',
+    ):
+        graph.add(
+            (
+                EX.observation,
+                MSA.measurement,
+                rdflib.Literal(payload, datatype=rdflib.RDF.JSON),
+            )
+        )
+    conforms, report = _conforms(graph)
+    assert conforms, report
+
+
+def test_shapes_reject_observation_without_exactly_one_claim():
+    graph = _valid_graph()
+    graph.remove((EX.observation, SEPIO["0000427"], EX.claim))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+    graph.add((EX.observation, SEPIO["0000427"], EX.claim))
+    graph.add((EX.observation, SEPIO["0000427"], EX.other_claim))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+
+def test_shapes_reject_observation_link_to_non_claim():
+    graph = _valid_graph()
+    graph.set((EX.observation, SEPIO["0000427"], EX.not_a_claim))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+
+def test_shapes_reject_dangling_observation_dependency():
+    graph = _valid_graph()
+    graph.add((EX.observation, MSA.dependsOn, EX.missing_observation))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+    graph = _valid_graph()
+    graph.add((EX.observation, MSA.dependsOn, EX.interpretation))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+
+def test_shapes_reject_self_revision():
+    graph = _valid_graph()
+    graph.add((EX.interpretation, PROV.wasRevisionOf, EX.interpretation))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+
+def test_shapes_reject_dangling_revision():
+    graph = _valid_graph()
+    graph.add((EX.interpretation, PROV.wasRevisionOf, EX.missing_interpretation))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+
+def test_shapes_reject_cross_claim_revision():
+    graph = _valid_graph()
+    _add_second_claim_chain(graph)
+    graph.add((EX.interpretation, PROV.wasRevisionOf, EX.other_interpretation))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+
+def test_shapes_accept_same_claim_revision():
+    graph = _valid_graph()
+    _copy_interpretation(graph, EX.previous_interpretation, EX.claim, EX.observation)
+    graph.add((EX.interpretation, PROV.wasRevisionOf, EX.previous_interpretation))
+    conforms, report = _conforms(graph)
+    assert conforms, report
+
+
+def test_shapes_reject_cross_claim_observation_citation():
+    graph = _valid_graph()
+    _add_second_claim_chain(graph)
+    graph.set((EX.interpretation, MSA.citesEvidence, EX.other_observation))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+
+def test_shapes_reject_cross_claim_interpretation_citation():
+    graph = _valid_graph()
+    _add_second_claim_chain(graph)
+    graph.set((EX.interpretation, MSA.citesEvidence, EX.other_interpretation))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+
+def test_shapes_reject_decision_without_claim():
+    graph = _valid_graph()
+    graph.remove((EX.decision, MSA.aboutClaim, None))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+
+def test_shapes_reject_cross_claim_decision_citation():
+    graph = _valid_graph()
+    _add_second_claim_chain(graph)
+    graph.set((EX.decision, MSA.citesEvidence, EX.other_interpretation))
+    conforms, _ = _conforms(graph)
+    assert not conforms
 
 
 def test_shapes_reject_interpretation_without_evidence():
