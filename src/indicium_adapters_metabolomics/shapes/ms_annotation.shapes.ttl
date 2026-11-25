@@ -1,0 +1,249 @@
+@prefix asb:  <https://w3id.org/asb#> .
+@prefix msa:  <https://w3id.org/asb/msa#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Vocabulary classes. A Verdict is an Interpretation carrying the terminal
+# overall assessment. SHACL reads rdfs:subClassOf from the DATA graph, not from
+# this shapes graph: producers type a verdict node as both msa:Verdict and
+# msa:Interpretation so the Interpretation shape targets it.
+msa:Observation a rdfs:Class .
+msa:Interpretation a rdfs:Class .
+msa:Decision a rdfs:Class .
+msa:Verdict a rdfs:Class ;
+    rdfs:subClassOf msa:Interpretation .
+
+# Vocabulary properties used by the curation register.
+msa:evidenceLevel a rdf:Property .
+msa:direction a rdf:Property .
+msa:verdict a rdf:Property .
+msa:decision a rdf:Property .
+msa:confidenceLabel a rdf:Property .
+msa:confidenceValue a rdf:Property .
+msa:citesEvidence a rdf:Property .
+msa:dependsOn a rdf:Property .
+msa:actorKind a rdf:Property .
+msa:epistemicStatus a rdf:Property .
+msa:measurement a rdf:Property .
+msa:expectationTrue a rdf:Property .
+msa:expectationDecoy a rdf:Property .
+msa:probeStrength a rdf:Property .
+msa:candidateRank a rdf:Property .
+msa:leakageNote a rdf:Property .
+msa:rationale a rdf:Property .
+msa:aboutClaim a rdf:Property .
+msa:notComputedReason a rdf:Property .
+msa:annotationId a rdf:Property .
+msa:superseded a rdf:Property .
+
+msa:ObservationShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Observation ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:evidenceLevel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "signal" "ion" "formula" "class" "structure" "sota" "context" "overall" )
+    ] ;
+    sh:property [
+        sh:path msa:direction ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "supports" "disputes" "inconclusive" "not_computed" )
+    ] ;
+    sh:property [
+        sh:path prov:wasGeneratedBy ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ;
+    sh:property [
+        sh:path msa:actorKind ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "tool" )
+    ] ;
+    sh:property [
+        sh:path msa:epistemicStatus ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:hasValue "observed"
+    ] ;
+    # One rdf:JSON literal per measurement (several per observation).
+    sh:property [
+        sh:path msa:measurement ;
+        sh:datatype rdf:JSON
+    ] ;
+    sh:property [
+        sh:path msa:dependsOn ;
+        sh:nodeKind sh:IRI
+    ] ;
+    sh:property [
+        sh:path msa:probeStrength ;
+        sh:maxCount 1 ;
+        sh:or (
+            [ sh:datatype xsd:decimal ]
+            [ sh:in ( "uncalibrated" ) ]
+        )
+    ] ;
+    sh:property [
+        sh:path msa:leakageNote ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:notComputedReason ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:or (
+        [ sh:not [
+            sh:property [
+                sh:path msa:direction ;
+                sh:hasValue "not_computed"
+            ]
+        ] ]
+        [ sh:property [
+            sh:path msa:notComputedReason ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string
+        ] ]
+    ) .
+
+msa:InterpretationShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Interpretation ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:evidenceLevel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "signal" "ion" "formula" "class" "structure" "sota" "context" "overall" )
+    ] ;
+    sh:property [
+        sh:path msa:verdict ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "confirmed" "plausible" "contradicted" "undecidable" "not_computed" )
+    ] ;
+    sh:property [
+        sh:path msa:confidenceLabel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "high" "moderate" "low" "none" )
+    ] ;
+    sh:property [
+        sh:path msa:confidenceValue ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1
+    ] ;
+    sh:property [
+        sh:path msa:rationale ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:aboutClaim ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class asb:Claim
+    ] ;
+    sh:property [
+        sh:path prov:wasAttributedTo ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ;
+    sh:property [
+        sh:path msa:actorKind ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "agent" "human" )
+    ] ;
+    sh:property [
+        sh:path msa:epistemicStatus ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:hasValue "inferred"
+    ] ;
+    sh:property [
+        sh:path msa:citesEvidence ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:or (
+            [ sh:class msa:Observation ]
+            [ sh:class msa:Interpretation ]
+        )
+    ] ;
+    sh:property [
+        sh:path msa:candidateRank ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1
+    ] ;
+    sh:property [
+        sh:path msa:superseded ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] .
+
+msa:DecisionShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Decision ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:decision ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "proceed" "next_candidate" "stop_confirmed" "stop_undecidable"
+            "stop_contradicted"
+        )
+    ] ;
+    sh:property [
+        sh:path msa:citesEvidence ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Interpretation
+    ] ;
+    sh:property [
+        sh:path prov:wasAttributedTo ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] .
+
+# Plain-SHACL conditional: claims outside this adapter's level qualifier take
+# the first branch; ms_annotation_level claims must take the enumerated branch.
+msa:AnnotationLevelClaimShape
+    a sh:NodeShape ;
+    sh:targetClass asb:Claim ;
+    sh:severity sh:Violation ;
+    sh:or (
+        [ sh:not [
+            sh:property [
+                sh:path asb:domainQualifier ;
+                sh:hasValue "ms_annotation_level"
+            ]
+        ] ]
+        [ sh:property [
+            sh:path asb:object ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:in ( "1" "2a" "2b" "3" "4" "5" "undecidable" )
+        ] ]
+    ) ;
+    sh:property [
+        sh:path msa:annotationId ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] .

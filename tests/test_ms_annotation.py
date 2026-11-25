@@ -1,0 +1,183 @@
+"""Tests for the curated mass-spectrometry annotation adapter."""
+from __future__ import annotations
+
+import rdflib
+from indicium import ASB_BASE, validate_graph
+from indicium_adapters import DomainAdapter, SHACLProvider
+
+from indicium_adapters_metabolomics.ms_annotation import (
+    ACTOR_KINDS,
+    ANNOTATION_LEVELS,
+    DECISIONS,
+    DIRECTIONS,
+    EPISTEMIC_STATUSES,
+    EVIDENCE_LEVELS,
+    MSA,
+    VERDICTS,
+    MsAnnotationAdapter,
+)
+
+ASB = rdflib.Namespace(ASB_BASE)
+PROV = rdflib.Namespace("http://www.w3.org/ns/prov#")
+EX = rdflib.Namespace("https://example.org/")
+
+
+def _valid_graph() -> rdflib.Graph:
+    graph = rdflib.Graph()
+    graph.bind("asb", ASB)
+    graph.bind("msa", MSA)
+    graph.bind("prov", PROV)
+
+    graph.add((EX.claim, rdflib.RDF.type, ASB.Claim))
+    graph.add((EX.claim, ASB.subject, rdflib.Literal("feature-1")))
+    graph.add((EX.claim, ASB.object, rdflib.Literal("2a")))
+    graph.add((EX.claim, ASB.context, rdflib.Literal("run-1")))
+    graph.add((EX.claim, ASB.relation, rdflib.Literal("has annotation level")))
+    graph.add((EX.claim, ASB.domainQualifier, rdflib.Literal("ms_annotation_level")))
+    graph.add((EX.claim, MSA.annotationId, rdflib.Literal("annotation-1")))
+
+    graph.add((EX.observation, rdflib.RDF.type, MSA.Observation))
+    graph.add((EX.observation, MSA.evidenceLevel, rdflib.Literal("signal")))
+    graph.add((EX.observation, MSA.direction, rdflib.Literal("supports")))
+    graph.add((EX.observation, PROV.wasGeneratedBy, EX.probe_activity))
+    graph.add((EX.observation, MSA.actorKind, rdflib.Literal("tool")))
+    graph.add((EX.observation, MSA.epistemicStatus, rdflib.Literal("observed")))
+
+    graph.add((EX.interpretation, rdflib.RDF.type, MSA.Interpretation))
+    graph.add((EX.interpretation, MSA.evidenceLevel, rdflib.Literal("signal")))
+    graph.add((EX.interpretation, MSA.verdict, rdflib.Literal("confirmed")))
+    graph.add((EX.interpretation, MSA.confidenceLabel, rdflib.Literal("high")))
+    graph.add((EX.interpretation, MSA.rationale, rdflib.Literal("Signal is clean.")))
+    graph.add((EX.interpretation, MSA.aboutClaim, EX.claim))
+    graph.add((EX.interpretation, PROV.wasAttributedTo, EX.agent))
+    graph.add((EX.interpretation, MSA.actorKind, rdflib.Literal("agent")))
+    graph.add((EX.interpretation, MSA.epistemicStatus, rdflib.Literal("inferred")))
+    graph.add((EX.interpretation, MSA.citesEvidence, EX.observation))
+
+    graph.add((EX.decision, rdflib.RDF.type, MSA.Decision))
+    graph.add((EX.decision, MSA.decision, rdflib.Literal("proceed")))
+    graph.add((EX.decision, MSA.citesEvidence, EX.interpretation))
+    graph.add((EX.decision, PROV.wasAttributedTo, EX.agent))
+    return graph
+
+
+def _conforms(graph: rdflib.Graph) -> tuple[bool, str]:
+    return validate_graph(graph, extra_shapes=MsAnnotationAdapter().shacl_shapes())
+
+
+def test_satisfies_protocols():
+    adapter = MsAnnotationAdapter()
+    assert isinstance(adapter, DomainAdapter)
+    assert isinstance(adapter, SHACLProvider)
+
+
+def test_domain_id_and_api():
+    adapter = MsAnnotationAdapter()
+    assert adapter.domain_id == "ms_annotation"
+    assert adapter.api_version == 1
+    assert adapter.primary_domain == "metabolomics"
+
+
+def test_vocabulary_constants():
+    assert ANNOTATION_LEVELS == frozenset({"1", "2a", "2b", "3", "4", "5", "undecidable"})
+    assert EVIDENCE_LEVELS == frozenset(
+        {"signal", "ion", "formula", "class", "structure", "sota", "context", "overall"}
+    )
+    assert VERDICTS == frozenset(
+        {"confirmed", "plausible", "contradicted", "undecidable", "not_computed"}
+    )
+    assert DIRECTIONS == frozenset(
+        {"supports", "disputes", "inconclusive", "not_computed"}
+    )
+    assert ACTOR_KINDS == frozenset({"human", "agent", "tool", "unknown"})
+    assert EPISTEMIC_STATUSES == frozenset({"observed", "inferred", "proposed", "asserted"})
+    assert DECISIONS == frozenset(
+        {"proceed", "next_candidate", "stop_confirmed", "stop_undecidable", "stop_contradicted"}
+    )
+    assert MsAnnotationAdapter.qualifiers == frozenset(
+        {"has_molecular_formula", "has_ion_form", "ms_annotation_level"}
+    )
+
+
+def test_qualifiers_disjoint_from_sibling_adapters():
+    from indicium_adapters_metabolomics import EMIAdapter, MetaboKGAdapter, MetabolomicsAdapter
+
+    for sibling in (MetabolomicsAdapter(), MetaboKGAdapter(), EMIAdapter()):
+        assert not (MsAnnotationAdapter.qualifiers & sibling.qualifiers), sibling.domain_id
+
+
+def test_composes_with_sibling_adapters():
+    from indicium_adapters import compose_adapters
+
+    from indicium_adapters_metabolomics import EMIAdapter, MetaboKGAdapter, MetabolomicsAdapter
+
+    composite = compose_adapters(
+        [MetabolomicsAdapter(), MetaboKGAdapter(), EMIAdapter(), MsAnnotationAdapter()]
+    )
+    assert composite.domain_id == "metabolomics+metabokg+emi+ms_annotation"
+    assert {"identifies", "has_chemical_class", "ms_annotation_level"} <= composite.qualifiers
+
+
+def test_enrich_annotation_level_valid_and_invalid():
+    valid = MsAnnotationAdapter().enrich_claim(
+        {"qualifier": "ms_annotation_level", "object": "2a", "ontology_terms": {}}
+    )
+    invalid = MsAnnotationAdapter().enrich_claim(
+        {"qualifier": "ms_annotation_level", "object": "level_9", "ontology_terms": {}}
+    )
+    assert valid["enum_valid"] is True
+    assert invalid["enum_valid"] is False
+
+
+def test_shapes_accept_minimal_valid_graph():
+    conforms, report = _conforms(_valid_graph())
+    assert conforms, report
+
+
+def test_shapes_accept_several_measurements_per_observation():
+    graph = _valid_graph()
+    for name in ("signal_to_noise", "blank_ratio"):
+        graph.add(
+            (
+                EX.observation,
+                MSA.measurement,
+                rdflib.Literal(f'{{"name": "{name}"}}', datatype=rdflib.RDF.JSON),
+            )
+        )
+    conforms, report = _conforms(graph)
+    assert conforms, report
+
+
+def test_shapes_reject_interpretation_without_evidence():
+    graph = _valid_graph()
+    graph.remove((EX.interpretation, MSA.citesEvidence, None))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+
+def test_shapes_reject_dangling_citation():
+    graph = _valid_graph()
+    graph.set((EX.interpretation, MSA.citesEvidence, EX.missing_evidence))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+
+def test_shapes_reject_not_computed_without_reason():
+    graph = _valid_graph()
+    graph.set((EX.observation, MSA.direction, rdflib.Literal("not_computed")))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+
+def test_shapes_reject_agent_observation():
+    graph = _valid_graph()
+    graph.set((EX.observation, MSA.actorKind, rdflib.Literal("agent")))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+
+def test_shapes_reject_bad_annotation_level():
+    graph = _valid_graph()
+    graph.set((EX.claim, ASB.object, rdflib.Literal("level_9")))
+    conforms, _ = _conforms(graph)
+    assert not conforms

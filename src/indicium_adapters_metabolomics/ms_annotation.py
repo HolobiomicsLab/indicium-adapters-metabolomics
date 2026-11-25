@@ -1,0 +1,88 @@
+"""Adapter vocabulary and SHACL shapes for auditable MS annotation curation.
+
+The bundled shapes use plain SHACL constraints, including class constraints on
+cross-node evidence citations, so :func:`indicium.validate_graph` evaluates the
+full contract without pySHACL ``advanced=True`` or SPARQL mode.
+"""
+from __future__ import annotations
+
+from importlib.resources import files
+from typing import Final
+
+import rdflib
+
+MSA = rdflib.Namespace("https://w3id.org/asb/msa#")
+
+ANNOTATION_LEVELS: Final[frozenset[str]] = frozenset(
+    {"1", "2a", "2b", "3", "4", "5", "undecidable"}
+)
+EVIDENCE_LEVELS: Final[frozenset[str]] = frozenset(
+    {"signal", "ion", "formula", "class", "structure", "sota", "context", "overall"}
+)
+VERDICTS: Final[frozenset[str]] = frozenset(
+    {"confirmed", "plausible", "contradicted", "undecidable", "not_computed"}
+)
+DIRECTIONS: Final[frozenset[str]] = frozenset(
+    {"supports", "disputes", "inconclusive", "not_computed"}
+)
+ACTOR_KINDS: Final[frozenset[str]] = frozenset({"human", "agent", "tool", "unknown"})
+EPISTEMIC_STATUSES: Final[frozenset[str]] = frozenset(
+    {"observed", "inferred", "proposed", "asserted"}
+)
+DECISIONS: Final[frozenset[str]] = frozenset(
+    {"proceed", "next_candidate", "stop_confirmed", "stop_undecidable", "stop_contradicted"}
+)
+
+MS_ANNOTATION_PREFIXES: Final[dict[str, str]] = {
+    "MSA": str(MSA),
+    "ASB": "https://w3id.org/asb#",
+    "PROV": "http://www.w3.org/ns/prov#",
+    "SEPIO": "http://purl.obolibrary.org/obo/SEPIO_",
+    "ECO": "http://purl.obolibrary.org/obo/ECO_",
+    "MEM": "http://kgmemory.org/ns#",
+}
+
+
+class MsAnnotationAdapter:
+    """Domain adapter for evidence-led mass-spectrometry annotation curation."""
+
+    domain_id = "ms_annotation"
+    api_version = 1
+    primary_domain = "metabolomics"
+
+    # Only the qualifiers this adapter adds. Curated candidates reuse the sibling
+    # adapters' terms: ``identifies`` (MetabolomicsAdapter) and ``has_chemical_class``
+    # (EMIAdapter); qualifier sets stay disjoint across adapters.
+    qualifiers: frozenset[str] = frozenset(
+        {"has_molecular_formula", "has_ion_form", "ms_annotation_level"}
+    )
+    ontology_prefixes: dict[str, str] = MS_ANNOTATION_PREFIXES
+
+    def extraction_context(self) -> str:
+        return (
+            "Domain: ms_annotation (auditable mass-spectrometry annotation curation). "
+            "Extra qualifiers: has_molecular_formula, has_ion_form, ms_annotation_level "
+            "(candidates themselves use 'identifies' and 'has_chemical_class' from the "
+            "metabolomics and emi adapters). Annotation levels are 1, 2a, 2b, "
+            "3, 4, 5, or undecidable. Keep observations, interpretations, and decisions "
+            "distinct; every interpretation must cite typed evidence."
+        )
+
+    def enrich_claim(self, claim: dict) -> dict:
+        enriched = dict(claim)
+        if "ontology_terms" in claim:
+            enriched["ontology_terms"] = dict(claim["ontology_terms"])
+
+        qualifier = claim.get("qualifier", "")
+        obj = (claim.get("object") or "").strip()
+        if qualifier == "ms_annotation_level":
+            enriched["enum_valid"] = obj.lower() in ANNOTATION_LEVELS
+        return enriched
+
+    def shacl_shapes(self) -> rdflib.Graph:
+        graph = rdflib.Graph()
+        ttl = files("indicium_adapters_metabolomics.shapes").joinpath(
+            "ms_annotation.shapes.ttl"
+        )
+        graph.parse(ttl.open("rb"), format="turtle")
+        return graph

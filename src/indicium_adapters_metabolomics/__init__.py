@@ -1,8 +1,9 @@
 """indicium-adapters-metabolomics — metabolomics-domain adapters for the indicium ecosystem.
 
 Bundles MetabolomicsAdapter (base), MetaboKGAdapter (MetaboKG-flavored claims),
-and EMIAdapter (Earth Metabolome Initiative + METRIN-KG ecological claims).
-All three are exposed via the `indicium.adapters` entry-point group.
+EMIAdapter (Earth Metabolome Initiative + METRIN-KG ecological claims), and
+MsAnnotationAdapter (auditable curated MS annotations). All four are exposed
+via the `indicium.adapters` entry-point group.
 
 The `_registries` helpers (`canonical_software_name`, `is_metabolomics_tool`,
 `is_metabolomics_database`, `is_ignored_tool_name`, `accession_to_curie`) are
@@ -29,6 +30,7 @@ from indicium_adapters_metabolomics.gnps import (
 )
 from indicium_adapters_metabolomics.metabokg import MetaboKGAdapter
 from indicium_adapters_metabolomics.metabolomics import MetabolomicsAdapter
+from indicium_adapters_metabolomics.ms_annotation import MSA, MsAnnotationAdapter
 from indicium_adapters_metabolomics.mztab import parse_mztab_to_claims
 from indicium_adapters_metabolomics.redu import redu_lookup, redu_to_claims
 
@@ -37,6 +39,8 @@ __all__ = [
     "EMIAdapter",
     "MetaboKGAdapter",
     "MetabolomicsAdapter",
+    "MsAnnotationAdapter",
+    "MSA",
     "accession_to_curie",
     "canonical_software_name",
     "datasetcache_to_claims",
