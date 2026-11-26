@@ -83,5 +83,16 @@ http://www.w3.org/ns/prov#wasGeneratedBy	w3c		wasGeneratedBy		PROV-O 2013-04-30	
 http://www.w3.org/ns/prov#wasRevisionOf	w3c		wasRevisionOf		PROV-O 2013-04-30	false		2026-11-26
 https://w3id.org/asb#Claim	indicium	class	Claim	A scientific claim using the Bucur 5-slot SuperPattern.	indicium-standard 2.0.0	false		2026-11-26
 https://w3id.org/asb#domainQualifier	indicium	property	domainQualifier	Open-vocabulary qualifier contributed by a DomainAdapter (indicium-adapters).	indicium-standard 2.0.0	false		2026-11-26
-https://w3id.org/asb#object	indicium	property	object	The object slot of an indicium Claim.	indicium-standard 2.0.0	false		2026-11-26
+https://w3id.org/asb#object	indicium	property	object		indicium-standard 2.0.0	false		2026-11-26
 http://www.w3.org/ns/prov#wasAttributedTo	w3c	property	wasAttributedTo		PROV-O 2013-04-30	false		2026-11-26
+http://kgmemory.org/ns#LLMAgent	kgmemory	class	LLM Agent	A large language model, acting as an agent of memory operations.	KGmemory ontology/mem.ttl 99de45a	false		2026-11-27
+http://purl.org/dc/terms/identifier	w3c	property	identifier	An unambiguous reference to the resource within a given context.	DCMI Metadata Terms 2020-01-20	false		2026-11-27
+http://www.w3.org/ns/dcat#Dataset	w3c	class	Dataset	A collection of data, published or curated by a single agent, and available for access or download in one or more representations.	DCAT 3 2024-08-22	false		2026-11-27
+http://www.w3.org/ns/prov#generated	w3c	property	generated		PROV-O 2013-04-30	false		2026-11-27
+https://w3id.org/asb#context	indicium	property	context		indicium-standard 2.0.0	false		2026-11-27
+https://w3id.org/asb#relation	indicium	property	relation		indicium-standard 2.0.0	false		2026-11-27
+https://w3id.org/asb#subject	indicium	property	subject		indicium-standard 2.0.0	false		2026-11-27
+https://w3id.org/indicium/claim_status	indicium	property	claim_status	Lifecycle state of a Claim.	indicium-standard 2.0.0	false		2026-11-27
+https://w3id.org/indicium/eco_code	indicium	property	eco_code	ASB-subset ECO classification of this evidence line.	indicium-standard 2.0.0	false		2026-11-27
+https://w3id.org/indicium/edam_operation	indicium	property	edam_operation	EDAM operation IRI (e.g. http://edamontology.org/operation_3215).	indicium-standard 2.0.0	false		2026-11-27
+https://w3id.org/indicium/of_dataset	indicium	property	of_dataset		indicium-standard 2.0.0	false		2026-11-27
