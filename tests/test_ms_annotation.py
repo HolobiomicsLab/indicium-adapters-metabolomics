@@ -11,6 +11,7 @@ from indicium_adapters_metabolomics.ms_annotation import (
     DECISIONS,
     DIRECTIONS,
     EPISTEMIC_STATUSES,
+    EVIDENCE_KINDS,
     EVIDENCE_LEVELS,
     EVIDENCE_ROLES,
     MSA,
@@ -117,11 +118,19 @@ def test_vocabulary_constants():
         {"signal", "ion", "formula", "class", "structure", "sota", "context", "overall"}
     )
     assert VERDICTS == frozenset(
-        {"confirmed", "plausible", "contradicted", "undecidable", "not_computed"}
+        {
+            "confirmed",
+            "plausible",
+            "undecidable",
+            "disfavoured",
+            "contradicted",
+            "not_computed",
+        }
     )
     assert DIRECTIONS == frozenset(
-        {"supports", "disputes", "inconclusive", "not_computed"}
+        {"supports", "disputes", "disfavours", "inconclusive", "not_computed"}
     )
+    assert EVIDENCE_KINDS == frozenset({"standalone", "comparative"})
     assert EVIDENCE_ROLES == frozenset({"data", "prior"})
     assert ACTOR_KINDS == frozenset({"human", "agent", "tool", "unknown"})
     assert EPISTEMIC_STATUSES == frozenset({"observed", "inferred", "proposed", "asserted"})
@@ -376,3 +385,172 @@ def test_shapes_reject_bad_annotation_level():
     graph.set((EX.claim, ASB.object, rdflib.Literal("level_9")))
     conforms, _ = _conforms(graph)
     assert not conforms
+
+
+def test_disfavoured_verdict_and_disfavours_direction_validate():
+    graph = _valid_graph()
+    graph.set((EX.observation, MSA.direction, rdflib.Literal("disfavours")))
+    graph.add(
+        (
+            EX.observation,
+            MSA.evidenceKind,
+            rdflib.Literal("comparative", datatype=rdflib.XSD.string),
+        )
+    )
+    graph.set((EX.interpretation, MSA.verdict, rdflib.Literal("disfavoured")))
+    conforms, report = _conforms(graph)
+    assert conforms, report
+
+
+def test_disputes_requires_standalone_kind():
+    graph = _valid_graph()
+    graph.set((EX.observation, MSA.direction, rdflib.Literal("disputes")))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+    graph.add(
+        (
+            EX.observation,
+            MSA.evidenceKind,
+            rdflib.Literal("comparative", datatype=rdflib.XSD.string),
+        )
+    )
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+    graph.set(
+        (
+            EX.observation,
+            MSA.evidenceKind,
+            rdflib.Literal("standalone", datatype=rdflib.XSD.string),
+        )
+    )
+    conforms, report = _conforms(graph)
+    assert conforms, report
+
+
+def test_disfavours_requires_comparative_kind():
+    graph = _valid_graph()
+    graph.set((EX.observation, MSA.direction, rdflib.Literal("disfavours")))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+    graph.add(
+        (
+            EX.observation,
+            MSA.evidenceKind,
+            rdflib.Literal("standalone", datatype=rdflib.XSD.string),
+        )
+    )
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+    graph.set(
+        (
+            EX.observation,
+            MSA.evidenceKind,
+            rdflib.Literal("comparative", datatype=rdflib.XSD.string),
+        )
+    )
+    graph.set((EX.interpretation, MSA.verdict, rdflib.Literal("disfavoured")))
+    conforms, report = _conforms(graph)
+    assert conforms, report
+
+
+def test_contradicted_needs_a_cited_disputing_observation():
+    graph = _valid_graph()
+    graph.set((EX.interpretation, MSA.verdict, rdflib.Literal("contradicted")))
+    conforms, report = _conforms(graph)
+    assert not conforms
+    assert "cited observation with direction disputes" in report
+
+    graph.set((EX.observation, MSA.direction, rdflib.Literal("disputes")))
+    graph.add(
+        (
+            EX.observation,
+            MSA.evidenceKind,
+            rdflib.Literal("standalone", datatype=rdflib.XSD.string),
+        )
+    )
+    conforms, report = _conforms(graph)
+    assert conforms, report
+
+
+def test_disfavoured_needs_a_cited_disfavouring_or_disputing_observation():
+    graph = _valid_graph()
+    graph.set((EX.interpretation, MSA.verdict, rdflib.Literal("disfavoured")))
+    conforms, report = _conforms(graph)
+    assert not conforms
+    assert "cited observation with direction disfavours or disputes" in report
+
+    graph.set((EX.observation, MSA.direction, rdflib.Literal("disfavours")))
+    graph.add(
+        (
+            EX.observation,
+            MSA.evidenceKind,
+            rdflib.Literal("comparative", datatype=rdflib.XSD.string),
+        )
+    )
+    conforms, report = _conforms(graph)
+    assert conforms, report
+
+
+def test_overall_contradicted_needs_a_contradicted_level_interpretation():
+    graph = _valid_graph()
+    _copy_interpretation(
+        graph,
+        EX.overall_interpretation,
+        EX.claim,
+        EX.interpretation,
+    )
+    graph.set((EX.overall_interpretation, MSA.evidenceLevel, rdflib.Literal("overall")))
+    graph.set((EX.overall_interpretation, MSA.verdict, rdflib.Literal("contradicted")))
+    conforms, report = _conforms(graph)
+    assert not conforms
+    assert "cited contradicted level interpretation" in report
+
+    graph.set((EX.observation, MSA.direction, rdflib.Literal("disputes")))
+    graph.add(
+        (
+            EX.observation,
+            MSA.evidenceKind,
+            rdflib.Literal("standalone", datatype=rdflib.XSD.string),
+        )
+    )
+    graph.set((EX.interpretation, MSA.verdict, rdflib.Literal("contradicted")))
+    conforms, report = _conforms(graph)
+    assert conforms, report
+
+
+def test_overall_disfavoured_needs_a_disfavoured_or_contradicted_level_interpretation():
+    graph = _valid_graph()
+    _copy_interpretation(
+        graph,
+        EX.overall_interpretation,
+        EX.claim,
+        EX.interpretation,
+    )
+    graph.set((EX.overall_interpretation, MSA.evidenceLevel, rdflib.Literal("overall")))
+    graph.set((EX.overall_interpretation, MSA.verdict, rdflib.Literal("disfavoured")))
+    conforms, report = _conforms(graph)
+    assert not conforms
+    assert "cited disfavoured or contradicted level interpretation" in report
+
+    graph.set((EX.observation, MSA.direction, rdflib.Literal("disfavours")))
+    graph.add(
+        (
+            EX.observation,
+            MSA.evidenceKind,
+            rdflib.Literal("comparative", datatype=rdflib.XSD.string),
+        )
+    )
+    graph.set((EX.interpretation, MSA.verdict, rdflib.Literal("disfavoured")))
+    conforms, report = _conforms(graph)
+    assert conforms, report
+
+
+def test_graph_without_evidence_kind_still_validates():
+    graph = _valid_graph()
+    assert not list(graph.objects(None, MSA.evidenceKind))
+    conforms, report = _conforms(graph)
+    assert conforms, report

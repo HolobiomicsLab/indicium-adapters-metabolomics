@@ -27,6 +27,12 @@ All notable changes to this project will be documented in this file.
 - CI now tests Python 3.11, the declared floor, as well as 3.12 and 3.13; the
   classifiers list the same three versions and ruff targets py311.
 
+## [0.11.0] — Unreleased
+
+### Added
+- Verdict-ladder vocabulary for disfavoured interpretations, comparative disfavouring
+  evidence, evidence kinds, and SHACL grounding guards.
+
 ## [0.10.0] — Unreleased
 
 ### Added

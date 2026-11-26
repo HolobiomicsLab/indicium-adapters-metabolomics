@@ -21,6 +21,7 @@ msa:Verdict a rdfs:Class ;
 msa:evidenceLevel a rdf:Property .
 msa:evidenceBasis a rdf:Property .
 msa:evidenceRole a rdf:Property .
+msa:evidenceKind a rdf:Property .
 msa:direction a rdf:Property .
 msa:verdict a rdf:Property .
 msa:decision a rdf:Property .
@@ -57,7 +58,13 @@ msa:ObservationShape
         sh:path msa:direction ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:in ( "supports" "disputes" "inconclusive" "not_computed" )
+        sh:in ( "supports" "disputes" "disfavours" "inconclusive" "not_computed" )
+    ] ;
+    sh:property [
+        sh:path msa:evidenceKind ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in ( "standalone"^^xsd:string "comparative"^^xsd:string )
     ] ;
     sh:property [
         sh:path msa:evidenceBasis ;
@@ -138,7 +145,37 @@ msa:ObservationShape
             sh:maxCount 1 ;
             sh:datatype xsd:string
         ] ]
-    ) .
+    ) ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Direction disputes requires evidence kind standalone." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:direction "disputes" .
+                FILTER NOT EXISTS {
+                    $this msa:evidenceKind ?kind .
+                    FILTER (STR(?kind) = "standalone")
+                }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Direction disfavours requires evidence kind comparative." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:direction "disfavours" .
+                FILTER NOT EXISTS {
+                    $this msa:evidenceKind ?kind .
+                    FILTER (STR(?kind) = "comparative")
+                }
+            }
+        """
+    ] .
 
 msa:InterpretationShape
     a sh:NodeShape ;
@@ -154,7 +191,10 @@ msa:InterpretationShape
         sh:path msa:verdict ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:in ( "confirmed" "plausible" "contradicted" "undecidable" "not_computed" )
+        sh:in (
+            "confirmed" "plausible" "undecidable" "disfavoured" "contradicted"
+            "not_computed"
+        )
     ] ;
     sh:property [
         sh:path msa:confidenceLabel ;
@@ -275,6 +315,84 @@ msa:InterpretationShape
                 $this msa:compatibleStructure ?structure ;
                       msa:evidenceLevel ?level .
                 FILTER (?level NOT IN ("structure", "overall"))
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A contradicted level interpretation needs a cited observation with direction disputes." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:verdict "contradicted" ;
+                      msa:evidenceLevel ?level .
+                FILTER (
+                    ?level != "overall" &&
+                    NOT EXISTS {
+                        $this msa:citesEvidence ?evidence .
+                        ?evidence msa:direction "disputes" .
+                    }
+                )
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A disfavoured level interpretation needs a cited observation with direction disfavours or disputes." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:verdict "disfavoured" ;
+                      msa:evidenceLevel ?level .
+                FILTER (
+                    ?level != "overall" &&
+                    NOT EXISTS {
+                        $this msa:citesEvidence ?evidence .
+                        ?evidence msa:direction ?direction .
+                        FILTER (?direction IN ("disfavours", "disputes"))
+                    }
+                )
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An overall contradicted interpretation needs a cited contradicted level interpretation." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:verdict "contradicted" ;
+                      msa:evidenceLevel "overall" .
+                FILTER NOT EXISTS {
+                    $this msa:citesEvidence ?interpretation .
+                    ?interpretation msa:verdict "contradicted" ;
+                                    msa:evidenceLevel ?level .
+                    FILTER (?level != "overall")
+                }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An overall disfavoured interpretation needs a cited disfavoured or contradicted level interpretation." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:verdict "disfavoured" ;
+                      msa:evidenceLevel "overall" .
+                FILTER NOT EXISTS {
+                    $this msa:citesEvidence ?interpretation .
+                    ?interpretation msa:verdict ?verdict ;
+                                    msa:evidenceLevel ?level .
+                    FILTER (
+                        ?verdict IN ("disfavoured", "contradicted") &&
+                        ?level != "overall"
+                    )
+                }
             }
         """
     ] .

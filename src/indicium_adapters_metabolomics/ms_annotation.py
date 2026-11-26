@@ -19,11 +19,12 @@ EVIDENCE_LEVELS: Final[frozenset[str]] = frozenset(
     {"signal", "ion", "formula", "class", "structure", "sota", "context", "overall"}
 )
 VERDICTS: Final[frozenset[str]] = frozenset(
-    {"confirmed", "plausible", "contradicted", "undecidable", "not_computed"}
+    {"confirmed", "plausible", "undecidable", "disfavoured", "contradicted", "not_computed"}
 )
 DIRECTIONS: Final[frozenset[str]] = frozenset(
-    {"supports", "disputes", "inconclusive", "not_computed"}
+    {"supports", "disputes", "disfavours", "inconclusive", "not_computed"}
 )
+EVIDENCE_KINDS: Final[frozenset[str]] = frozenset({"standalone", "comparative"})
 EVIDENCE_ROLES: Final[frozenset[str]] = frozenset({"data", "prior"})
 ACTOR_KINDS: Final[frozenset[str]] = frozenset({"human", "agent", "tool", "unknown"})
 EPISTEMIC_STATUSES: Final[frozenset[str]] = frozenset(

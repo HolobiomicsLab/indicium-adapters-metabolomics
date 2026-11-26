@@ -4,7 +4,8 @@
 
 | Version | Supported |
 |---------|-----------|
-| 0.10.x  | yes |
+| 0.11.x  | yes |
+| 0.10.x  | no (superseded) |
 | 0.9.x   | no (superseded) |
 | 0.8.x   | no (superseded) |
 | 0.7.x   | no (superseded) |
