@@ -24,6 +24,7 @@ VERDICTS: Final[frozenset[str]] = frozenset(
 DIRECTIONS: Final[frozenset[str]] = frozenset(
     {"supports", "disputes", "inconclusive", "not_computed"}
 )
+EVIDENCE_ROLES: Final[frozenset[str]] = frozenset({"data", "prior"})
 ACTOR_KINDS: Final[frozenset[str]] = frozenset({"human", "agent", "tool", "unknown"})
 EPISTEMIC_STATUSES: Final[frozenset[str]] = frozenset(
     {"observed", "inferred", "proposed", "asserted"}

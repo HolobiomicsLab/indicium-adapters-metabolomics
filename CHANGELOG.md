@@ -27,6 +27,13 @@ All notable changes to this project will be documented in this file.
 - CI now tests Python 3.11, the declared floor, as well as 3.12 and 3.13; the
   classifiers list the same three versions and ruff targets py311.
 
+## [0.10.0] — Unreleased
+
+### Added
+- MS annotation observations now declare a required data/prior evidence role and an optional
+  normalized evidence basis; structure-level interpretations can record validated compatible
+  2D InChIKey sets.
+
 ## [0.9.0] — Unreleased
 
 ### Added

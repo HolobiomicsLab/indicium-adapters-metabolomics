@@ -19,6 +19,8 @@ msa:Verdict a rdfs:Class ;
 
 # Vocabulary properties used by the curation register.
 msa:evidenceLevel a rdf:Property .
+msa:evidenceBasis a rdf:Property .
+msa:evidenceRole a rdf:Property .
 msa:direction a rdf:Property .
 msa:verdict a rdf:Property .
 msa:decision a rdf:Property .
@@ -39,6 +41,7 @@ msa:aboutClaim a rdf:Property .
 msa:notComputedReason a rdf:Property .
 msa:annotationId a rdf:Property .
 msa:superseded a rdf:Property .
+msa:compatibleStructure a rdf:Property .
 
 msa:ObservationShape
     a sh:NodeShape ;
@@ -55,6 +58,18 @@ msa:ObservationShape
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:in ( "supports" "disputes" "inconclusive" "not_computed" )
+    ] ;
+    sh:property [
+        sh:path msa:evidenceBasis ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[a-z0-9-]+$"
+    ] ;
+    sh:property [
+        sh:path msa:evidenceRole ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "data" "prior" )
     ] ;
     sh:property [
         sh:path prov:wasGeneratedBy ;
@@ -206,6 +221,11 @@ msa:InterpretationShape
         sh:datatype xsd:boolean
     ] ;
     sh:property [
+        sh:path msa:compatibleStructure ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[A-Z]{14}$"
+    ] ;
+    sh:property [
         sh:path prov:wasRevisionOf ;
         sh:nodeKind sh:IRI ;
         sh:class msa:Interpretation
@@ -242,6 +262,19 @@ msa:InterpretationShape
                     $this = ?previous ||
                     NOT EXISTS { ?previous msa:aboutClaim ?claim . }
                 )
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Compatible structures are allowed only at structure or overall level." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?structure ?level
+            WHERE {
+                $this msa:compatibleStructure ?structure ;
+                      msa:evidenceLevel ?level .
+                FILTER (?level NOT IN ("structure", "overall"))
             }
         """
     ] .

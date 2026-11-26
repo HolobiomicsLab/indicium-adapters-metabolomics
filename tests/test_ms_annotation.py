@@ -12,6 +12,7 @@ from indicium_adapters_metabolomics.ms_annotation import (
     DIRECTIONS,
     EPISTEMIC_STATUSES,
     EVIDENCE_LEVELS,
+    EVIDENCE_ROLES,
     MSA,
     VERDICTS,
     MsAnnotationAdapter,
@@ -43,6 +44,7 @@ def _valid_graph() -> rdflib.Graph:
     graph.add((EX.observation, PROV.wasGeneratedBy, EX.probe_activity))
     graph.add((EX.observation, MSA.actorKind, rdflib.Literal("tool")))
     graph.add((EX.observation, MSA.epistemicStatus, rdflib.Literal("observed")))
+    graph.add((EX.observation, MSA.evidenceRole, rdflib.Literal("data")))
     graph.add((EX.observation, SEPIO["0000427"], EX.claim))
 
     graph.add((EX.interpretation, rdflib.RDF.type, MSA.Interpretation))
@@ -120,6 +122,7 @@ def test_vocabulary_constants():
     assert DIRECTIONS == frozenset(
         {"supports", "disputes", "inconclusive", "not_computed"}
     )
+    assert EVIDENCE_ROLES == frozenset({"data", "prior"})
     assert ACTOR_KINDS == frozenset({"human", "agent", "tool", "unknown"})
     assert EPISTEMIC_STATUSES == frozenset({"observed", "inferred", "proposed", "asserted"})
     assert DECISIONS == frozenset(
@@ -177,6 +180,58 @@ def test_shapes_accept_several_measurements_per_observation():
         )
     conforms, report = _conforms(graph)
     assert conforms, report
+
+
+def test_observation_role_and_basis_shapes():
+    graph = _valid_graph()
+    graph.set((EX.observation, MSA.evidenceRole, rdflib.Literal("guess")))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+    graph = _valid_graph()
+    graph.remove((EX.observation, MSA.evidenceRole, None))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+    graph = _valid_graph()
+    graph.add((EX.observation, MSA.evidenceRole, rdflib.Literal("prior")))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+    graph = _valid_graph()
+    conforms, report = _conforms(graph)
+    assert conforms, report
+
+    graph.add((EX.observation, MSA.evidenceBasis, rdflib.Literal("sirius-fingerprint")))
+    conforms, report = _conforms(graph)
+    assert conforms, report
+
+    graph.add((EX.observation, MSA.evidenceBasis, rdflib.Literal("lotus")))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+    graph = _valid_graph()
+    graph.add((EX.observation, MSA.evidenceBasis, rdflib.Literal("SIRIUS fingerprint")))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+
+def test_compatible_structure_pattern():
+    graph = _valid_graph()
+    graph.set((EX.interpretation, MSA.evidenceLevel, rdflib.Literal("structure")))
+    graph.add((EX.interpretation, MSA.compatibleStructure, rdflib.Literal("ABCDEFGHIJKLMN")))
+    graph.add((EX.interpretation, MSA.compatibleStructure, rdflib.Literal("NOPQRSTUVWXYZA")))
+    conforms, report = _conforms(graph)
+    assert conforms, report
+
+    graph.set((EX.interpretation, MSA.compatibleStructure, rdflib.Literal("not-an-inchikey")))
+    conforms, _ = _conforms(graph)
+    assert not conforms
+
+    graph.set((EX.interpretation, MSA.compatibleStructure, rdflib.Literal("ABCDEFGHIJKLMN")))
+    graph.set((EX.interpretation, MSA.evidenceLevel, rdflib.Literal("ion")))
+    conforms, _ = _conforms(graph)
+    assert not conforms
 
 
 def test_shapes_leave_measurement_status_value_semantics_to_python_model():
