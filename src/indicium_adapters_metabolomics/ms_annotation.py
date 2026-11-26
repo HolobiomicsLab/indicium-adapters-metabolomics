@@ -5,12 +5,21 @@ for cross-node claim consistency. :func:`indicium.validate_graph` evaluates both
 """
 from __future__ import annotations
 
+import csv
 from importlib.resources import files
 from typing import Final
 
 import rdflib
 
 MSA = rdflib.Namespace("https://w3id.org/asb/msa#")
+
+
+def external_terms() -> dict[str, dict[str, str]]:
+    """Return the bundled, offline-verified external ontology term table by IRI."""
+    resource = files("indicium_adapters_metabolomics.vocab").joinpath("external_terms.tsv")
+    with resource.open("r", encoding="utf-8", newline="") as handle:
+        rows = csv.DictReader(handle, delimiter="\t")
+        return {row["iri"]: dict(row) for row in rows}
 
 ANNOTATION_LEVELS: Final[frozenset[str]] = frozenset(
     {"1", "2a", "2b", "3", "4", "5", "undecidable"}
@@ -85,5 +94,12 @@ class MsAnnotationAdapter:
         ttl = files("indicium_adapters_metabolomics.shapes").joinpath(
             "ms_annotation.shapes.ttl"
         )
+        graph.parse(ttl.open("rb"), format="turtle")
+        return graph
+
+    def vocabulary(self) -> rdflib.Graph:
+        """Load the bundled MSA OWL application ontology without network access."""
+        graph = rdflib.Graph()
+        ttl = files("indicium_adapters_metabolomics.vocab").joinpath("msa.ttl")
         graph.parse(ttl.open("rb"), format="turtle")
         return graph

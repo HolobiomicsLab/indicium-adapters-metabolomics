@@ -81,3 +81,7 @@ http://www.w3.org/ns/prov#wasAssociatedWith	w3c		wasAssociatedWith		PROV-O 2013-
 http://www.w3.org/ns/prov#wasDerivedFrom	w3c		wasDerivedFrom		PROV-O 2013-04-30	false		2026-11-26
 http://www.w3.org/ns/prov#wasGeneratedBy	w3c		wasGeneratedBy		PROV-O 2013-04-30	false		2026-11-26
 http://www.w3.org/ns/prov#wasRevisionOf	w3c		wasRevisionOf		PROV-O 2013-04-30	false		2026-11-26
+https://w3id.org/asb#Claim	indicium	class	Claim	A scientific claim using the Bucur 5-slot SuperPattern.	indicium-standard 2.0.0	false		2026-11-26
+https://w3id.org/asb#domainQualifier	indicium	property	domainQualifier	Open-vocabulary qualifier contributed by a DomainAdapter (indicium-adapters).	indicium-standard 2.0.0	false		2026-11-26
+https://w3id.org/asb#object	indicium	property	object	The object slot of an indicium Claim.	indicium-standard 2.0.0	false		2026-11-26
+http://www.w3.org/ns/prov#wasAttributedTo	w3c	property	wasAttributedTo		PROV-O 2013-04-30	false		2026-11-26

@@ -1,0 +1,322 @@
+@prefix msa: <https://w3id.org/asb/msa#> .
+@prefix cheminf: <http://semanticscience.org/resource/CHEMINF_> .
+@prefix iao: <http://purl.obolibrary.org/obo/IAO_> .
+@prefix ms: <http://purl.obolibrary.org/obo/MS_> .
+@prefix obi: <http://purl.obolibrary.org/obo/OBI_> .
+@prefix ro: <http://purl.obolibrary.org/obo/RO_> .
+@prefix sepio: <http://purl.obolibrary.org/obo/SEPIO_> .
+@prefix sio: <http://semanticscience.org/resource/SIO_> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/asb/msa> a owl:Ontology ;
+    rdfs:label "MS annotation application ontology" ;
+    owl:versionInfo "0.12.0" ;
+    owl:versionIRI <https://w3id.org/asb/msa/0.12.0> .
+
+# Annotation plumbing
+
+msa:internal a owl:AnnotationProperty ;
+    rdfs:label "internal plumbing term" ;
+    skos:definition "Marks a local plumbing term for which the verified term table has no semantically safe mapping." ;
+    msa:internal true .
+
+msa:rank a owl:AnnotationProperty ;
+    rdfs:label "rank" ;
+    skos:definition "Integer order assigned to a concept in an ordered MSA concept scheme." ;
+    msa:internal true .
+
+# Classes
+
+msa:AnnotationHypothesis a owl:Class ;
+    rdfs:label "annotation hypothesis" ;
+    skos:definition "A candidate mass-spectrometry annotation whose truth is examined by evidence." ;
+    rdfs:subClassOf sepio:0000432 ;
+    skos:closeMatch sio:000284 .
+
+msa:Observation a owl:Class ;
+    rdfs:label "observation" ;
+    skos:definition "An evidence line produced by a verification probe about one annotation hypothesis." ;
+    rdfs:subClassOf sepio:0000002 .
+
+msa:VerificationProbe a owl:Class ;
+    rdfs:label "verification probe" ;
+    skos:definition "A completed probe run, represented as a provenance activity, that produces evidence." ;
+    rdfs:subClassOf obi:0200000 ;
+    skos:closeMatch obi:0302911 .
+
+msa:Interpretation a owl:Class ;
+    rdfs:label "interpretation" ;
+    skos:definition "An evidence-grounded assertion about one level of an annotation hypothesis." ;
+    rdfs:subClassOf sepio:0000001 .
+
+msa:Verdict a owl:Class ;
+    rdfs:label "verdict" ;
+    skos:definition "The overall interpretation of an annotation hypothesis." ;
+    rdfs:subClassOf msa:Interpretation ;
+    skos:closeMatch sepio:0000001 .
+
+msa:Decision a owl:Class ;
+    rdfs:label "curation decision" ;
+    skos:definition "The curator's workflow transition after an interpretation, not the interpretation itself." ;
+    skos:closeMatch prov:Activity .
+
+msa:CompatibleStructureSet a owl:Class ;
+    rdfs:label "compatible structure set" ;
+    skos:definition "A set of mutually compatible candidate structures represented by 2D InChIKey blocks." ;
+    skos:relatedMatch cheminf:000059 .
+
+msa:CurationInstrument a owl:Class ;
+    rdfs:label "curation instrument" ;
+    skos:definition "The model, skill revision and tool-pool revision used to make a curation assertion." ;
+    rdfs:subClassOf sepio:0000037 .
+
+msa:MeasurementNode a owl:Class ;
+    rdfs:label "measurement node" ;
+    skos:definition "A named probe output that preserves computed or unavailable status and its reason." ;
+    skos:closeMatch iao:0000109 .
+
+msa:AnnotationLevel a owl:Class ;
+    rdfs:label "annotation level" ;
+    skos:definition "A node carrying a Schymanski high-resolution MS compound-identification level." ;
+    skos:closeMatch ms:1002955 .
+
+# Concept schemes
+
+msa:VerdictScheme a skos:ConceptScheme ;
+    rdfs:label "verdict scheme" ;
+    skos:definition "Ordered MSA conclusions from confirmed to contradicted, plus an unranked not-computed state." .
+
+msa:DirectionScheme a skos:ConceptScheme ;
+    rdfs:label "evidence direction scheme" ;
+    skos:definition "Directions in which an observation bears on an annotation hypothesis." .
+
+msa:EvidenceKindScheme a skos:ConceptScheme ;
+    rdfs:label "evidence kind scheme" ;
+    skos:definition "Whether an evidence line stands alone or compares candidate hypotheses." .
+
+msa:EvidenceRoleScheme a skos:ConceptScheme ;
+    rdfs:label "evidence role scheme" ;
+    skos:definition "Whether an evidence line reports measured data or contextual prior knowledge." .
+
+msa:ConfidenceScheme a skos:ConceptScheme ;
+    rdfs:label "confidence scheme" ;
+    skos:definition "Qualitative confidence levels attached to an interpretation." .
+
+msa:ProbeStrengthScheme a skos:ConceptScheme ;
+    rdfs:label "probe strength scheme" ;
+    skos:definition "Calibration state of the strength assigned to an evidence line." .
+
+msa:EvidenceLevelScheme a skos:ConceptScheme ;
+    rdfs:label "evidence level scheme" ;
+    skos:definition "Layers of evidence examined during MS annotation curation." .
+
+msa:DecisionScheme a skos:ConceptScheme ;
+    rdfs:label "decision scheme" ;
+    skos:definition "Allowed transitions in the annotation-curation workflow." .
+
+msa:ActorKindScheme a skos:ConceptScheme ;
+    rdfs:label "actor kind scheme" ;
+    skos:definition "Kinds of actors to which a curation record may be attributed." .
+
+msa:EpistemicStatusScheme a skos:ConceptScheme ;
+    rdfs:label "epistemic status scheme" ;
+    skos:definition "How a curation record relates to observation, inference and assertion." .
+
+msa:ProbeKindScheme a skos:ConceptScheme ;
+    rdfs:label "probe kind scheme" ;
+    skos:definition "Domain-level kinds of verification probes used in MS annotation." .
+
+msa:ProbeOutcomeScheme a skos:ConceptScheme ;
+    rdfs:label "probe outcome scheme" ;
+    skos:definition "Whether a verification probe decided, could not decide, or had no applicable evidence." .
+
+msa:VerificationCategoryScheme a skos:ConceptScheme ;
+    rdfs:label "verification category scheme" ;
+    skos:definition "Categories of deciding instruments, ordered by policy so expert judgement outranks all others." .
+
+msa:AnnotationLevelScheme a skos:ConceptScheme ;
+    rdfs:label "annotation level scheme" ;
+    skos:definition "Schymanski high-resolution MS identification levels and an undecidable state." .
+
+msa:MeasurementStatusScheme a skos:ConceptScheme ;
+    rdfs:label "measurement status scheme" ;
+    skos:definition "Availability states retained for each named probe measurement." .
+
+# Verdict concepts. The ACMG analogy is explanatory only; no external term is asserted as a match.
+
+msa:verdictConfirmed a skos:Concept ; rdfs:label "confirmed" ; skos:prefLabel "confirmed" ;
+    skos:definition "The exact annotation hypothesis is established by the available evidence; analogous ordering only, not mapped, to the strongest ACMG tier." ;
+    skos:notation "confirmed" ; skos:inScheme msa:VerdictScheme ; msa:rank 5 .
+msa:verdictPlausible a skos:Concept ; rdfs:label "plausible" ; skos:prefLabel "plausible" ;
+    skos:definition "The hypothesis is credible but not confirmed; the ordering is only analogous to an ACMG intermediate tier." ;
+    skos:notation "plausible" ; skos:inScheme msa:VerdictScheme ; msa:rank 4 .
+msa:verdictUndecidable a skos:Concept ; rdfs:label "undecidable" ; skos:prefLabel "undecidable" ;
+    skos:definition "The available evidence cannot decide the hypothesis; no verified external verdict term fits." ;
+    skos:notation "undecidable" ; skos:inScheme msa:VerdictScheme ; msa:rank 3 .
+msa:verdictDisfavoured a skos:Concept ; rdfs:label "disfavoured" ; skos:prefLabel "disfavoured" ;
+    skos:definition "Comparative evidence ranks another structural family above the hypothesis without directly refuting it; no external verdict term preserves this distinction." ;
+    skos:notation "disfavoured" ; skos:inScheme msa:VerdictScheme ; msa:rank 2 .
+msa:verdictContradicted a skos:Concept ; rdfs:label "contradicted" ; skos:prefLabel "contradicted" ;
+    skos:definition "Standalone evidence is incompatible with the exact hypothesis; the ordering is only analogous to the weakest ACMG tier." ;
+    skos:notation "contradicted" ; skos:inScheme msa:VerdictScheme ; msa:rank 1 .
+msa:verdictNotComputed a skos:Concept ; rdfs:label "not computed" ; skos:prefLabel "not computed" ;
+    skos:definition "No verdict was computed, so this operational state has no ordinal rank." ;
+    skos:notation "not_computed" ; skos:inScheme msa:VerdictScheme .
+
+# Direction concepts
+
+msa:directionSupports a skos:Concept ; rdfs:label "supports" ; skos:prefLabel "supports" ;
+    skos:definition "Evidence supports the hypothesis and corresponds to the SIO relation is supported by." ;
+    skos:notation "supports" ; skos:inScheme msa:DirectionScheme ;
+    skos:exactMatch sepio:0000403 ; skos:relatedMatch sio:000206 .
+msa:directionDisputes a skos:Concept ; rdfs:label "disputes" ; skos:prefLabel "disputes" ;
+    skos:definition "Standalone evidence refutes the hypothesis and corresponds to the SIO relation is refuted by." ;
+    skos:notation "disputes" ; skos:inScheme msa:DirectionScheme ;
+    skos:broadMatch sepio:0000404 ; skos:relatedMatch sio:000774 .
+msa:directionDisfavours a skos:Concept ; rdfs:label "disfavours" ; skos:prefLabel "disfavours" ;
+    skos:definition "Comparative evidence disputes without directly refuting and corresponds to the SIO relation is disputed by." ;
+    skos:notation "disfavours" ; skos:inScheme msa:DirectionScheme ;
+    skos:broadMatch sepio:0000404 ; skos:relatedMatch sio:000207 .
+msa:directionInconclusive a skos:Concept ; rdfs:label "inconclusive" ; skos:prefLabel "inconclusive" ;
+    skos:definition "Evidence is insufficient to support or dispute the hypothesis." ;
+    skos:notation "inconclusive" ; skos:inScheme msa:DirectionScheme ;
+    skos:exactMatch sepio:0000405 .
+msa:directionNotComputed a skos:Concept ; rdfs:label "not computed" ; skos:prefLabel "not computed" ;
+    skos:definition "The probe did not compute an evidence direction." ;
+    skos:notation "not_computed" ; skos:inScheme msa:DirectionScheme .
+
+# Evidence, confidence, workflow and actor concepts
+
+msa:evidenceKindStandalone a skos:Concept, sepio:0000133 ; rdfs:label "standalone evidence" ; skos:prefLabel "standalone" ;
+    skos:definition "Evidence capable of contradicting a hypothesis without comparison to another candidate." ; skos:notation "standalone" ; skos:inScheme msa:EvidenceKindScheme ; skos:relatedMatch sepio:0000133 .
+msa:evidenceKindComparative a skos:Concept, sepio:0000133 ; rdfs:label "comparative evidence" ; skos:prefLabel "comparative" ;
+    skos:definition "Evidence whose force comes from ranking one candidate against another." ; skos:notation "comparative" ; skos:inScheme msa:EvidenceKindScheme ; skos:relatedMatch sepio:0000133 .
+msa:evidenceRoleData a skos:Concept ; rdfs:label "data evidence role" ; skos:prefLabel "data" ; skos:definition "Evidence derived from measurements or computational analysis of the data." ; skos:notation "data" ; skos:inScheme msa:EvidenceRoleScheme .
+msa:evidenceRolePrior a skos:Concept ; rdfs:label "prior evidence role" ; skos:prefLabel "prior" ; skos:definition "Contextual knowledge used as a capped prior rather than direct analytical evidence." ; skos:notation "prior" ; skos:inScheme msa:EvidenceRoleScheme .
+
+msa:confidenceHigh a skos:Concept, sepio:0000187 ; rdfs:label "high confidence" ; skos:prefLabel "high" ; skos:definition "High qualitative confidence in an interpretation." ; skos:notation "high" ; skos:inScheme msa:ConfidenceScheme ; skos:closeMatch sepio:0000187 .
+msa:confidenceModerate a skos:Concept, sepio:0000187 ; rdfs:label "moderate confidence" ; skos:prefLabel "moderate" ; skos:definition "Moderate qualitative confidence in an interpretation." ; skos:notation "moderate" ; skos:inScheme msa:ConfidenceScheme ; skos:closeMatch sepio:0000187 .
+msa:confidenceLow a skos:Concept, sepio:0000187 ; rdfs:label "low confidence" ; skos:prefLabel "low" ; skos:definition "Low qualitative confidence in an interpretation." ; skos:notation "low" ; skos:inScheme msa:ConfidenceScheme ; skos:closeMatch sepio:0000187 .
+msa:confidenceNone a skos:Concept, sepio:0000187 ; rdfs:label "no confidence" ; skos:prefLabel "none" ; skos:definition "No qualitative confidence is assigned to an interpretation." ; skos:notation "none" ; skos:inScheme msa:ConfidenceScheme ; skos:closeMatch sepio:0000187 .
+
+msa:probeStrengthUncalibrated a skos:Concept, sepio:0000133 ; rdfs:label "uncalibrated probe strength" ; skos:prefLabel "uncalibrated" ; skos:definition "The probe has not yet been calibrated against expert labels." ; skos:notation "uncalibrated" ; skos:inScheme msa:ProbeStrengthScheme ; skos:closeMatch sepio:0000133 .
+msa:probeStrengthCalibrated a skos:Concept, sepio:0000133 ; rdfs:label "calibrated probe strength" ; skos:prefLabel "calibrated" ; skos:definition "Reserved for a probe calibrated against expert labels." ; skos:notation "calibrated" ; skos:inScheme msa:ProbeStrengthScheme ; skos:closeMatch sepio:0000133 .
+
+msa:levelSignal a skos:Concept ; rdfs:label "signal evidence level" ; skos:prefLabel "signal" ; skos:definition "Evidence that the analytical signal is present and usable." ; skos:notation "signal" ; skos:inScheme msa:EvidenceLevelScheme .
+msa:levelIon a skos:Concept ; rdfs:label "ion evidence level" ; skos:prefLabel "ion" ; skos:definition "Evidence about ion identity or adduct consistency." ; skos:notation "ion" ; skos:inScheme msa:EvidenceLevelScheme .
+msa:levelFormula a skos:Concept ; rdfs:label "formula evidence level" ; skos:prefLabel "formula" ; skos:definition "Evidence about molecular formula compatibility." ; skos:notation "formula" ; skos:inScheme msa:EvidenceLevelScheme .
+msa:levelClass a skos:Concept ; rdfs:label "class evidence level" ; skos:prefLabel "class" ; skos:definition "Evidence about chemical-class compatibility." ; skos:notation "class" ; skos:inScheme msa:EvidenceLevelScheme .
+msa:levelStructure a skos:Concept ; rdfs:label "structure evidence level" ; skos:prefLabel "structure" ; skos:definition "Evidence distinguishing candidate molecular structures." ; skos:notation "structure" ; skos:inScheme msa:EvidenceLevelScheme .
+msa:levelSota a skos:Concept ; rdfs:label "state-of-the-art evidence level" ; skos:prefLabel "sota" ; skos:definition "Evidence from independent state-of-the-art annotation methods." ; skos:notation "sota" ; skos:inScheme msa:EvidenceLevelScheme .
+msa:levelContext a skos:Concept ; rdfs:label "context evidence level" ; skos:prefLabel "context" ; skos:definition "Taxonomic, occurrence or literature context used as prior evidence." ; skos:notation "context" ; skos:inScheme msa:EvidenceLevelScheme .
+msa:levelOverall a skos:Concept ; rdfs:label "overall evidence level" ; skos:prefLabel "overall" ; skos:definition "The synthesis across all applicable evidence levels." ; skos:notation "overall" ; skos:inScheme msa:EvidenceLevelScheme .
+
+msa:decisionProceed a skos:Concept ; rdfs:label "proceed" ; skos:prefLabel "proceed" ; skos:definition "Continue examining the current candidate." ; skos:notation "proceed" ; skos:inScheme msa:DecisionScheme .
+msa:decisionNextCandidate a skos:Concept ; rdfs:label "next candidate" ; skos:prefLabel "next candidate" ; skos:definition "Stop examining this candidate and move to the next ranked candidate." ; skos:notation "next_candidate" ; skos:inScheme msa:DecisionScheme .
+msa:decisionStopConfirmed a skos:Concept ; rdfs:label "stop confirmed" ; skos:prefLabel "stop confirmed" ; skos:definition "Stop because the annotation has been confirmed." ; skos:notation "stop_confirmed" ; skos:inScheme msa:DecisionScheme .
+msa:decisionStopUndecidable a skos:Concept ; rdfs:label "stop undecidable" ; skos:prefLabel "stop undecidable" ; skos:definition "Stop because the available evidence cannot decide the annotation." ; skos:notation "stop_undecidable" ; skos:inScheme msa:DecisionScheme .
+msa:decisionStopContradicted a skos:Concept ; rdfs:label "stop contradicted" ; skos:prefLabel "stop contradicted" ; skos:definition "Stop because the annotation has been contradicted." ; skos:notation "stop_contradicted" ; skos:inScheme msa:DecisionScheme .
+
+msa:actorHuman a skos:Concept ; rdfs:label "human actor" ; skos:prefLabel "human" ; skos:definition "A human curator is responsible for the record." ; skos:notation "human" ; skos:inScheme msa:ActorKindScheme .
+msa:actorAgent a skos:Concept ; rdfs:label "agent actor" ; skos:prefLabel "agent" ; skos:definition "An AI agent is responsible for the record." ; skos:notation "agent" ; skos:inScheme msa:ActorKindScheme ; skos:relatedMatch prov:SoftwareAgent .
+msa:actorTool a skos:Concept ; rdfs:label "tool actor" ; skos:prefLabel "tool" ; skos:definition "A deterministic software tool is responsible for the record." ; skos:notation "tool" ; skos:inScheme msa:ActorKindScheme ; skos:relatedMatch prov:SoftwareAgent .
+msa:actorUnknown a skos:Concept ; rdfs:label "unknown actor" ; skos:prefLabel "unknown" ; skos:definition "The kind of responsible actor is unknown." ; skos:notation "unknown" ; skos:inScheme msa:ActorKindScheme .
+
+msa:statusObserved a skos:Concept ; rdfs:label "observed" ; skos:prefLabel "observed" ; skos:definition "The record reports an observation produced by a probe." ; skos:notation "observed" ; skos:inScheme msa:EpistemicStatusScheme .
+msa:statusInferred a skos:Concept ; rdfs:label "inferred" ; skos:prefLabel "inferred" ; skos:definition "The record was inferred by interpreting evidence." ; skos:notation "inferred" ; skos:inScheme msa:EpistemicStatusScheme .
+msa:statusProposed a skos:Concept ; rdfs:label "proposed" ; skos:prefLabel "proposed" ; skos:definition "The record proposes a statement for examination." ; skos:notation "proposed" ; skos:inScheme msa:EpistemicStatusScheme ; skos:relatedMatch sepio:0000432 .
+msa:statusAsserted a skos:Concept ; rdfs:label "asserted" ; skos:prefLabel "asserted" ; skos:definition "The record asserts a conclusion after evidence evaluation." ; skos:notation "asserted" ; skos:inScheme msa:EpistemicStatusScheme ; skos:relatedMatch sepio:0000001 .
+
+# Probe kinds and outcomes
+
+msa:probeKindSignal a skos:Concept ; rdfs:label "signal probe" ; skos:prefLabel "signal" ; skos:definition "A probe of analytical-signal presence or quality." ; skos:notation "signal" ; skos:inScheme msa:ProbeKindScheme .
+msa:probeKindAdductConsistency a skos:Concept ; rdfs:label "adduct consistency probe" ; skos:prefLabel "adduct consistency" ; skos:definition "A probe of agreement between an ion and a proposed adduct." ; skos:notation "adduct_consistency" ; skos:inScheme msa:ProbeKindScheme .
+msa:probeKindIsotopePattern a skos:Concept ; rdfs:label "isotope pattern probe" ; skos:prefLabel "isotope pattern" ; skos:definition "A probe comparing the observed and expected isotope patterns." ; skos:notation "isotope_pattern" ; skos:inScheme msa:ProbeKindScheme .
+msa:probeKindMassArithmetic a skos:Concept ; rdfs:label "mass arithmetic probe" ; skos:prefLabel "mass arithmetic" ; skos:definition "A probe of precursor, adduct and formula mass consistency." ; skos:notation "mass_arithmetic" ; skos:inScheme msa:ProbeKindScheme .
+msa:probeKindClass a skos:Concept ; rdfs:label "class probe" ; skos:prefLabel "class" ; skos:definition "A probe of chemical-class compatibility." ; skos:notation "class" ; skos:inScheme msa:ProbeKindScheme ; skos:relatedMatch <http://edamontology.org/operation_4074> .
+msa:probeKindRt a skos:Concept ; rdfs:label "retention-time probe" ; skos:prefLabel "RT" ; skos:definition "A probe of observed or predicted retention time." ; skos:notation "rt" ; skos:inScheme msa:ProbeKindScheme ; skos:relatedMatch <http://edamontology.org/operation_3633> .
+msa:probeKindSpectralLibrary a skos:Concept ; rdfs:label "spectral-library probe" ; skos:prefLabel "spectral library" ; skos:definition "A probe that searches an experimental spectrum against a reference library." ; skos:notation "spectral_library" ; skos:inScheme msa:ProbeKindScheme ; skos:relatedMatch <http://edamontology.org/operation_3801> .
+msa:probeKindOrthogonalRanker a skos:Concept ; rdfs:label "orthogonal-ranker probe" ; skos:prefLabel "orthogonal ranker" ; skos:definition "A probe using an independent candidate-ranking method." ; skos:notation "orthogonal_ranker" ; skos:inScheme msa:ProbeKindScheme ; skos:relatedMatch <http://edamontology.org/operation_4074> .
+msa:probeKindStandardCoanalysis a skos:Concept ; rdfs:label "standard co-analysis probe" ; skos:prefLabel "standard co-analysis" ; skos:definition "A probe comparing the feature with an authentic standard analysed together." ; skos:notation "standard_coanalysis" ; skos:inScheme msa:ProbeKindScheme .
+msa:probeKindTaxonomicPrior a skos:Concept ; rdfs:label "taxonomic-prior probe" ; skos:prefLabel "taxonomic prior" ; skos:definition "A contextual probe using taxonomic occurrence as capped prior evidence." ; skos:notation "taxonomic_prior" ; skos:inScheme msa:ProbeKindScheme .
+
+msa:probeOutcomeDecided a skos:Concept ; rdfs:label "decided probe outcome" ; skos:prefLabel "decided" ; skos:definition "The probe produced evidence with a decided direction." ; skos:notation "decided" ; skos:inScheme msa:ProbeOutcomeScheme .
+msa:probeOutcomeUndecidable a skos:Concept ; rdfs:label "undecidable probe outcome" ; skos:prefLabel "undecidable" ; skos:definition "The probe ran but could not decide a direction." ; skos:notation "undecidable" ; skos:inScheme msa:ProbeOutcomeScheme .
+msa:probeOutcomeAbsent a skos:Concept ; rdfs:label "absent probe outcome" ; skos:prefLabel "absent" ; skos:definition "The evidence needed by the probe was absent or inapplicable." ; skos:notation "absent" ; skos:inScheme msa:ProbeOutcomeScheme .
+
+msa:measurementStatusComputed a skos:Concept ; rdfs:label "computed measurement" ; skos:prefLabel "computed" ; skos:definition "The measurement was computed and therefore carries a value." ; skos:notation "computed" ; skos:inScheme msa:MeasurementStatusScheme .
+msa:measurementStatusNotObserved a skos:Concept ; rdfs:label "measurement not observed" ; skos:prefLabel "not observed" ; skos:definition "The measured phenomenon was not observed, so the node carries no value." ; skos:notation "not_observed" ; skos:inScheme msa:MeasurementStatusScheme .
+msa:measurementStatusNotComputed a skos:Concept ; rdfs:label "measurement not computed" ; skos:prefLabel "not computed" ; skos:definition "The measurement could not be computed and records a reason but no value." ; skos:notation "not_computed" ; skos:inScheme msa:MeasurementStatusScheme .
+
+msa:verificationMachine a skos:Concept ; rdfs:label "machine verification" ; skos:prefLabel "machine" ; skos:definition "Verification by a deterministic machine procedure." ; skos:notation "machine" ; skos:inScheme msa:VerificationCategoryScheme ; skos:relatedMatch prov:SoftwareAgent .
+msa:verificationCalibratedJudge a skos:Concept ; rdfs:label "calibrated judge verification" ; skos:prefLabel "calibrated judge" ; skos:definition "Verification by a judge calibrated against expert labels." ; skos:notation "calibrated_judge" ; skos:inScheme msa:VerificationCategoryScheme .
+msa:verificationUncalibratedJudge a skos:Concept ; rdfs:label "uncalibrated judge verification" ; skos:prefLabel "uncalibrated judge" ; skos:definition "Verification by a judge not calibrated against expert labels." ; skos:notation "uncalibrated_judge" ; skos:inScheme msa:VerificationCategoryScheme .
+msa:verificationAgent a skos:Concept ; rdfs:label "agent verification" ; skos:prefLabel "agent" ; skos:definition "Verification by an AI agent." ; skos:notation "agent" ; skos:inScheme msa:VerificationCategoryScheme ; skos:relatedMatch prov:SoftwareAgent .
+msa:verificationExpert a skos:Concept ; rdfs:label "expert verification" ; skos:prefLabel "expert" ; skos:definition "Verification by a domain expert; policy gives this category precedence over machine, judge and agent categories." ; skos:notation "expert" ; skos:inScheme msa:VerificationCategoryScheme .
+
+# Schymanski annotation levels
+
+msa:annotationLevel1 a skos:Concept ; rdfs:label "annotation level 1" ; skos:prefLabel "1" ; skos:definition "Schymanski high-resolution MS compound-identification confidence level 1." ; skos:notation "1" ; skos:inScheme msa:AnnotationLevelScheme ; skos:closeMatch ms:1002955 .
+msa:annotationLevel2a a skos:Concept ; rdfs:label "annotation level 2a" ; skos:prefLabel "2a" ; skos:definition "Schymanski high-resolution MS compound-identification confidence level 2a." ; skos:notation "2a" ; skos:inScheme msa:AnnotationLevelScheme ; skos:closeMatch ms:1002955 .
+msa:annotationLevel2b a skos:Concept ; rdfs:label "annotation level 2b" ; skos:prefLabel "2b" ; skos:definition "Schymanski high-resolution MS compound-identification confidence level 2b." ; skos:notation "2b" ; skos:inScheme msa:AnnotationLevelScheme ; skos:closeMatch ms:1002955 .
+msa:annotationLevel3 a skos:Concept ; rdfs:label "annotation level 3" ; skos:prefLabel "3" ; skos:definition "Schymanski high-resolution MS compound-identification confidence level 3." ; skos:notation "3" ; skos:inScheme msa:AnnotationLevelScheme ; skos:closeMatch ms:1002955 .
+msa:annotationLevel4 a skos:Concept ; rdfs:label "annotation level 4" ; skos:prefLabel "4" ; skos:definition "Schymanski high-resolution MS compound-identification confidence level 4." ; skos:notation "4" ; skos:inScheme msa:AnnotationLevelScheme ; skos:closeMatch ms:1002955 .
+msa:annotationLevel5 a skos:Concept ; rdfs:label "annotation level 5" ; skos:prefLabel "5" ; skos:definition "Schymanski high-resolution MS compound-identification confidence level 5." ; skos:notation "5" ; skos:inScheme msa:AnnotationLevelScheme ; skos:closeMatch ms:1002955 .
+msa:annotationLevelUndecidable a skos:Concept ; rdfs:label "undecidable annotation level" ; skos:prefLabel "undecidable" ; skos:definition "No single Schymanski level can be assigned from the available evidence." ; skos:notation "undecidable" ; skos:inScheme msa:AnnotationLevelScheme ; skos:closeMatch ms:1002955 .
+
+# Object properties
+
+msa:citesEvidence a owl:ObjectProperty ; rdfs:label "cites evidence" ; skos:definition "Links an interpretation or decision to the evidence records it cites." ; skos:closeMatch ro:0002558 .
+msa:dependsOn a owl:ObjectProperty ; rdfs:label "depends on" ; skos:definition "Links an observation to another observation whose result it depends on." ; rdfs:domain msa:Observation ; rdfs:range msa:Observation ; skos:relatedMatch prov:wasDerivedFrom .
+msa:aboutClaim a owl:ObjectProperty ; rdfs:label "about claim" ; skos:definition "Links an interpretation or decision to the annotation claim it concerns." ; skos:relatedMatch sepio:0000427 .
+msa:ecoClass a owl:ObjectProperty ; rdfs:label "ECO class" ; skos:definition "Links an observation to its exact Evidence and Conclusion Ontology class; no verified generic property expresses this typing hook." ; rdfs:domain msa:Observation ; msa:internal true .
+msa:hasMeasurement a owl:ObjectProperty ; rdfs:label "has measurement" ; skos:definition "Links an observation to a status-preserving measurement node; the verified table has a datum class but no matching property." ; rdfs:domain msa:Observation ; rdfs:range msa:MeasurementNode ; msa:internal true .
+msa:quantityTerm a owl:ObjectProperty ; rdfs:label "quantity term" ; skos:definition "Links a measurement node to the exact external term for the measured quantity when one exists." ; rdfs:domain msa:MeasurementNode ; msa:internal true .
+msa:annotationLevel a owl:ObjectProperty ; rdfs:label "annotation level" ; skos:definition "Links an overall interpretation to its Schymanski annotation-level node." ; rdfs:domain msa:Interpretation ; rdfs:range msa:AnnotationLevel ; skos:relatedMatch ms:1002955 .
+msa:curatedWith a owl:ObjectProperty ; rdfs:label "curated with" ; skos:definition "Links an annotation claim to the curation instrument used to assess it." ; rdfs:range msa:CurationInstrument ; skos:closeMatch sepio:0000041 .
+msa:hasCompatibleStructureSet a owl:ObjectProperty ; rdfs:label "has compatible structure set" ; skos:definition "Links an interpretation to a set of structures compatible with its evidence." ; rdfs:domain msa:Interpretation ; rdfs:range msa:CompatibleStructureSet ; skos:relatedMatch cheminf:000059 .
+
+# Literal properties retained for backwards readability
+
+msa:evidenceLevel a owl:DatatypeProperty ; rdfs:label "evidence level" ; skos:definition "Literal evidence layer written by existing curation graphs." ; rdfs:range xsd:string ; msa:internal true .
+msa:evidenceBasis a owl:DatatypeProperty ; rdfs:label "evidence basis" ; skos:definition "Normalized literal identifying a shared evidence basis for independence accounting." ; rdfs:domain msa:Observation ; rdfs:range xsd:string ; msa:internal true .
+msa:evidenceRole a owl:DatatypeProperty ; rdfs:label "evidence role" ; skos:definition "Literal data-or-prior role retained for existing curation graphs." ; rdfs:domain msa:Observation ; rdfs:range xsd:string ; msa:internal true .
+msa:evidenceKind a owl:DatatypeProperty ; rdfs:label "evidence kind" ; skos:definition "Literal standalone-or-comparative evidence kind retained for existing graphs." ; rdfs:domain msa:Observation ; rdfs:range xsd:string ; skos:relatedMatch sepio:0000132 .
+msa:direction a owl:DatatypeProperty ; rdfs:label "evidence direction" ; skos:definition "Literal evidence direction retained for existing graphs and joined to DirectionScheme by notation." ; rdfs:domain msa:Observation ; rdfs:range xsd:string ; skos:closeMatch sepio:0000183 .
+msa:verdict a owl:DatatypeProperty ; rdfs:label "verdict" ; skos:definition "Literal interpretation conclusion retained for existing graphs and joined to VerdictScheme by notation." ; rdfs:domain msa:Interpretation ; rdfs:range xsd:string ; skos:closeMatch sepio:0000197 .
+msa:decision a owl:DatatypeProperty ; rdfs:label "decision" ; skos:definition "Literal curator workflow transition retained for existing graphs." ; rdfs:domain msa:Decision ; rdfs:range xsd:string ; skos:relatedMatch prov:Activity .
+msa:confidenceLabel a owl:DatatypeProperty ; rdfs:label "confidence label" ; skos:definition "Literal qualitative confidence retained for existing graphs and joined to ConfidenceScheme by notation." ; rdfs:domain msa:Interpretation ; rdfs:range xsd:string ; skos:closeMatch sepio:0000167 .
+msa:confidenceValue a owl:DatatypeProperty ; rdfs:label "confidence value" ; skos:definition "Numeric confidence score from zero to one." ; rdfs:domain msa:Interpretation ; rdfs:range xsd:decimal ; skos:closeMatch sepio:0000168 .
+msa:probeStrength a owl:DatatypeProperty ; rdfs:label "probe strength" ; skos:definition "Numeric or calibration-state strength of an evidence line." ; rdfs:domain msa:Observation ; skos:closeMatch sepio:0000132 .
+msa:actorKind a owl:DatatypeProperty ; rdfs:label "actor kind" ; skos:definition "Literal kind of actor responsible for a curation record." ; rdfs:range xsd:string ; msa:internal true .
+msa:epistemicStatus a owl:DatatypeProperty ; rdfs:label "epistemic status" ; skos:definition "Literal observed, inferred, proposed or asserted status of a curation record." ; rdfs:range xsd:string ; msa:internal true .
+msa:measurement a owl:DatatypeProperty ; rdfs:label "measurement JSON" ; skos:definition "Replay-preserving JSON measurement payload retained for old and current graphs." ; rdfs:domain msa:Observation ; rdfs:range rdf:JSON ; msa:internal true .
+msa:expectationTrue a owl:DatatypeProperty ; rdfs:label "true-candidate expectation" ; skos:definition "Literal pre-specified expectation for a true candidate in a verification probe." ; rdfs:domain msa:Observation ; rdfs:range xsd:string ; msa:internal true .
+msa:expectationDecoy a owl:DatatypeProperty ; rdfs:label "decoy expectation" ; skos:definition "Literal pre-specified expectation for a decoy candidate in a verification probe." ; rdfs:domain msa:Observation ; rdfs:range xsd:string ; msa:internal true .
+msa:candidateRank a owl:DatatypeProperty ; rdfs:label "candidate rank" ; skos:definition "Positive integer source rank of an annotation candidate." ; rdfs:range xsd:integer ; msa:internal true .
+msa:leakageNote a owl:DatatypeProperty ; rdfs:label "leakage note" ; skos:definition "Literal note describing possible evaluation or training-data leakage." ; rdfs:domain msa:Observation ; rdfs:range xsd:string ; msa:internal true .
+msa:rationale a owl:DatatypeProperty ; rdfs:label "rationale" ; skos:definition "Human-readable reasoning recorded for an interpretation or decision." ; rdfs:range xsd:string ; msa:internal true .
+msa:notComputedReason a owl:DatatypeProperty ; rdfs:label "not-computed reason" ; skos:definition "Reason an observation direction was not computed." ; rdfs:domain msa:Observation ; rdfs:range xsd:string ; msa:internal true .
+msa:annotationId a owl:DatatypeProperty ; rdfs:label "annotation identifier" ; skos:definition "Stable local identifier of an annotation claim." ; rdfs:range xsd:string ; msa:internal true .
+msa:superseded a owl:DatatypeProperty ; rdfs:label "superseded" ; skos:definition "Boolean indicating that an interpretation has a retained replacement." ; rdfs:domain msa:Interpretation ; rdfs:range xsd:boolean ; msa:internal true .
+msa:compatibleStructure a owl:DatatypeProperty ; rdfs:label "compatible structure" ; skos:definition "Legacy literal 2D InChIKey block retained so old graphs remain readable." ; rdfs:domain msa:Interpretation ; rdfs:range xsd:string ; skos:relatedMatch cheminf:000059 .
+msa:candidateInChIKey a owl:DatatypeProperty ; rdfs:label "candidate InChIKey" ; skos:definition "Literal InChIKey of an annotation candidate." ; rdfs:range xsd:string ; skos:relatedMatch cheminf:000059 .
+msa:candidateSmiles a owl:DatatypeProperty ; rdfs:label "candidate SMILES" ; skos:definition "Literal SMILES descriptor of an annotation candidate." ; rdfs:range xsd:string ; skos:relatedMatch cheminf:000018 .
+msa:sourceScore a owl:DatatypeProperty ; rdfs:label "source score" ; skos:definition "Unmodified score supplied by the source annotation tool." ; rdfs:range xsd:decimal ; skos:relatedMatch sepio:0000168 .
+msa:provenanceParams a owl:DatatypeProperty ; rdfs:label "provenance parameters" ; skos:definition "Canonical JSON parameters and input hashes retained for exact probe replay." ; rdfs:range rdf:JSON ; msa:internal true .
+msa:measurementName a owl:DatatypeProperty ; rdfs:label "measurement name" ; skos:definition "Literal name of a probe measurement when no exact external quantity term is available." ; rdfs:domain msa:MeasurementNode ; rdfs:range xsd:string ; msa:internal true .
+msa:measurementStatus a owl:DatatypeProperty ; rdfs:label "measurement status" ; skos:definition "Literal computed, not-observed or not-computed state of a measurement node." ; rdfs:domain msa:MeasurementNode ; rdfs:range xsd:string ; msa:internal true .
+msa:measurementReason a owl:DatatypeProperty ; rdfs:label "measurement reason" ; skos:definition "Reason a measurement was unavailable or not computed." ; rdfs:domain msa:MeasurementNode ; rdfs:range xsd:string ; msa:internal true .
+msa:instrumentModel a owl:DatatypeProperty ; rdfs:label "instrument model" ; skos:definition "Model identifier of the agent or software used as the curation instrument." ; rdfs:domain msa:CurationInstrument ; rdfs:range xsd:string ; skos:relatedMatch prov:SoftwareAgent .
+msa:skillSha256 a owl:DatatypeProperty ; rdfs:label "skill SHA-256" ; skos:definition "SHA-256 digest of the curation skill used by the instrument." ; rdfs:domain msa:CurationInstrument ; rdfs:range xsd:string ; msa:internal true .
+msa:toolPoolSha256 a owl:DatatypeProperty ; rdfs:label "tool-pool SHA-256" ; skos:definition "SHA-256 digest of the tool-pool definition used by the instrument." ; rdfs:domain msa:CurationInstrument ; rdfs:range xsd:string ; msa:internal true .
+msa:verificationCategory a owl:DatatypeProperty ; rdfs:label "verification category" ; skos:definition "Literal verification category retained for the instrument and joined to VerificationCategoryScheme by notation." ; rdfs:domain msa:CurationInstrument ; rdfs:range xsd:string ; msa:internal true .
+msa:probeOutcome a owl:DatatypeProperty ; rdfs:label "probe outcome" ; skos:definition "Literal decided, undecidable or absent probe outcome joined to ProbeOutcomeScheme by notation." ; rdfs:domain msa:VerificationProbe ; rdfs:range xsd:string ; msa:internal true .
+msa:probeKind a owl:DatatypeProperty ; rdfs:label "probe kind" ; skos:definition "Literal domain-level probe kind joined to ProbeKindScheme by notation." ; rdfs:domain msa:VerificationProbe ; rdfs:range xsd:string ; msa:internal true .
+msa:memberStructure a owl:DatatypeProperty ; rdfs:label "member structure" ; skos:definition "Literal 2D structure key belonging to a compatible structure set." ; rdfs:domain msa:CompatibleStructureSet ; rdfs:range xsd:string ; skos:relatedMatch cheminf:000059 .
+msa:vacuous a owl:DatatypeProperty ; rdfs:label "vacuous" ; skos:definition "Boolean indicating that a probe passed only because it compared against no applicable evidence." ; rdfs:domain msa:VerificationProbe ; rdfs:range xsd:boolean ; msa:internal true .

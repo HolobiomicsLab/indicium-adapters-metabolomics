@@ -27,6 +27,14 @@ All notable changes to this project will be documented in this file.
 - CI now tests Python 3.11, the declared floor, as well as 3.12 and 3.13; the
   classifiers list the same three versions and ruff targets py311.
 
+## [0.12.0] — 2026-11-26
+
+### Added
+- Bundled the versioned `msa` OWL application ontology, aligned to verified SEPIO, SIO, OBI,
+  PSI-MS, IAO, RO, PROV, CHEMINF and EDAM terms without runtime imports.
+- Added offline vocabulary and external-term loaders plus contract tests for ontology metadata,
+  mappings, literal concept coverage, verdict ordering and external IRI verification.
+
 ## [0.11.0] — Unreleased
 
 ### Added
