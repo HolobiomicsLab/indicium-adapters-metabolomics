@@ -27,6 +27,18 @@ All notable changes to this project will be documented in this file.
 - CI now tests Python 3.11, the declared floor, as well as 3.12 and 3.13; the
   classifiers list the same three versions and ruff targets py311.
 
+## [0.13.0] — 2026-11-29
+
+### Added
+- `msa` 0.13.0: curation-ledger terms. `msa:TruthKeyEntry` with the truth flag,
+  decoy rule, truth CSI rank, evaluation set, expert verdict and query
+  structure; derived facts (`msa:inchikeyFirstBlock`, `msa:murckoScaffold`,
+  `msa:derivedFormula`); `msa:validationReport`; the ledger graph role scheme
+  (dossier, key, derived, vocabulary).
+- Analogue claims, partial structures and analogue utility (shapes and terms),
+  added on `feat/ms-annotation-adapter` after 0.12.0 without a version bump
+  (`92b4c9d`, `112ed8e`, `debf841`); this release is the first to name them.
+
 ## [0.12.0] — 2026-11-26
 
 ### Added
