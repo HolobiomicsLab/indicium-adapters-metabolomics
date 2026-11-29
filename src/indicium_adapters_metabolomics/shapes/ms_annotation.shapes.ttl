@@ -545,7 +545,35 @@ msa:AnalogueClaimShape
                 ?decision msa:aboutClaim $this ;
                           msa:decision ?kind .
                 FILTER (STRSTARTS(STR(?kind), "stop_"))
-                FILTER NOT EXISTS { $this msa:partialStructure ?core . }
+                FILTER NOT EXISTS {
+                    $this msa:partialStructure ?core .
+                    FILTER NOT EXISTS {
+                        $this msa:partialStructure ?newer .
+                        ?newer prov:wasRevisionOf ?core .
+                    }
+                }
+            }
+        """
+    ] .
+
+msa:AnalogueOverallUtilityShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Interpretation ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An overall interpretation of an analogue claim needs an analogue utility." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?claim
+            WHERE {
+                $this msa:evidenceLevel ?level ;
+                      msa:aboutClaim ?claim .
+                FILTER (STR(?level) = "overall")
+                ?claim asb:domainQualifier ?qualifier .
+                FILTER (STR(?qualifier) = "shares_partial_structure_with")
+                FILTER NOT EXISTS { $this msa:analogueUtility ?utility . }
             }
         """
     ] .

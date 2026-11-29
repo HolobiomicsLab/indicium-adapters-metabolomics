@@ -685,3 +685,21 @@ def test_analogue_shapes_match_typed_string_qualifier():
     _add_core(graph, EX.core)
     ok, _ = _conforms(graph)
     assert not ok  # neighbour is required on analogue claims
+
+
+def test_terminal_analogue_claim_needs_a_current_not_a_self_revised_core():
+    graph = _analogue_graph(core=None)
+    graph.set((EX.decision, MSA.decision, rdflib.Literal("stop_confirmed")))
+    _add_core(graph, EX.core, revises=EX.core)
+    ok, _ = _conforms(graph)
+    assert not ok
+
+
+def test_overall_interpretation_of_analogue_claim_needs_utility():
+    graph = _analogue_graph()
+    graph.set((EX.interpretation, MSA.evidenceLevel, rdflib.Literal("overall")))
+    ok, _ = _conforms(graph)
+    assert not ok
+    graph.add((EX.interpretation, MSA.analogueUtility, rdflib.Literal("family_hint")))
+    ok, report = _conforms(graph)
+    assert ok, report
