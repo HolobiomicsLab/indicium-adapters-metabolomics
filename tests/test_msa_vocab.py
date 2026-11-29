@@ -123,6 +123,7 @@ def test_every_literal_the_shapes_allow_has_a_concept():
         MSA.verdict: MSA.VerdictScheme,
         MSA.confidenceLabel: MSA.ConfidenceScheme,
         MSA.decision: MSA.DecisionScheme,
+        MSA.analogueUtility: MSA.AnalogueUtilityScheme,
     }
     missing = []
     for property_shape, prop in shapes.subject_objects(SH.path):

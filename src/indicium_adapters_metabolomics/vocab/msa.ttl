@@ -87,6 +87,10 @@ msa:AnnotationLevel a owl:Class ;
 
 # Concept schemes
 
+msa:AnalogueUtilityScheme a skos:ConceptScheme ;
+    rdfs:label "analogue utility scheme" ;
+    skos:definition "Expert grades of how useful a structurally related neighbour is for annotating a query, from useful analogue to insufficient evidence." .
+
 msa:VerdictScheme a skos:ConceptScheme ;
     rdfs:label "verdict scheme" ;
     skos:definition "Ordered MSA conclusions from confirmed to contradicted, plus an unranked not-computed state." .
@@ -214,6 +218,7 @@ msa:levelClass a skos:Concept ; rdfs:label "class evidence level" ; skos:prefLab
 msa:levelStructure a skos:Concept ; rdfs:label "structure evidence level" ; skos:prefLabel "structure" ; skos:definition "Evidence distinguishing candidate molecular structures." ; skos:notation "structure" ; skos:inScheme msa:EvidenceLevelScheme .
 msa:levelSota a skos:Concept ; rdfs:label "state-of-the-art evidence level" ; skos:prefLabel "sota" ; skos:definition "Evidence from independent state-of-the-art annotation methods." ; skos:notation "sota" ; skos:inScheme msa:EvidenceLevelScheme .
 msa:levelContext a skos:Concept ; rdfs:label "context evidence level" ; skos:prefLabel "context" ; skos:definition "Taxonomic, occurrence or literature context used as prior evidence." ; skos:notation "context" ; skos:inScheme msa:EvidenceLevelScheme .
+msa:levelAnalogue a skos:Concept ; rdfs:label "analogue evidence level" ; skos:prefLabel "analogue" ; skos:definition "Evidence about a partial structure shared between a query spectrum and a structurally related neighbour." ; skos:notation "analogue" ; skos:inScheme msa:EvidenceLevelScheme .
 msa:levelOverall a skos:Concept ; rdfs:label "overall evidence level" ; skos:prefLabel "overall" ; skos:definition "The synthesis across all applicable evidence levels." ; skos:notation "overall" ; skos:inScheme msa:EvidenceLevelScheme .
 
 msa:decisionProceed a skos:Concept ; rdfs:label "proceed" ; skos:prefLabel "proceed" ; skos:definition "Continue examining the current candidate." ; skos:notation "proceed" ; skos:inScheme msa:DecisionScheme .
@@ -320,3 +325,21 @@ msa:probeOutcome a owl:DatatypeProperty ; rdfs:label "probe outcome" ; skos:defi
 msa:probeKind a owl:DatatypeProperty ; rdfs:label "probe kind" ; skos:definition "Literal domain-level probe kind joined to ProbeKindScheme by notation." ; rdfs:domain msa:VerificationProbe ; rdfs:range xsd:string ; msa:internal true .
 msa:memberStructure a owl:DatatypeProperty ; rdfs:label "member structure" ; skos:definition "Literal 2D structure key belonging to a compatible structure set." ; rdfs:domain msa:CompatibleStructureSet ; rdfs:range xsd:string ; skos:relatedMatch cheminf:000059 .
 msa:vacuous a owl:DatatypeProperty ; rdfs:label "vacuous" ; skos:definition "Boolean indicating that a probe passed only because it compared against no applicable evidence." ; rdfs:domain msa:VerificationProbe ; rdfs:range xsd:boolean ; msa:internal true .
+
+# Analogue curation: partial structures shared with a neighbour.
+msa:PartialStructure a owl:Class ;
+    rdfs:label "partial structure" ;
+    skos:definition "A substructure of a neighbour molecule, with attachment points, asserted to be present in a query whose full structure is unknown." ;
+    skos:relatedMatch cheminf:000018 .
+msa:partialStructure a owl:ObjectProperty ; rdfs:label "partial structure" ; skos:definition "Links an analogue claim to a partial structure it asserts; revisions are linked with prov:wasRevisionOf." ; rdfs:range msa:PartialStructure ; msa:internal true .
+msa:neighbour a owl:DatatypeProperty ; rdfs:label "neighbour" ; skos:definition "Literal InChIKey of the structurally related neighbour proposed for a query spectrum." ; rdfs:range xsd:string ; skos:relatedMatch cheminf:000059 .
+msa:neighbourSpectrum a owl:DatatypeProperty ; rdfs:label "neighbour spectrum" ; skos:definition "Identifier of the reference spectrum of the neighbour." ; rdfs:range xsd:string ; msa:internal true .
+msa:coreSmiles a owl:DatatypeProperty ; rdfs:label "core SMILES" ; skos:definition "SMILES of a partial structure, with * marking attachment points." ; rdfs:domain msa:PartialStructure ; rdfs:range xsd:string ; skos:relatedMatch cheminf:000018 .
+msa:coreCxsmiles a owl:DatatypeProperty ; rdfs:label "core CXSMILES" ; skos:definition "ChemAxon extended SMILES of a partial structure, written only when it survives an RDKit read-write round trip." ; rdfs:domain msa:PartialStructure ; rdfs:range xsd:string ; skos:relatedMatch cheminf:000018 .
+msa:coreFormula a owl:DatatypeProperty ; rdfs:label "core formula" ; skos:definition "Molecular formula of a partial structure without its attachment points." ; rdfs:domain msa:PartialStructure ; rdfs:range xsd:string ; skos:relatedMatch ms:1000866 .
+msa:openPosition a owl:DatatypeProperty ; rdfs:label "open position" ; skos:definition "Index of a neighbour atom whose substitution in the query is unknown." ; rdfs:domain msa:PartialStructure ; rdfs:range xsd:integer ; msa:internal true .
+msa:analogueUtility a owl:DatatypeProperty ; rdfs:label "analogue utility" ; skos:definition "Expert-scale grade of how useful a neighbour is for annotating the query." ; rdfs:domain msa:Interpretation ; rdfs:range xsd:string ; msa:internal true .
+msa:utilityUsefulAnalogue a skos:Concept ; rdfs:label "useful analogue" ; skos:prefLabel "useful_analogue" ; skos:definition "The shared partial structure is supported and informative enough to guide the annotation." ; skos:notation "useful_analogue" ; skos:inScheme msa:AnalogueUtilityScheme .
+msa:utilityFamilyHint a skos:Concept ; rdfs:label "family hint" ; skos:prefLabel "family_hint" ; skos:definition "The shared partial structure is supported but too small or generic to do more than point to a family." ; skos:notation "family_hint" ; skos:inScheme msa:AnalogueUtilityScheme .
+msa:utilityToReview a skos:Concept ; rdfs:label "to review" ; skos:prefLabel "to_review" ; skos:definition "The evidence is mixed; an expert should look at the pair." ; skos:notation "to_review" ; skos:inScheme msa:AnalogueUtilityScheme .
+msa:utilityInsufficientEvidence a skos:Concept ; rdfs:label "insufficient evidence" ; skos:prefLabel "insufficient_evidence" ; skos:definition "The evidence does not support a shared partial structure worth reviewing." ; skos:notation "insufficient_evidence" ; skos:inScheme msa:AnalogueUtilityScheme .

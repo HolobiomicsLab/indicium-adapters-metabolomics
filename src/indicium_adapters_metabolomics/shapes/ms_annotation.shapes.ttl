@@ -43,6 +43,15 @@ msa:notComputedReason a rdf:Property .
 msa:annotationId a rdf:Property .
 msa:superseded a rdf:Property .
 msa:compatibleStructure a rdf:Property .
+msa:PartialStructure a rdfs:Class .
+msa:partialStructure a rdf:Property .
+msa:neighbour a rdf:Property .
+msa:neighbourSpectrum a rdf:Property .
+msa:coreSmiles a rdf:Property .
+msa:coreCxsmiles a rdf:Property .
+msa:coreFormula a rdf:Property .
+msa:openPosition a rdf:Property .
+msa:analogueUtility a rdf:Property .
 
 msa:ObservationShape
     a sh:NodeShape ;
@@ -52,7 +61,10 @@ msa:ObservationShape
         sh:path msa:evidenceLevel ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:in ( "signal" "ion" "formula" "class" "structure" "sota" "context" "overall" )
+        sh:in (
+            "signal" "ion" "formula" "class" "structure" "sota" "context" "analogue"
+            "overall"
+        )
     ] ;
     sh:property [
         sh:path msa:direction ;
@@ -185,7 +197,10 @@ msa:InterpretationShape
         sh:path msa:evidenceLevel ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:in ( "signal" "ion" "formula" "class" "structure" "sota" "context" "overall" )
+        sh:in (
+            "signal" "ion" "formula" "class" "structure" "sota" "context" "analogue"
+            "overall"
+        )
     ] ;
     sh:property [
         sh:path msa:verdict ;
@@ -467,4 +482,96 @@ msa:AnnotationLevelClaimShape
         sh:path msa:annotationId ;
         sh:maxCount 1 ;
         sh:datatype xsd:string
+    ] .
+
+
+# Analogue claims (qualifier shares_partial_structure_with): the query shares a
+# partial structure with a neighbour. The current partial structure is the one
+# no other linked partial structure revises.
+msa:PartialStructureShape
+    a sh:NodeShape ;
+    sh:targetClass msa:PartialStructure ;
+    sh:severity sh:Violation ;
+    sh:property [ sh:path msa:coreSmiles ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path msa:coreCxsmiles ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path msa:coreFormula ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path msa:neighbour ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path msa:openPosition ; sh:datatype xsd:integer ; sh:minInclusive 0 ] .
+
+msa:AnalogueClaimShape
+    a sh:NodeShape ;
+    sh:targetClass asb:Claim ;
+    sh:severity sh:Violation ;
+    sh:or (
+        [ sh:not [ sh:property [
+            sh:path asb:domainQualifier ;
+            sh:hasValue "shares_partial_structure_with"
+        ] ] ]
+        [ sh:property [ sh:path msa:neighbour ; sh:minCount 1 ; sh:maxCount 1 ] ;
+          sh:property [ sh:path msa:neighbourSpectrum ; sh:maxCount 1 ] ;
+          sh:property [ sh:path msa:partialStructure ; sh:class msa:PartialStructure ] ]
+    ) ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An analogue claim has at most one current partial structure." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this ?first ?second
+            WHERE {
+                $this asb:domainQualifier "shares_partial_structure_with" ;
+                      msa:partialStructure ?first, ?second .
+                FILTER (STR(?first) < STR(?second))
+                FILTER NOT EXISTS { $this msa:partialStructure ?r1 . ?r1 prov:wasRevisionOf ?first . }
+                FILTER NOT EXISTS { $this msa:partialStructure ?r2 . ?r2 prov:wasRevisionOf ?second . }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An analogue claim with a terminal decision needs a current partial structure." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this ?decision
+            WHERE {
+                $this asb:domainQualifier "shares_partial_structure_with" .
+                ?decision msa:aboutClaim $this ;
+                          msa:decision ?kind .
+                FILTER (STRSTARTS(STR(?kind), "stop_"))
+                FILTER NOT EXISTS { $this msa:partialStructure ?core . }
+            }
+        """
+    ] .
+
+msa:AnalogueUtilityShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Interpretation ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:analogueUtility ;
+        sh:maxCount 1 ;
+        sh:in ( "useful_analogue" "family_hint" "to_review" "insufficient_evidence" )
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Analogue utility must agree with the verdict: useful_analogue and family_hint need confirmed or plausible; to_review needs undecidable; insufficient_evidence needs undecidable, disfavoured, contradicted or not_computed." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?utility ?verdict
+            WHERE {
+                $this msa:analogueUtility ?utility ;
+                      msa:verdict ?verdict .
+                FILTER (
+                    (STR(?utility) IN ("useful_analogue", "family_hint")
+                        && !(STR(?verdict) IN ("confirmed", "plausible")))
+                    || (STR(?utility) = "to_review" && STR(?verdict) != "undecidable")
+                    || (STR(?utility) = "insufficient_evidence"
+                        && !(STR(?verdict) IN ("undecidable", "disfavoured", "contradicted",
+                                               "not_computed")))
+                )
+            }
+        """
     ] .

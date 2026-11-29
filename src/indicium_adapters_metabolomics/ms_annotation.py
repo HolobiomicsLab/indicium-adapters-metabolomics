@@ -25,7 +25,10 @@ ANNOTATION_LEVELS: Final[frozenset[str]] = frozenset(
     {"1", "2a", "2b", "3", "4", "5", "undecidable"}
 )
 EVIDENCE_LEVELS: Final[frozenset[str]] = frozenset(
-    {"signal", "ion", "formula", "class", "structure", "sota", "context", "overall"}
+    {"signal", "ion", "formula", "class", "structure", "sota", "context", "analogue", "overall"}
+)
+ANALOGUE_UTILITIES: Final[frozenset[str]] = frozenset(
+    {"useful_analogue", "family_hint", "to_review", "insufficient_evidence"}
 )
 VERDICTS: Final[frozenset[str]] = frozenset(
     {"confirmed", "plausible", "undecidable", "disfavoured", "contradicted", "not_computed"}
@@ -64,14 +67,20 @@ class MsAnnotationAdapter:
     # adapters' terms: ``identifies`` (MetabolomicsAdapter) and ``has_chemical_class``
     # (EMIAdapter); qualifier sets stay disjoint across adapters.
     qualifiers: frozenset[str] = frozenset(
-        {"has_molecular_formula", "has_ion_form", "ms_annotation_level"}
+        {
+            "has_molecular_formula",
+            "has_ion_form",
+            "ms_annotation_level",
+            "shares_partial_structure_with",
+        }
     )
     ontology_prefixes: dict[str, str] = MS_ANNOTATION_PREFIXES
 
     def extraction_context(self) -> str:
         return (
             "Domain: ms_annotation (auditable mass-spectrometry annotation curation). "
-            "Extra qualifiers: has_molecular_formula, has_ion_form, ms_annotation_level "
+            "Extra qualifiers: has_molecular_formula, has_ion_form, ms_annotation_level, "
+            "shares_partial_structure_with (query shares a partial structure with a neighbour) "
             "(candidates themselves use 'identifies' and 'has_chemical_class' from the "
             "metabolomics and emi adapters). Annotation levels are 1, 2a, 2b, "
             "3, 4, 5, or undecidable. Keep observations, interpretations, and decisions "

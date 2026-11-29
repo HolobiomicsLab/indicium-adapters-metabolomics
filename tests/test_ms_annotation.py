@@ -115,7 +115,10 @@ def test_domain_id_and_api():
 def test_vocabulary_constants():
     assert ANNOTATION_LEVELS == frozenset({"1", "2a", "2b", "3", "4", "5", "undecidable"})
     assert EVIDENCE_LEVELS == frozenset(
-        {"signal", "ion", "formula", "class", "structure", "sota", "context", "overall"}
+        {
+            "signal", "ion", "formula", "class", "structure", "sota", "context", "analogue",
+            "overall",
+        }
     )
     assert VERDICTS == frozenset(
         {
@@ -138,7 +141,12 @@ def test_vocabulary_constants():
         {"proceed", "next_candidate", "stop_confirmed", "stop_undecidable", "stop_contradicted"}
     )
     assert MsAnnotationAdapter.qualifiers == frozenset(
-        {"has_molecular_formula", "has_ion_form", "ms_annotation_level"}
+        {
+            "has_molecular_formula",
+            "has_ion_form",
+            "ms_annotation_level",
+            "shares_partial_structure_with",
+        }
     )
 
 
@@ -554,3 +562,111 @@ def test_graph_without_evidence_kind_still_validates():
     assert not list(graph.objects(None, MSA.evidenceKind))
     conforms, report = _conforms(graph)
     assert conforms, report
+
+
+# --------------------------------------------------------------------------- #
+# Analogue claims: "the query shares this partial structure with neighbour N"
+# --------------------------------------------------------------------------- #
+from indicium_adapters_metabolomics.ms_annotation import ANALOGUE_UTILITIES  # noqa: E402
+
+
+def _analogue_graph(core: rdflib.URIRef | None = EX.core) -> rdflib.Graph:
+    graph = _valid_graph()
+    graph.remove((EX.claim, ASB.domainQualifier, None))
+    graph.remove((EX.claim, ASB.object, None))
+    graph.add((EX.claim, ASB.domainQualifier, rdflib.Literal("shares_partial_structure_with")))
+    graph.add((EX.claim, ASB.object, rdflib.Literal("IKLDVZQZPWYTCX-UHFFFAOYSA-N")))
+    graph.add((EX.claim, MSA.neighbour, rdflib.Literal("IKLDVZQZPWYTCX-UHFFFAOYSA-N")))
+    graph.add((EX.claim, MSA.neighbourSpectrum, rdflib.Literal("spectrum-7")))
+    if core is not None:
+        _add_core(graph, core)
+    return graph
+
+
+def _add_core(graph: rdflib.Graph, core: rdflib.URIRef, revises=None) -> None:
+    graph.add((core, rdflib.RDF.type, MSA.PartialStructure))
+    graph.add((core, MSA.coreSmiles, rdflib.Literal("*c1ccccc1")))
+    graph.add((core, MSA.coreFormula, rdflib.Literal("C6H5")))
+    graph.add((core, MSA.neighbour, rdflib.Literal("IKLDVZQZPWYTCX-UHFFFAOYSA-N")))
+    graph.add((core, MSA.openPosition, rdflib.Literal(3)))
+    graph.add((EX.claim, MSA.partialStructure, core))
+    if revises is not None:
+        graph.add((core, PROV.wasRevisionOf, revises))
+
+
+def _set_overall(graph: rdflib.Graph, verdict: str, utility: str) -> None:
+    graph.set((EX.interpretation, MSA.evidenceLevel, rdflib.Literal("overall")))
+    graph.set((EX.interpretation, MSA.verdict, rdflib.Literal(verdict)))
+    graph.add((EX.interpretation, MSA.analogueUtility, rdflib.Literal(utility)))
+    if verdict == "contradicted":
+        graph.set((EX.observation, MSA.direction, rdflib.Literal("disputes")))
+        graph.set((EX.observation, MSA.evidenceKind, rdflib.Literal("standalone")))
+
+
+def test_analogue_vocabulary_constants():
+    assert "analogue" in EVIDENCE_LEVELS
+    assert ANALOGUE_UTILITIES == frozenset(
+        {"useful_analogue", "family_hint", "to_review", "insufficient_evidence"}
+    )
+    assert "shares_partial_structure_with" in MsAnnotationAdapter.qualifiers
+
+
+def test_partial_structure_claim_validates():
+    ok, report = _conforms(_analogue_graph())
+    assert ok, report
+
+
+def test_partial_structure_needs_core_smiles():
+    graph = _analogue_graph()
+    graph.remove((EX.core, MSA.coreSmiles, None))
+    ok, _ = _conforms(graph)
+    assert not ok
+
+
+def test_analogue_utility_values():
+    graph = _analogue_graph()
+    _set_overall(graph, "plausible", "very_useful")
+    ok, _ = _conforms(graph)
+    assert not ok
+
+
+def test_analogue_utility_must_match_verdict():
+    allowed = {
+        ("plausible", "useful_analogue"),
+        ("confirmed", "family_hint"),
+        ("undecidable", "to_review"),
+        ("undecidable", "insufficient_evidence"),
+        ("not_computed", "insufficient_evidence"),
+    }
+    refused = {
+        ("plausible", "to_review"),
+        ("undecidable", "useful_analogue"),
+        ("not_computed", "family_hint"),
+        ("plausible", "insufficient_evidence"),
+    }
+    for verdict, utility in allowed:
+        graph = _analogue_graph()
+        _set_overall(graph, verdict, utility)
+        ok, report = _conforms(graph)
+        assert ok, (verdict, utility, report)
+    for verdict, utility in refused:
+        graph = _analogue_graph()
+        _set_overall(graph, verdict, utility)
+        ok, _ = _conforms(graph)
+        assert not ok, (verdict, utility)
+
+
+def test_terminal_analogue_claim_needs_one_current_core():
+    graph = _analogue_graph(core=None)
+    graph.set((EX.decision, MSA.decision, rdflib.Literal("stop_undecidable")))
+    ok, _ = _conforms(graph)
+    assert not ok
+    _add_core(graph, EX.core)
+    ok, report = _conforms(graph)
+    assert ok, report
+    _add_core(graph, EX.core2)
+    ok, _ = _conforms(graph)
+    assert not ok
+    graph.add((EX.core2, PROV.wasRevisionOf, EX.core))
+    ok, report = _conforms(graph)
+    assert ok, report
