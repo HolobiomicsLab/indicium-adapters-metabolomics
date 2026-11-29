@@ -505,7 +505,9 @@ msa:AnalogueClaimShape
     sh:or (
         [ sh:not [ sh:property [
             sh:path asb:domainQualifier ;
-            sh:hasValue "shares_partial_structure_with"
+            sh:minCount 1 ;
+            sh:in ( "shares_partial_structure_with"
+                    "shares_partial_structure_with"^^xsd:string )
         ] ] ]
         [ sh:property [ sh:path msa:neighbour ; sh:minCount 1 ; sh:maxCount 1 ] ;
           sh:property [ sh:path msa:neighbourSpectrum ; sh:maxCount 1 ] ;
@@ -520,8 +522,9 @@ msa:AnalogueClaimShape
             PREFIX prov: <http://www.w3.org/ns/prov#>
             SELECT $this ?first ?second
             WHERE {
-                $this asb:domainQualifier "shares_partial_structure_with" ;
+                $this asb:domainQualifier ?qualifier ;
                       msa:partialStructure ?first, ?second .
+                FILTER (STR(?qualifier) = "shares_partial_structure_with")
                 FILTER (STR(?first) < STR(?second))
                 FILTER NOT EXISTS { $this msa:partialStructure ?r1 . ?r1 prov:wasRevisionOf ?first . }
                 FILTER NOT EXISTS { $this msa:partialStructure ?r2 . ?r2 prov:wasRevisionOf ?second . }
@@ -537,7 +540,8 @@ msa:AnalogueClaimShape
             PREFIX prov: <http://www.w3.org/ns/prov#>
             SELECT $this ?decision
             WHERE {
-                $this asb:domainQualifier "shares_partial_structure_with" .
+                $this asb:domainQualifier ?qualifier .
+                FILTER (STR(?qualifier) = "shares_partial_structure_with")
                 ?decision msa:aboutClaim $this ;
                           msa:decision ?kind .
                 FILTER (STRSTARTS(STR(?kind), "stop_"))

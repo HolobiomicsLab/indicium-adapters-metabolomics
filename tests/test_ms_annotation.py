@@ -670,3 +670,18 @@ def test_terminal_analogue_claim_needs_one_current_core():
     graph.add((EX.core2, PROV.wasRevisionOf, EX.core))
     ok, report = _conforms(graph)
     assert ok, report
+
+
+def test_analogue_shapes_match_typed_string_qualifier():
+    graph = _analogue_graph(core=None)
+    graph.remove((EX.claim, ASB.domainQualifier, None))
+    graph.add((EX.claim, ASB.domainQualifier, rdflib.Literal(
+        "shares_partial_structure_with", datatype=rdflib.XSD.string
+    )))
+    graph.set((EX.decision, MSA.decision, rdflib.Literal("stop_undecidable")))
+    ok, _ = _conforms(graph)
+    assert not ok
+    graph.remove((EX.claim, MSA.neighbour, None))
+    _add_core(graph, EX.core)
+    ok, _ = _conforms(graph)
+    assert not ok  # neighbour is required on analogue claims
