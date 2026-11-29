@@ -96,3 +96,4 @@ https://w3id.org/indicium/claim_status	indicium	property	claim_status	Lifecycle 
 https://w3id.org/indicium/eco_code	indicium	property	eco_code	ASB-subset ECO classification of this evidence line.	indicium-standard 2.0.0	false		2026-11-27
 https://w3id.org/indicium/edam_operation	indicium	property	edam_operation	EDAM operation IRI (e.g. http://edamontology.org/operation_3215).	indicium-standard 2.0.0	false		2026-11-27
 https://w3id.org/indicium/of_dataset	indicium	property	of_dataset		indicium-standard 2.0.0	false		2026-11-27
+http://purl.org/dc/terms/conformsTo	w3c	property	conforms to	An established standard to which the described resource conforms.	DCMI Metadata Terms 2020-01-20	false		2026-11-29
