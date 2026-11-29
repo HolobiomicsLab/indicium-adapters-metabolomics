@@ -30,7 +30,7 @@ All notable changes to this project will be documented in this file.
 ## [0.13.0] — 2026-11-29
 
 ### Added
-- `msa` 0.13.0: curation-ledger terms. `msa:TruthKeyEntry` with the truth flag,
+- `msa` 0.13.0: curation-ledger terms. `msa:TruthKeyEntry` with the truth flag, the label check (`msa:passesTruthCriteria`),
   decoy rule, truth CSI rank, evaluation set, expert verdict and query
   structure; derived facts (`msa:inchikeyFirstBlock`, `msa:murckoScaffold`,
   `msa:derivedFormula`); `msa:validationReport`; the ledger graph role scheme

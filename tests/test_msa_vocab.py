@@ -231,6 +231,7 @@ def test_external_term_table_is_well_formed():
 LEDGER_CLASSES = ("TruthKeyEntry",)
 LEDGER_DATATYPE_PROPERTIES = {
     "isTrueCandidate": rdflib.XSD.boolean,
+    "passesTruthCriteria": rdflib.XSD.boolean,
     "decoyRule": rdflib.XSD.string,
     "evaluationSet": rdflib.XSD.string,
     "expertVerdict": rdflib.XSD.string,
