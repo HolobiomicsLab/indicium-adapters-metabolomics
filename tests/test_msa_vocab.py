@@ -50,9 +50,9 @@ def test_vocabulary_parses_and_declares_the_ontology():
     graph = MsAnnotationAdapter().vocabulary()
     assert len(graph) > 0
     assert (ONTOLOGY, rdflib.RDF.type, rdflib.OWL.Ontology) in graph
-    assert graph.value(ONTOLOGY, rdflib.OWL.versionInfo) == rdflib.Literal("0.13.0")
+    assert graph.value(ONTOLOGY, rdflib.OWL.versionInfo) == rdflib.Literal("0.14.0")
     assert graph.value(ONTOLOGY, rdflib.OWL.versionIRI) == rdflib.URIRef(
-        "https://w3id.org/asb/msa/0.13.0"
+        "https://w3id.org/asb/msa/0.14.0"
     )
     assert not list(graph.objects(ONTOLOGY, rdflib.OWL.imports))
     required = {
@@ -192,7 +192,7 @@ def test_external_iris_are_known_and_live():
     known = external_terms()
     graph = MsAnnotationAdapter().vocabulary() + MsAnnotationAdapter().shacl_shapes()
     # The ontology's own IRI and version IRI are the only non-msa# IRIs it may mint.
-    own_iris = {"https://w3id.org/asb/msa", "https://w3id.org/asb/msa/0.13.0"}
+    own_iris = {"https://w3id.org/asb/msa", "https://w3id.org/asb/msa/0.14.0"}
     unknown = {
         str(term)
         for triple in graph
@@ -270,3 +270,45 @@ def test_ledger_terms_present():
     for name in (*LEDGER_CLASSES, *LEDGER_DATATYPE_PROPERTIES, "validationReport"):
         assert graph.value(MSA[name], rdflib.RDFS.label) is not None, name
         assert graph.value(MSA[name], SKOS.definition) is not None, name
+
+
+LOOP_DATATYPE_PROPERTIES = {
+    "loopRound": rdflib.XSD.nonNegativeInteger,
+    "committedRank": rdflib.XSD.positiveInteger,
+    "questionText": rdflib.XSD.string,
+    "requestsProbe": rdflib.XSD.string,
+}
+
+
+def test_loop_terms_present():
+    graph = MsAnnotationAdapter().vocabulary()
+    assert (MSA.OpenQuestion, rdflib.RDF.type, rdflib.OWL.Class) in graph
+    for name, datatype in LOOP_DATATYPE_PROPERTIES.items():
+        assert (MSA[name], rdflib.RDF.type, rdflib.OWL.DatatypeProperty) in graph, name
+        assert graph.value(MSA[name], rdflib.RDFS.range) == datatype, name
+    assert (MSA.resolvedBy, rdflib.RDF.type, rdflib.OWL.ObjectProperty) in graph
+    assert graph.value(MSA.resolvedBy, rdflib.RDFS.range) == MSA.Observation
+    for name in ("OpenQuestion", *LOOP_DATATYPE_PROPERTIES, "resolvedBy"):
+        assert graph.value(MSA[name], rdflib.RDFS.label) is not None, name
+        assert graph.value(MSA[name], SKOS.definition) is not None, name
+
+
+def test_loop_round_shape_rejects_negative_round():
+    from pyshacl import validate
+
+    shapes = MsAnnotationAdapter().shacl_shapes()
+    data = rdflib.Graph()
+    question = rdflib.URIRef("https://example.org/q1")
+    data.add((question, rdflib.RDF.type, MSA.OpenQuestion))
+    data.add((question, MSA.questionText, rdflib.Literal("which isomer?")))
+    data.add((question, MSA.requestsProbe, rdflib.Literal("ms2_fragments")))
+    data.add((question, MSA.loopRound, rdflib.Literal(1, datatype=rdflib.XSD.nonNegativeInteger)))
+    conforms, _, _ = validate(data, shacl_graph=shapes)
+    assert conforms
+    data.set((question, MSA.loopRound, rdflib.Literal(-1, datatype=rdflib.XSD.integer)))
+    conforms, _, _ = validate(data, shacl_graph=shapes)
+    assert not conforms
+    data.set((question, MSA.loopRound, rdflib.Literal(1, datatype=rdflib.XSD.nonNegativeInteger)))
+    data.remove((question, MSA.questionText, None))
+    conforms, _, _ = validate(data, shacl_graph=shapes)
+    assert not conforms

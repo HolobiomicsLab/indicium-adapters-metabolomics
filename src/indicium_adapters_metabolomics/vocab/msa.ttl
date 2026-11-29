@@ -16,8 +16,8 @@
 
 <https://w3id.org/asb/msa> a owl:Ontology ;
     rdfs:label "MS annotation application ontology" ;
-    owl:versionInfo "0.13.0" ;
-    owl:versionIRI <https://w3id.org/asb/msa/0.13.0> .
+    owl:versionInfo "0.14.0" ;
+    owl:versionIRI <https://w3id.org/asb/msa/0.14.0> .
 
 # Annotation plumbing
 
@@ -371,3 +371,12 @@ msa:roleDossier a skos:Concept ; rdfs:label "dossier" ; skos:prefLabel "dossier"
 msa:roleKey a skos:Concept ; rdfs:label "key" ; skos:prefLabel "key" ; skos:definition "An evaluated trial's answer key, converted to RDF." ; skos:notation "key" ; skos:inScheme msa:LedgerGraphRoleScheme .
 msa:roleDerived a skos:Concept ; rdfs:label "derived" ; skos:prefLabel "derived" ; skos:definition "Facts the ledger computed from a dossier, such as scaffolds, never written into the dossier." ; skos:notation "derived" ; skos:inScheme msa:LedgerGraphRoleScheme .
 msa:roleVocabulary a skos:Concept ; rdfs:label "vocabulary" ; skos:prefLabel "vocabulary" ; skos:definition "A version of the msa application ontology." ; skos:notation "vocabulary" ; skos:inScheme msa:LedgerGraphRoleScheme .
+
+# Curation loop: rounds, committed ranks and open questions (0.14.0)
+
+msa:OpenQuestion a owl:Class ; rdfs:label "open question" ; skos:definition "A question an agent leaves open after a curation round, with the probe it requests to settle it; resolved by the observations that probe produced." .
+msa:loopRound a owl:DatatypeProperty ; rdfs:label "loop round" ; skos:definition "Index of the curation round that produced an interpretation, decision or open question; round 0 is the tools-only round." ; rdfs:range xsd:nonNegativeInteger .
+msa:committedRank a owl:DatatypeProperty ; rdfs:label "committed rank" ; skos:definition "Rank an agent gave a candidate before seeing the tool results of the round, recorded to separate prior judgement from evidence-driven revision." ; rdfs:range xsd:positiveInteger .
+msa:questionText a owl:DatatypeProperty ; rdfs:label "question text" ; skos:definition "The open question as the agent wrote it." ; rdfs:domain msa:OpenQuestion ; rdfs:range xsd:string .
+msa:requestsProbe a owl:DatatypeProperty ; rdfs:label "requests probe" ; skos:definition "Name of the probe an open question asks the loop to run." ; rdfs:domain msa:OpenQuestion ; rdfs:range xsd:string .
+msa:resolvedBy a owl:ObjectProperty ; rdfs:label "resolved by" ; skos:definition "Links an open question to the observations that answered it." ; rdfs:domain msa:OpenQuestion ; rdfs:range msa:Observation .

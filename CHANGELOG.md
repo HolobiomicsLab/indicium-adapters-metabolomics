@@ -27,6 +27,14 @@ All notable changes to this project will be documented in this file.
 - CI now tests Python 3.11, the declared floor, as well as 3.12 and 3.13; the
   classifiers list the same three versions and ruff targets py311.
 
+## [0.14.0] — 2026-11-29
+
+### Added
+- `msa` 0.14.0: curation-loop terms. `msa:OpenQuestion` (`msa:questionText`,
+  `msa:requestsProbe`, `msa:resolvedBy`), `msa:loopRound` on interpretations,
+  decisions and open questions, and `msa:committedRank` (the rank an agent gave
+  before seeing the round's tool results), with SHACL shapes.
+
 ## [0.13.0] — 2026-11-29
 
 ### Added

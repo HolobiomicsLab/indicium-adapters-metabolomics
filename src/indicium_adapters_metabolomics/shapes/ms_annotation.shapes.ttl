@@ -607,3 +607,49 @@ msa:AnalogueUtilityShape
             }
         """
     ] .
+
+msa:OpenQuestionShape
+    a sh:NodeShape ;
+    sh:targetClass msa:OpenQuestion ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:questionText ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:requestsProbe ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:loopRound ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:nonNegativeInteger
+    ] ;
+    sh:property [
+        sh:path msa:resolvedBy ;
+        sh:class msa:Observation
+    ] .
+
+msa:LoopRoundShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:loopRound ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:loopRound ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:nonNegativeInteger
+    ] .
+
+msa:CommittedRankShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:committedRank ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:committedRank ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:positiveInteger
+    ] .
