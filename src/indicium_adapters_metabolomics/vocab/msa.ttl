@@ -10,13 +10,14 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/asb/msa> a owl:Ontology ;
     rdfs:label "MS annotation application ontology" ;
-    owl:versionInfo "0.12.0" ;
-    owl:versionIRI <https://w3id.org/asb/msa/0.12.0> .
+    owl:versionInfo "0.13.0" ;
+    owl:versionIRI <https://w3id.org/asb/msa/0.13.0> .
 
 # Annotation plumbing
 
@@ -346,3 +347,26 @@ msa:utilityInsufficientEvidence a skos:Concept ; rdfs:label "insufficient eviden
 msa:queryId a owl:DatatypeProperty ; rdfs:label "query identifier" ; skos:definition "Identifier of the query spectrum of an analogue claim." ; rdfs:range xsd:string ; msa:internal true .
 msa:queryPrecursorMz a owl:DatatypeProperty ; rdfs:label "query precursor m/z" ; skos:definition "Precursor m/z of the query spectrum of an analogue claim." ; rdfs:range xsd:decimal ; skos:relatedMatch ms:1000744 .
 msa:neighbourPrecursorMz a owl:DatatypeProperty ; rdfs:label "neighbour precursor m/z" ; skos:definition "Precursor m/z of the neighbour's reference spectrum." ; rdfs:range xsd:decimal ; skos:relatedMatch ms:1000744 .
+
+# Curation ledger: truth keys, derived facts and catalog roles (0.13.0)
+
+msa:TruthKeyEntry a owl:Class ; rdfs:label "truth key entry" ; skos:definition "One row of an evaluated trial's answer key: the truth about one curated annotation, kept apart from the curator's dossier." ; rdfs:subClassOf iao:0000027 .
+msa:isTrueCandidate a owl:DatatypeProperty ; rdfs:label "is true candidate" ; skos:definition "Whether the key says the candidate of this annotation is the true identity rather than a decoy." ; rdfs:domain msa:TruthKeyEntry ; rdfs:range xsd:boolean ; skos:relatedMatch obi:0302911 .
+msa:decoyRule a owl:DatatypeProperty ; rdfs:label "decoy rule" ; skos:definition "The rule that generated a decoy candidate, for example the best-scoring wrong CSI candidate." ; rdfs:domain msa:TruthKeyEntry ; rdfs:range xsd:string ; skos:relatedMatch obi:0200000 .
+msa:truthCsiRank a owl:DatatypeProperty ; rdfs:label "truth CSI rank" ; skos:definition "Rank of the true structure in the CSI:FingerID candidate list of the feature, as recorded in the key." ; rdfs:domain msa:TruthKeyEntry ; rdfs:range xsd:integer ; msa:internal true .
+msa:evaluationSet a owl:DatatypeProperty ; rdfs:label "evaluation set" ; skos:definition "The pre-registered set a key row belongs to, for example development or a primary test set." ; rdfs:domain msa:TruthKeyEntry ; rdfs:range xsd:string ; msa:internal true .
+msa:expertVerdict a owl:DatatypeProperty ; rdfs:label "expert verdict" ; skos:definition "The expert's own grade for the pair, on the same scale as the curator's analogue utility." ; rdfs:domain msa:TruthKeyEntry ; rdfs:range xsd:string ; skos:relatedMatch sepio:0000197 .
+msa:querySmiles a owl:DatatypeProperty ; rdfs:label "query SMILES" ; skos:definition "SMILES of the known query structure, which the curator never saw." ; rdfs:domain msa:TruthKeyEntry ; rdfs:range xsd:string ; skos:relatedMatch cheminf:000018 .
+msa:queryInChIKey a owl:DatatypeProperty ; rdfs:label "query InChIKey" ; skos:definition "InChIKey of the known query structure, which the curator never saw." ; rdfs:domain msa:TruthKeyEntry ; rdfs:range xsd:string ; skos:relatedMatch cheminf:000059 .
+msa:inchikeyFirstBlock a owl:DatatypeProperty ; rdfs:label "InChIKey first block" ; skos:definition "First fourteen characters of the InChIKey computed from a candidate's SMILES, its skeleton without stereochemistry." ; rdfs:range xsd:string ; skos:relatedMatch cheminf:000059 .
+msa:murckoScaffold a owl:DatatypeProperty ; rdfs:label "Murcko scaffold" ; skos:definition "Canonical SMILES of the Bemis-Murcko scaffold computed from a candidate's SMILES; empty for an acyclic molecule." ; rdfs:range xsd:string ; skos:relatedMatch cheminf:000018 .
+msa:derivedFormula a owl:DatatypeProperty ; rdfs:label "derived formula" ; skos:definition "Molecular formula computed from a candidate's SMILES by the ledger, not asserted by the curator." ; rdfs:range xsd:string ; skos:relatedMatch ms:1000866 .
+msa:validationReport a owl:ObjectProperty ; rdfs:label "validation report" ; skos:definition "Links a ledger graph to the SHACL report recorded when it was loaded." ; rdfs:range sh:ValidationReport ; msa:internal true .
+
+msa:LedgerGraphRoleScheme a skos:ConceptScheme ;
+    rdfs:label "ledger graph role scheme" ;
+    skos:definition "What a named graph in the curation ledger holds." .
+msa:roleDossier a skos:Concept ; rdfs:label "dossier" ; skos:prefLabel "dossier" ; skos:definition "A curation dossier graph written by the curator during a trial." ; skos:notation "dossier" ; skos:inScheme msa:LedgerGraphRoleScheme .
+msa:roleKey a skos:Concept ; rdfs:label "key" ; skos:prefLabel "key" ; skos:definition "An evaluated trial's answer key, converted to RDF." ; skos:notation "key" ; skos:inScheme msa:LedgerGraphRoleScheme .
+msa:roleDerived a skos:Concept ; rdfs:label "derived" ; skos:prefLabel "derived" ; skos:definition "Facts the ledger computed from a dossier, such as scaffolds, never written into the dossier." ; skos:notation "derived" ; skos:inScheme msa:LedgerGraphRoleScheme .
+msa:roleVocabulary a skos:Concept ; rdfs:label "vocabulary" ; skos:prefLabel "vocabulary" ; skos:definition "A version of the msa application ontology." ; skos:notation "vocabulary" ; skos:inScheme msa:LedgerGraphRoleScheme .

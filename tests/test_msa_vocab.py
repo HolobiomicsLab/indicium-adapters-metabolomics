@@ -50,9 +50,9 @@ def test_vocabulary_parses_and_declares_the_ontology():
     graph = MsAnnotationAdapter().vocabulary()
     assert len(graph) > 0
     assert (ONTOLOGY, rdflib.RDF.type, rdflib.OWL.Ontology) in graph
-    assert graph.value(ONTOLOGY, rdflib.OWL.versionInfo) == rdflib.Literal("0.12.0")
+    assert graph.value(ONTOLOGY, rdflib.OWL.versionInfo) == rdflib.Literal("0.13.0")
     assert graph.value(ONTOLOGY, rdflib.OWL.versionIRI) == rdflib.URIRef(
-        "https://w3id.org/asb/msa/0.12.0"
+        "https://w3id.org/asb/msa/0.13.0"
     )
     assert not list(graph.objects(ONTOLOGY, rdflib.OWL.imports))
     required = {
@@ -192,7 +192,7 @@ def test_external_iris_are_known_and_live():
     known = external_terms()
     graph = MsAnnotationAdapter().vocabulary() + MsAnnotationAdapter().shacl_shapes()
     # The ontology's own IRI and version IRI are the only non-msa# IRIs it may mint.
-    own_iris = {"https://w3id.org/asb/msa", "https://w3id.org/asb/msa/0.12.0"}
+    own_iris = {"https://w3id.org/asb/msa", "https://w3id.org/asb/msa/0.13.0"}
     unknown = {
         str(term)
         for triple in graph
@@ -226,3 +226,46 @@ def test_external_term_table_is_well_formed():
     assert len(iris) == len(set(iris))
     assert all(row["checked"] for row in rows)
     assert external_terms() == {row["iri"]: row for row in rows}
+
+
+LEDGER_CLASSES = ("TruthKeyEntry",)
+LEDGER_DATATYPE_PROPERTIES = {
+    "isTrueCandidate": rdflib.XSD.boolean,
+    "decoyRule": rdflib.XSD.string,
+    "evaluationSet": rdflib.XSD.string,
+    "expertVerdict": rdflib.XSD.string,
+    "querySmiles": rdflib.XSD.string,
+    "queryInChIKey": rdflib.XSD.string,
+    "inchikeyFirstBlock": rdflib.XSD.string,
+    "murckoScaffold": rdflib.XSD.string,
+    "derivedFormula": rdflib.XSD.string,
+    "truthCsiRank": rdflib.XSD.integer,
+}
+LEDGER_ROLES = {
+    "roleDossier": "dossier",
+    "roleKey": "key",
+    "roleDerived": "derived",
+    "roleVocabulary": "vocabulary",
+}
+
+
+def test_ledger_terms_present():
+    graph = MsAnnotationAdapter().vocabulary()
+    for name in LEDGER_CLASSES:
+        assert (MSA[name], rdflib.RDF.type, rdflib.OWL.Class) in graph, name
+    for name, datatype in LEDGER_DATATYPE_PROPERTIES.items():
+        assert (MSA[name], rdflib.RDF.type, rdflib.OWL.DatatypeProperty) in graph, name
+        assert graph.value(MSA[name], rdflib.RDFS.range) == datatype, name
+    report = MSA.validationReport
+    assert (report, rdflib.RDF.type, rdflib.OWL.ObjectProperty) in graph
+    assert graph.value(report, rdflib.RDFS.range) == SH.ValidationReport
+    assert graph.value(report, MSA.internal) == rdflib.Literal(True)
+    scheme = MSA.LedgerGraphRoleScheme
+    assert (scheme, rdflib.RDF.type, SKOS.ConceptScheme) in graph
+    members = set(graph.subjects(SKOS.inScheme, scheme))
+    assert members == {MSA[name] for name in LEDGER_ROLES}
+    for name, notation in LEDGER_ROLES.items():
+        assert graph.value(MSA[name], SKOS.notation) == rdflib.Literal(notation), name
+    for name in (*LEDGER_CLASSES, *LEDGER_DATATYPE_PROPERTIES, "validationReport"):
+        assert graph.value(MSA[name], rdflib.RDFS.label) is not None, name
+        assert graph.value(MSA[name], SKOS.definition) is not None, name
