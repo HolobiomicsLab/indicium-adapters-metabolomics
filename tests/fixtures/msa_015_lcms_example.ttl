@@ -1,0 +1,108 @@
+# msa 0.15 example, LC-MS input: one analyte seen as two ion signals, an isotope-pattern
+# statement from the MS1 scan, a retention-time statement from the feature, and one record
+# about the analyte itself that could not be computed. Synthetic values; no measured data.
+@prefix asb:  <https://w3id.org/asb#> .
+@prefix ex:   <https://example.org/lcms/> .
+@prefix msa:  <https://w3id.org/asb/msa#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sepio: <http://purl.obolibrary.org/obo/SEPIO_> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:metabopipe:lcms:feature:42> a msa:Analyte .
+
+<urn:metabopipe:lcms:feature:42#ion-M-H-pos> a msa:IonSignal ;
+    msa:ionSignalOf <urn:metabopipe:lcms:feature:42> ;
+    msa:signalMz 149.096091 ;
+    msa:signalRt 312.4 .
+
+<urn:metabopipe:lcms:feature:42#ion-M-Na-pos> a msa:IonSignal ;
+    msa:ionSignalOf <urn:metabopipe:lcms:feature:42> ;
+    msa:signalMz 171.078035 ;
+    msa:signalRt 312.6 .
+
+ex:claim-ion-h a asb:Claim, msa:AnnotationHypothesis ;
+    asb:subject "urn:metabopipe:lcms:feature:42#ion-M-H-pos"^^xsd:string ;
+    asb:object "[M+H]+"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:relation "has_ion_form"^^xsd:string ;
+    asb:domainQualifier "has_ion_form"^^xsd:string ;
+    msa:annotationId "ann-42-ion-ha"^^xsd:string ;
+    msa:hypothesisKind "listed" ;
+    msa:givenByInput false ;
+    msa:aboutAnalyte <urn:metabopipe:lcms:feature:42> ;
+    msa:aboutIonSignal <urn:metabopipe:lcms:feature:42#ion-M-H-pos> .
+
+ex:claim-ion-na a asb:Claim, msa:AnnotationHypothesis ;
+    asb:subject "urn:metabopipe:lcms:feature:42#ion-M-Na-pos"^^xsd:string ;
+    asb:object "[M+Na]+"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:relation "has_ion_form"^^xsd:string ;
+    asb:domainQualifier "has_ion_form"^^xsd:string ;
+    msa:annotationId "ann-42-ion-hb"^^xsd:string ;
+    msa:hypothesisKind "listed" ;
+    msa:givenByInput false ;
+    msa:aboutAnalyte <urn:metabopipe:lcms:feature:42> ;
+    msa:aboutIonSignal <urn:metabopipe:lcms:feature:42#ion-M-Na-pos> .
+
+ex:claim-formula a asb:Claim, msa:AnnotationHypothesis ;
+    asb:subject "urn:metabopipe:lcms:feature:42"^^xsd:string ;
+    asb:object "C10H12O"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:relation "has_molecular_formula"^^xsd:string ;
+    asb:domainQualifier "has_molecular_formula"^^xsd:string ;
+    msa:annotationId "ann-42-formula-C10H12O"^^xsd:string ;
+    msa:hypothesisKind "listed" ;
+    msa:aboutAnalyte <urn:metabopipe:lcms:feature:42> .
+
+ex:claim-structure a asb:Claim, msa:AnnotationHypothesis ;
+    asb:subject "urn:metabopipe:lcms:feature:42"^^xsd:string ;
+    asb:object "FFSAXUULYPJSKH"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:relation "identifies"^^xsd:string ;
+    asb:domainQualifier "identifies"^^xsd:string ;
+    msa:annotationId "ann-42-structure-FFSAXUULYPJSKH"^^xsd:string ;
+    msa:hypothesisKind "listed" ;
+    msa:aboutAnalyte <urn:metabopipe:lcms:feature:42> ;
+    msa:entails ex:claim-formula .
+
+ex:obs-isotope a msa:Observation ;
+    msa:evidenceLevel "formula" ;
+    msa:direction "supports" ;
+    msa:evidenceRole "data" ;
+    msa:acquisitionLevel "ms1_scan" ;
+    msa:actorKind "tool" ;
+    msa:epistemicStatus "observed" ;
+    prov:wasGeneratedBy ex:activity-isotope ;
+    sepio:0000427 ex:claim-formula ;
+    msa:readUnder ex:claim-ion-h ;
+    msa:statementStatus "computed" ;
+    msa:scoreName "isotope_pattern_fit"^^xsd:string ;
+    msa:rawScore 0.97 ;
+    msa:higherIsBetter true .
+
+ex:obs-rt a msa:Observation ;
+    msa:evidenceLevel "structure" ;
+    msa:direction "inconclusive" ;
+    msa:evidenceRole "data" ;
+    msa:acquisitionLevel "lcms_feature" ;
+    msa:actorKind "tool" ;
+    msa:epistemicStatus "observed" ;
+    prov:wasGeneratedBy ex:activity-rt ;
+    sepio:0000427 ex:claim-structure ;
+    msa:statementStatus "computed" ;
+    msa:scoreName "retention_time_error_s"^^xsd:string ;
+    msa:rawScore 14.0 ;
+    msa:higherIsBetter false .
+
+# About the analyte, not about one hypothesis: written once.
+ex:obs-ims a msa:Observation ;
+    msa:evidenceLevel "structure" ;
+    msa:direction "not_computed" ;
+    msa:notComputedReason "no ion mobility in the input"^^xsd:string ;
+    msa:evidenceRole "data" ;
+    msa:acquisitionLevel "ims" ;
+    msa:actorKind "tool" ;
+    msa:epistemicStatus "observed" ;
+    prov:wasGeneratedBy ex:activity-ims ;
+    msa:aboutAnalyte <urn:metabopipe:lcms:feature:42> ;
+    msa:statementStatus "not_computed" .

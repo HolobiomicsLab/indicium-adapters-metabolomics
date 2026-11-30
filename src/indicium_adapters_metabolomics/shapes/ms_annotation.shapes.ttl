@@ -53,6 +53,36 @@ msa:coreFormula a rdf:Property .
 msa:openPosition a rdf:Property .
 msa:analogueUtility a rdf:Property .
 
+# Annotation graph (0.15): analyte, ion signals, hypotheses, links, score statements.
+msa:Analyte a rdfs:Class .
+msa:IonSignal a rdfs:Class .
+msa:CandidateSet a rdfs:Class .
+msa:Calibration a rdfs:Class .
+msa:aboutAnalyte a rdf:Property .
+msa:aboutIonSignal a rdf:Property .
+msa:ionSignalOf a rdf:Property .
+msa:signalMz a rdf:Property .
+msa:signalRt a rdf:Property .
+msa:signalCcs a rdf:Property .
+msa:acquisitionLevel a rdf:Property .
+msa:hypothesisKind a rdf:Property .
+msa:givenByInput a rdf:Property .
+msa:entails a rdf:Property .
+msa:readUnder a rdf:Property .
+msa:inCandidateSet a rdf:Property .
+msa:candidateSet a rdf:Property .
+msa:rawScore a rdf:Property .
+msa:scoreName a rdf:Property .
+msa:higherIsBetter a rdf:Property .
+msa:scoreRank a rdf:Property .
+msa:setSize a rdf:Property .
+msa:marginToNext a rdf:Property .
+msa:probability a rdf:Property .
+msa:calibratedBy a rdf:Property .
+msa:inDomain a rdf:Property .
+msa:inDomainReason a rdf:Property .
+msa:statementStatus a rdf:Property .
+
 msa:ObservationShape
     a sh:NodeShape ;
     sh:targetClass msa:Observation ;
@@ -108,13 +138,24 @@ msa:ObservationShape
         sh:maxCount 1 ;
         sh:hasValue "observed"
     ] ;
+    # A record concerns one hypothesis, or the analyte itself when it says the same
+    # thing of every hypothesis (0.15): exactly one of the two links.
     sh:property [
         sh:path sepio:0000427 ;
-        sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:nodeKind sh:IRI ;
         sh:class asb:Claim
     ] ;
+    sh:property [
+        sh:path msa:aboutAnalyte ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Analyte
+    ] ;
+    sh:xone (
+        [ sh:property [ sh:path sepio:0000427 ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path msa:aboutAnalyte ; sh:minCount 1 ] ]
+    ) ;
     # Measurement payloads are opaque rdf:JSON literals. SHACL deliberately
     # does not inspect their status/value pairs; the Python model enforces them.
     sh:property [
@@ -652,4 +693,323 @@ msa:CommittedRankShape
         sh:path msa:committedRank ;
         sh:maxCount 1 ;
         sh:datatype xsd:positiveInteger
+    ] .
+
+# ---------------------------------------------------------------------------
+# Annotation graph (0.15.0). None of these rules fires on a graph written
+# before 0.15: each is keyed on a term such a graph does not hold.
+# ---------------------------------------------------------------------------
+
+msa:AnalyteShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Analyte ;
+    sh:severity sh:Violation ;
+    sh:nodeKind sh:IRI .
+
+msa:IonSignalShape
+    a sh:NodeShape ;
+    sh:targetClass msa:IonSignal ;
+    sh:severity sh:Violation ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path msa:ionSignalOf ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Analyte
+    ] ;
+    sh:property [
+        sh:path msa:signalMz ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0
+    ] ;
+    sh:property [
+        sh:path msa:signalRt ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal
+    ] ;
+    sh:property [
+        sh:path msa:signalCcs ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal
+    ] .
+
+# A hypothesis of one of the four levels: a claim linked to its analyte.
+msa:HypothesisShape
+    a sh:NodeShape ;
+    sh:targetClass asb:Claim ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:aboutAnalyte ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Analyte
+    ] ;
+    sh:property [
+        sh:path msa:hypothesisKind ;
+        sh:maxCount 1 ;
+        sh:in ( "listed" "none_of_listed" )
+    ] ;
+    sh:property [
+        sh:path msa:givenByInput ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path msa:aboutIonSignal ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:IonSignal
+    ] ;
+    sh:property [
+        sh:path msa:inCandidateSet ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:CandidateSet
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An ion-form hypothesis of an analyte names exactly one ion signal, and that signal is the analyte's." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:aboutAnalyte ?analyte ;
+                      asb:domainQualifier ?qualifier .
+                FILTER (STR(?qualifier) = "has_ion_form")
+                FILTER NOT EXISTS {
+                    $this msa:aboutIonSignal ?signal .
+                    ?signal msa:ionSignalOf ?analyte .
+                }
+            }
+        """
+    ] .
+
+msa:EntailsShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:entails ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:entails ;
+        sh:nodeKind sh:IRI ;
+        sh:class asb:Claim
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An entailment joins two hypotheses of one analyte." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?entailed
+            WHERE {
+                $this msa:entails ?entailed .
+                FILTER NOT EXISTS {
+                    $this msa:aboutAnalyte ?analyte .
+                    ?entailed msa:aboutAnalyte ?analyte .
+                }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An entailment goes from a structure to a formula or a class, or from a formula to a class." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?entailed
+            WHERE {
+                $this msa:entails ?entailed .
+                OPTIONAL { $this asb:domainQualifier ?fromQualifier . }
+                OPTIONAL { ?entailed asb:domainQualifier ?toQualifier . }
+                BIND (COALESCE(STR(?fromQualifier), "") AS ?from)
+                BIND (COALESCE(STR(?toQualifier), "") AS ?to)
+                FILTER (!(
+                    (?from = "identifies"
+                        && ?to IN ("has_molecular_formula", "has_chemical_class"))
+                    || (?from = "has_molecular_formula" && ?to = "has_chemical_class")
+                ))
+            }
+        """
+    ] .
+
+msa:ReadUnderShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:readUnder ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:readUnder ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class asb:Claim
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A statement is read under an ion-form hypothesis of its own analyte." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX sepio: <http://purl.obolibrary.org/obo/SEPIO_>
+            SELECT $this ?ion
+            WHERE {
+                $this msa:readUnder ?ion .
+                FILTER NOT EXISTS {
+                    ?ion asb:domainQualifier ?qualifier ;
+                         msa:aboutAnalyte ?analyte .
+                    FILTER (STR(?qualifier) = "has_ion_form")
+                    { $this sepio:0000427 ?claim . ?claim msa:aboutAnalyte ?analyte . }
+                    UNION
+                    { $this msa:aboutAnalyte ?analyte . }
+                }
+            }
+        """
+    ] .
+
+# What one tool says of one hypothesis: raw score, rank in a set, calibrated
+# probability. A probability never travels without its calibration and domain flag.
+msa:ScoreStatementShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Observation ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:statementStatus ;
+        sh:maxCount 1 ;
+        sh:in ( "computed" "not_observed" "not_computed" )
+    ] ;
+    sh:property [
+        sh:path msa:scoreName ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:rawScore ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal
+    ] ;
+    sh:property [
+        sh:path msa:higherIsBetter ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path msa:scoreRank ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:positiveInteger
+    ] ;
+    sh:property [
+        sh:path msa:setSize ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:positiveInteger
+    ] ;
+    sh:property [
+        sh:path msa:marginToNext ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal
+    ] ;
+    sh:property [
+        sh:path msa:candidateSet ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:CandidateSet
+    ] ;
+    sh:property [
+        sh:path msa:probability ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1
+    ] ;
+    sh:property [
+        sh:path msa:calibratedBy ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Calibration
+    ] ;
+    sh:property [
+        sh:path msa:inDomain ;
+        sh:maxCount 1 ;
+        sh:in ( "yes" "no" "unknown" )
+    ] ;
+    sh:property [
+        sh:path msa:inDomainReason ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A probability needs its calibration and an in-domain flag." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:probability ?probability .
+                FILTER (
+                    NOT EXISTS { $this msa:calibratedBy ?calibration . }
+                    || NOT EXISTS { $this msa:inDomain ?flag . }
+                )
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A rank needs the candidate set it refers to and the size of that set." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:scoreRank ?rank .
+                FILTER (
+                    NOT EXISTS { $this msa:candidateSet ?set . }
+                    || NOT EXISTS { $this msa:setSize ?size . }
+                )
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A rank cannot exceed the size of its candidate set." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            SELECT $this ?rank ?size
+            WHERE {
+                $this msa:scoreRank ?rank ;
+                      msa:setSize ?size .
+                FILTER (xsd:integer(?rank) > xsd:integer(?size))
+            }
+        """
+    ] .
+
+msa:AcquisitionLevelShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:acquisitionLevel ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:acquisitionLevel ;
+        sh:maxCount 1 ;
+        sh:in ( "ms1_scan" "lcms_feature" "cross_sample" "ms2_spectrum" "ims" )
+    ] .
+
+msa:DependenceScopeShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:dependsOn ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A dependence joins records of one analyte." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX sepio: <http://purl.obolibrary.org/obo/SEPIO_>
+            SELECT $this ?other
+            WHERE {
+                $this msa:dependsOn ?other .
+                { $this sepio:0000427 ?claim . ?claim msa:aboutAnalyte ?mine . }
+                UNION
+                { $this msa:aboutAnalyte ?mine . }
+                { ?other sepio:0000427 ?otherClaim . ?otherClaim msa:aboutAnalyte ?theirs . }
+                UNION
+                { ?other msa:aboutAnalyte ?theirs . }
+                FILTER (?mine != ?theirs)
+            }
+        """
     ] .
