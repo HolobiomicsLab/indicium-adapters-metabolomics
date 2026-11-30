@@ -7,6 +7,7 @@ from pathlib import Path
 import rdflib
 from rdflib.collection import Collection
 
+from indicium_adapters_metabolomics import ms_annotation
 from indicium_adapters_metabolomics.ms_annotation import MSA, MsAnnotationAdapter, external_terms
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,9 +51,9 @@ def test_vocabulary_parses_and_declares_the_ontology():
     graph = MsAnnotationAdapter().vocabulary()
     assert len(graph) > 0
     assert (ONTOLOGY, rdflib.RDF.type, rdflib.OWL.Ontology) in graph
-    assert graph.value(ONTOLOGY, rdflib.OWL.versionInfo) == rdflib.Literal("0.14.0")
+    assert graph.value(ONTOLOGY, rdflib.OWL.versionInfo) == rdflib.Literal("0.15.0")
     assert graph.value(ONTOLOGY, rdflib.OWL.versionIRI) == rdflib.URIRef(
-        "https://w3id.org/asb/msa/0.14.0"
+        "https://w3id.org/asb/msa/0.15.0"
     )
     assert not list(graph.objects(ONTOLOGY, rdflib.OWL.imports))
     required = {
@@ -124,6 +125,22 @@ def test_every_literal_the_shapes_allow_has_a_concept():
         MSA.confidenceLabel: MSA.ConfidenceScheme,
         MSA.decision: MSA.DecisionScheme,
         MSA.analogueUtility: MSA.AnalogueUtilityScheme,
+        MSA.inputLevel: MSA.AcquisitionLevelScheme,
+        MSA.acquisitionLevel: MSA.AcquisitionLevelScheme,
+        MSA.readsLevel: MSA.AcquisitionLevelScheme,
+        MSA.hypothesisKind: MSA.HypothesisKindScheme,
+        MSA.speaksToLevel: MSA.EvidenceLevelScheme,
+        MSA.setLevel: MSA.EvidenceLevelScheme,
+        MSA.inDomain: MSA.InDomainScheme,
+        MSA.statementStatus: MSA.MeasurementStatusScheme,
+        MSA.toolStatus: MSA.ToolStatusScheme,
+        MSA.costClass: MSA.CostClassScheme,
+        MSA.refusesFlag: MSA.ProfileFlagScheme,
+        MSA.setMethod: MSA.SetMethodScheme,
+        MSA.questionMotive: MSA.QuestionMotiveScheme,
+        MSA.answersMotive: MSA.QuestionMotiveScheme,
+        MSA.requestOutcome: MSA.RequestOutcomeScheme,
+        MSA.noveltyClass: MSA.NoveltyClassScheme,
     }
     missing = []
     for property_shape, prop in shapes.subject_objects(SH.path):
@@ -192,7 +209,7 @@ def test_external_iris_are_known_and_live():
     known = external_terms()
     graph = MsAnnotationAdapter().vocabulary() + MsAnnotationAdapter().shacl_shapes()
     # The ontology's own IRI and version IRI are the only non-msa# IRIs it may mint.
-    own_iris = {"https://w3id.org/asb/msa", "https://w3id.org/asb/msa/0.14.0"}
+    own_iris = {"https://w3id.org/asb/msa", "https://w3id.org/asb/msa/0.15.0"}
     unknown = {
         str(term)
         for triple in graph
@@ -312,3 +329,136 @@ def test_loop_round_shape_rejects_negative_round():
     data.remove((question, MSA.questionText, None))
     conforms, _, _ = validate(data, shacl_graph=shapes)
     assert not conforms
+
+
+GRAPH_CLASSES = (
+    "Analyte",
+    "IonSignal",
+    "CandidateSet",
+    "Calibration",
+    "Tool",
+    "Model",
+    "Profile",
+    "ToolRequest",
+)
+GRAPH_OBJECT_PROPERTIES = {
+    "aboutAnalyte": MSA.Analyte,
+    "aboutIonSignal": MSA.IonSignal,
+    "ionSignalOf": MSA.Analyte,
+    "dataUnit": None,
+    "entails": rdflib.URIRef("https://w3id.org/asb#Claim"),
+    "readUnder": rdflib.URIRef("https://w3id.org/asb#Claim"),
+    "inCandidateSet": MSA.CandidateSet,
+    "candidateSet": MSA.CandidateSet,
+    "calibratedBy": MSA.Calibration,
+    "usesModel": MSA.Model,
+    "underProfile": MSA.Profile,
+    "concerns": None,
+    "answersQuestion": MSA.OpenQuestion,
+    "requestsTool": MSA.Tool,
+    "produced": MSA.Observation,
+    "onBehalfOf": None,
+}
+GRAPH_DATATYPE_PROPERTIES = {
+    "signalMz": rdflib.XSD.decimal,
+    "signalRt": rdflib.XSD.decimal,
+    "signalCcs": rdflib.XSD.decimal,
+    "collisionEnergyEv": rdflib.XSD.decimal,
+    "inputLevel": rdflib.XSD.string,
+    "acquisitionLevel": rdflib.XSD.string,
+    "hypothesisKind": rdflib.XSD.string,
+    "givenByInput": rdflib.XSD.boolean,
+    "rawScore": rdflib.XSD.decimal,
+    "scoreName": rdflib.XSD.string,
+    "higherIsBetter": rdflib.XSD.boolean,
+    "scoreRank": rdflib.XSD.positiveInteger,
+    "setSize": rdflib.XSD.positiveInteger,
+    "marginToNext": rdflib.XSD.decimal,
+    "probability": rdflib.XSD.decimal,
+    "inDomain": rdflib.XSD.string,
+    "inDomainReason": rdflib.XSD.string,
+    "statementStatus": rdflib.XSD.string,
+    "calibrationMethod": rdflib.XSD.string,
+    "calibrationSet": rdflib.XSD.string,
+    "calibrationSetSize": rdflib.XSD.positiveInteger,
+    "calibrationPrevalence": rdflib.XSD.decimal,
+    "calibrationDate": rdflib.XSD.date,
+    "calibrationDomain": rdflib.RDF.JSON,
+    "modelSha256": rdflib.XSD.string,
+    "trainingSource": rdflib.XSD.string,
+    "competitionTrained": rdflib.XSD.boolean,
+    "nistDerived": rdflib.XSD.boolean,
+    "usesSirius": rdflib.XSD.boolean,
+    "needsNetwork": rdflib.XSD.boolean,
+    "speaksToLevel": rdflib.XSD.string,
+    "readsLevel": rdflib.XSD.string,
+    "answersMotive": rdflib.XSD.string,
+    "costClass": rdflib.XSD.string,
+    "toolStatus": rdflib.XSD.string,
+    "profileName": rdflib.XSD.string,
+    "refusesFlag": rdflib.XSD.string,
+    "setLevel": rdflib.XSD.string,
+    "setMethod": rdflib.XSD.string,
+    "setParams": rdflib.RDF.JSON,
+    "coverage": rdflib.XSD.decimal,
+    "coverageSource": rdflib.XSD.string,
+    "rankingSha256": rdflib.XSD.string,
+    "questionMotive": rdflib.XSD.string,
+    "requestArgs": rdflib.RDF.JSON,
+    "requestOutcome": rdflib.XSD.string,
+    "skipReason": rdflib.XSD.string,
+    "orderChanged": rdflib.XSD.boolean,
+    "usesOption": rdflib.XSD.string,
+    "finalRank": rdflib.XSD.positiveInteger,
+    "stopReason": rdflib.XSD.string,
+    "noveltyClass": rdflib.XSD.string,
+    "trainable": rdflib.XSD.boolean,
+    "actorVersion": rdflib.XSD.string,
+    "modelRequested": rdflib.XSD.string,
+    "modelObserved": rdflib.XSD.string,
+    "effortRequested": rdflib.XSD.string,
+    "effortObserved": rdflib.XSD.string,
+}
+CLOSED_LISTS = {
+    MSA.AcquisitionLevelScheme: ("ACQUISITION_LEVELS", MSA.acquisitionLevel),
+    MSA.HypothesisKindScheme: ("HYPOTHESIS_KINDS", MSA.hypothesisKind),
+    MSA.InDomainScheme: ("IN_DOMAIN", MSA.inDomain),
+    MSA.ToolStatusScheme: ("TOOL_STATUSES", MSA.toolStatus),
+    MSA.CostClassScheme: ("COST_CLASSES", MSA.costClass),
+    MSA.ProfileFlagScheme: ("PROFILE_FLAGS", MSA.refusesFlag),
+    MSA.SetMethodScheme: ("SET_METHODS", MSA.setMethod),
+    MSA.QuestionMotiveScheme: ("QUESTION_MOTIVES", MSA.questionMotive),
+    MSA.RequestOutcomeScheme: ("REQUEST_OUTCOMES", MSA.requestOutcome),
+    MSA.NoveltyClassScheme: ("NOVELTY_CLASSES", MSA.noveltyClass),
+}
+
+
+def test_graph_terms_present():
+    graph = MsAnnotationAdapter().vocabulary()
+    for name in GRAPH_CLASSES:
+        assert (MSA[name], rdflib.RDF.type, rdflib.OWL.Class) in graph, name
+    for name, range_ in GRAPH_OBJECT_PROPERTIES.items():
+        assert (MSA[name], rdflib.RDF.type, rdflib.OWL.ObjectProperty) in graph, name
+        if range_ is not None:
+            assert graph.value(MSA[name], rdflib.RDFS.range) == range_, name
+    for name, datatype in GRAPH_DATATYPE_PROPERTIES.items():
+        assert (MSA[name], rdflib.RDF.type, rdflib.OWL.DatatypeProperty) in graph, name
+        assert graph.value(MSA[name], rdflib.RDFS.range) == datatype, name
+
+
+def test_closed_lists_match_the_python_sets():
+    graph = MsAnnotationAdapter().vocabulary()
+    for scheme, (constant_name, _) in CLOSED_LISTS.items():
+        notations = {str(value) for value in graph.objects(None, SKOS.notation)}
+        scheme_notations = {
+            str(graph.value(concept, SKOS.notation))
+            for concept in graph.subjects(SKOS.inScheme, scheme)
+        }
+        assert scheme_notations == getattr(ms_annotation, constant_name)
+        assert scheme_notations <= notations
+
+    statement_statuses = {
+        str(graph.value(concept, SKOS.notation))
+        for concept in graph.subjects(SKOS.inScheme, MSA.MeasurementStatusScheme)
+    }
+    assert statement_statuses == {"computed", "not_observed", "not_computed"}

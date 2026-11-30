@@ -45,6 +45,30 @@ EPISTEMIC_STATUSES: Final[frozenset[str]] = frozenset(
 DECISIONS: Final[frozenset[str]] = frozenset(
     {"proceed", "next_candidate", "stop_confirmed", "stop_undecidable", "stop_contradicted"}
 )
+ACQUISITION_LEVELS: Final[frozenset[str]] = frozenset(
+    {"ms1_scan", "lcms_feature", "cross_sample", "ms2_spectrum", "ims"}
+)
+HYPOTHESIS_KINDS: Final[frozenset[str]] = frozenset({"listed", "none_of_listed"})
+IN_DOMAIN: Final[frozenset[str]] = frozenset({"yes", "no", "unknown"})
+TOOL_STATUSES: Final[frozenset[str]] = frozenset(
+    {"run", "available", "refused_by_profile", "not_implemented"}
+)
+COST_CLASSES: Final[frozenset[str]] = frozenset({"low", "medium", "high"})
+PROFILE_FLAGS: Final[frozenset[str]] = frozenset(
+    {"nist_derived", "sirius", "network", "competition_trained"}
+)
+SET_METHODS: Final[frozenset[str]] = frozenset(
+    {"given", "blind_enumeration", "known_structures", "library_hits", "bottom_up"}
+)
+QUESTION_MOTIVES: Final[frozenset[str]] = frozenset(
+    {"small_margin", "tools_disagree", "coverage", "out_of_domain", "missing_evidence"}
+)
+REQUEST_OUTCOMES: Final[frozenset[str]] = frozenset(
+    {"run", "skipped", "refused_by_profile"}
+)
+NOVELTY_CLASSES: Final[frozenset[str]] = frozenset(
+    {"library", "database", "novel", "undecidable"}
+)
 
 MS_ANNOTATION_PREFIXES: Final[dict[str, str]] = {
     "MSA": str(MSA),

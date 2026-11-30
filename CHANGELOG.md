@@ -27,6 +27,17 @@ All notable changes to this project will be documented in this file.
 - CI now tests Python 3.11, the declared floor, as well as 3.12 and 3.13; the
   classifiers list the same three versions and ruff targets py311.
 
+## [0.15.0] — 2026-11-30
+
+### Added
+- Annotation-graph classes for analytes, ion signals, candidate sets, calibrations,
+  tools, models, profiles and tool requests.
+- Properties for hypothesis links, score statements, calibration and model provenance,
+  tool capabilities, candidate-set coverage, requests, terminal decisions and actors.
+- Closed concept schemes for acquisition levels, hypothesis kinds, calibration domains,
+  tool statuses, cost classes, profile flags, set methods, question motives, request
+  outcomes and novelty classes; statement statuses reuse the measurement-status scheme.
+
 ## [0.14.0] — 2026-11-29
 
 ### Added
