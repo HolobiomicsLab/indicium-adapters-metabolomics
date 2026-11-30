@@ -52,6 +52,14 @@ All notable changes to this project will be documented in this file.
   `prov:actedOnBehalfOf`, `prov:value`, `dcterms:subject`. A test checks every PROV, DCTERMS
   and SKOS row against rdflib's strict namespaces.
 
+### Changed
+- The msa shapes are split in two files: `ms_annotation.shapes.ttl` keeps every target,
+  severity and SHACL-core constraint, and `ms_annotation.rules.shapes.ttl` holds the 26
+  hand-written SHACL-SPARQL constraints (15 shapes), which LinkML cannot generate.
+  `MsAnnotationAdapter.shacl_shapes()` loads both as one graph. A test pins that union to a
+  frozen copy of the 0.15.0 shapes (`tests/fixtures/ms_annotation_0.15.0.shapes.ttl`), so
+  every data graph conforms or fails exactly as before.
+
 ### Fixed
 - The vocabulary test's "anchored or msa:internal" check was vacuous: `any()` over generator
   objects is always true. It now requires an anchor outside msa (an msa-to-msa link is not one),

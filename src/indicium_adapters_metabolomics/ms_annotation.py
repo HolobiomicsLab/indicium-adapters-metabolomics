@@ -123,11 +123,11 @@ class MsAnnotationAdapter:
         return enriched
 
     def shacl_shapes(self) -> rdflib.Graph:
+        """The core shapes and the hand-written SHACL-SPARQL rules, as one graph."""
         graph = rdflib.Graph()
-        ttl = files("indicium_adapters_metabolomics.shapes").joinpath(
-            "ms_annotation.shapes.ttl"
-        )
-        graph.parse(ttl.open("rb"), format="turtle")
+        shapes = files("indicium_adapters_metabolomics.shapes")
+        for name in ("ms_annotation.shapes.ttl", "ms_annotation.rules.shapes.ttl"):
+            graph.parse(shapes.joinpath(name).open("rb"), format="turtle")
         return graph
 
     def vocabulary(self) -> rdflib.Graph:

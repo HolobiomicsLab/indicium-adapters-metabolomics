@@ -17,7 +17,13 @@ from indicium import ASB_BASE
 
 _PKG = Path(__file__).resolve().parents[1] / "src" / "indicium_adapters_metabolomics"
 SHAPES_DIR = _PKG / "shapes"
-SHAPE_FILES = ("metabolomics.shapes.ttl", "metabokg.shapes.ttl", "emi.shapes.ttl")
+SHAPE_FILES = (
+    "metabolomics.shapes.ttl",
+    "metabokg.shapes.ttl",
+    "emi.shapes.ttl",
+    "ms_annotation.shapes.ttl",
+    "ms_annotation.rules.shapes.ttl",
+)
 PREFIX_RE = re.compile(r"(?:@prefix|PREFIX)\s+asb:\s+<([^>]+)>")
 
 
