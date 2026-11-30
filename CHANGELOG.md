@@ -54,13 +54,20 @@ All notable changes to this project will be documented in this file.
 
 - `vocab/msa_modules.tsv` and `msa_modules()`: a **draft** module for each of the 199 msa
   terms that are not concepts (concepts take their scheme's module), for a later convergence
-  with a community schema. `community` (15) marks terms expected to give way to an existing
-  community term, with `replaced_by` only where msa.ttl already maps to that public term.
-  `curation` (160) marks the module msa would contribute. `local` (24) marks our own profile:
-  plumbing, the curation ledger, competition flags and evaluation notes. Tests check that
-  every term has one module and that dependencies point down (community ← curation ← local,
-  129 edges), so the vocabulary can be cut along these lines without a cycle. The assignment
-  is a plan for LFX to review, not a commitment.
+  with a community schema. `community` (13) marks notions a community vocabulary already
+  carries; `replaced_by` names a swap only where it loses nothing: an exact or close match,
+  and one external value per value of the term's scheme. Only `Analyte` → CHMO_0002467
+  passes; `Observation` and `AnnotationHypothesis` are subclasses of their SEPIO terms,
+  `dependsOn` only relates to `prov:wasDerivedFrom`, and the seven annotation levels all
+  close-match one PSI-MS class. `curation` (162) marks the module msa would contribute,
+  including `direction` with its five values where SEPIO has three, and `msa:rank`, which
+  orders the verdicts. `local` (24) marks our own profile: plumbing, the curation ledger,
+  competition flags and evaluation notes. Tests check that every term has one module and that,
+  in the vocabulary graph, dependencies point down (community ← curation ← local): 129 RDFS
+  edges and the msa predicates a term carries, `msa:internal` exempt as metadata. The SHACL
+  shapes do not follow the modules (35 upward links, such as the Model shape naming
+  `msa:competitionTrained`), so a cut must split them too. The assignment is a plan for LFX
+  to review, not a commitment.
 
 ### Changed
 - The msa shapes are split in two files: `ms_annotation.shapes.ttl` keeps every target,
@@ -68,7 +75,9 @@ All notable changes to this project will be documented in this file.
   hand-written SHACL-SPARQL constraints (15 shapes), which LinkML cannot generate.
   `MsAnnotationAdapter.shacl_shapes()` loads both as one graph. A test pins that union to a
   frozen copy of the 0.15.0 shapes (`tests/fixtures/ms_annotation_0.15.0.shapes.ttl`), so
-  every data graph conforms or fails exactly as before.
+  every data graph conforms or fails exactly as before. The rules file is not standalone: it
+  adds constraints to shapes whose targets and severity stay in the core file, so loaded alone
+  it validates nothing.
 
 ### Fixed
 - The vocabulary test's "anchored or msa:internal" check was vacuous: `any()` over generator

@@ -1,11 +1,16 @@
-"""Module of every msa term: community, curation or local (a draft plan, reviewed by LFX).
+"""Module of every msa term: community, curation or local (a draft plan, not yet reviewed by LFX).
 
-community: expected to give way to an existing community term at convergence;
-curation: the curation module msa would contribute;
+community: the notion already exists in a community vocabulary, and msa aligns with it at
+convergence; replaced_by names a swap only where the swap loses nothing (today: Analyte);
+curation: the curation module msa would contribute, including our extensions of community
+scales (five evidence directions where SEPIO has three);
 local: our own profile (competition flags, the curation ledger, plumbing).
-Concepts take the module of their scheme. Dependencies point down: a community term never
-depends on a curation or local term, and a curation term never depends on a local one, so the
-vocabulary can be cut along these lines without a cycle.
+Concepts take the module of their scheme. In the vocabulary graph, dependencies point down: the
+RDFS edges and the msa predicates a term carries never go from community to curation or local,
+nor from curation to local (msa:internal, a metadata flag, is exempt). The SHACL shapes do not
+follow the modules: at 0.15.0, 35 shape links point up (the Observation shape constrains
+curation properties; the Model shape names msa:competitionTrained), so a cut must also split
+the shapes per module.
 """
 from __future__ import annotations
 
@@ -92,6 +97,37 @@ def test_module_dependencies_point_down():
     assert upward == []
 
 
+# msa:internal marks a term as not for public reuse: metadata about the vocabulary file, which
+# each module would drop or carry for itself at a cut, so it is not a dependency.
+METADATA = {"internal"}
+
+
+def _module_of(graph: rdflib.Graph, modules: dict, node: rdflib.term.Node) -> str | None:
+    name = _local(node)
+    if name in modules:
+        return modules[name]["module"]
+    scheme = graph.value(node, SKOS.inScheme)
+    if scheme is not None and _local(scheme) in modules:
+        return modules[_local(scheme)]["module"]
+    return None
+
+
+def test_msa_predicates_a_term_carries_point_down():
+    graph, modules = _graph(), msa_modules()
+    for name in METADATA:
+        assert (MSA[name], rdflib.RDF.type, rdflib.OWL.AnnotationProperty) in graph
+    upward, examined = [], 0
+    for subject, predicate, _ in graph:
+        name, owner = _local(predicate), _module_of(graph, modules, subject)
+        if name is None or name in METADATA or owner is None:
+            continue
+        examined += 1
+        if RANK[modules[name]["module"]] > RANK[owner]:
+            upward.append((_local(subject), name))
+    assert examined >= 5  # the five verdict ranks at 0.15.0
+    assert upward == []
+
+
 def test_replacements_are_existing_public_mappings():
     graph, modules, known = _graph(), msa_modules(), external_terms()
     for term, row in modules.items():
@@ -102,3 +138,36 @@ def test_replacements_are_existing_public_mappings():
         assert known[replacement]["obsolete"] == "false", term
         mapped = {str(o) for p in MAPPINGS for o in graph.objects(MSA[term], p)}
         assert replacement in mapped, term
+
+
+# Terms whose values are the concepts of a scheme (direction is typed xsd:string in the graph).
+VALUE_SCHEMES = {"direction": "DirectionScheme", "AnnotationLevel": "AnnotationLevelScheme"}
+SWAP_MAPPINGS = (SKOS.exactMatch, SKOS.closeMatch)
+
+
+def test_replacements_keep_every_distinction():
+    """replaced_by names a swap only when the swap loses nothing.
+
+    The term must be an exact or close match of its replacement (a subclass or a related match
+    is not a swap), and a term whose values come from a scheme must map each value to its own
+    external term: five directions cannot collapse onto SEPIO's three.
+    """
+    graph, modules = _graph(), msa_modules()
+    for term, scheme in VALUE_SCHEMES.items():
+        assert term in modules and scheme in modules
+    lossy = []
+    for term, row in modules.items():
+        replacement = row["replaced_by"]
+        if not replacement:
+            continue
+        swap = {str(o) for p in SWAP_MAPPINGS for o in graph.objects(MSA[term], p)}
+        if replacement not in swap:
+            lossy.append((term, "not an exact or close match"))
+            continue
+        if term in VALUE_SCHEMES:
+            values = list(graph.subjects(SKOS.inScheme, MSA[VALUE_SCHEMES[term]]))
+            targets = [{str(o) for p in SWAP_MAPPINGS for o in graph.objects(v, p)} for v in values]
+            one_each = all(len(t) == 1 for t in targets)
+            if not one_each or len(set().union(*targets)) != len(values):
+                lossy.append((term, "values do not map one to one"))
+    assert lossy == []

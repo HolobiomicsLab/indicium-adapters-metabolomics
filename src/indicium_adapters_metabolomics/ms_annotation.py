@@ -25,9 +25,10 @@ def external_terms() -> dict[str, dict[str, str]]:
 def msa_modules() -> dict[str, dict[str, str]]:
     """Return the module of each msa term that is not a concept, by local name.
 
-    ``community`` terms are expected to give way to existing community terms, ``curation`` terms
-    form the module msa would contribute, ``local`` terms stay in our own profile. The table is a
-    draft plan for the convergence with a community schema, not a commitment.
+    ``community`` terms name notions a community vocabulary already carries (``replaced_by`` is
+    set only where a swap loses nothing), ``curation`` terms form the module msa would
+    contribute, ``local`` terms stay in our own profile. The table is a draft plan for the
+    convergence with a community schema, not a commitment; the SHACL shapes do not follow it.
     """
     resource = files("indicium_adapters_metabolomics.vocab").joinpath("msa_modules.tsv")
     with resource.open("r", encoding="utf-8", newline="") as handle:

@@ -3,8 +3,8 @@ AcquisitionLevelScheme	curation
 ActorKindScheme	curation	
 AnalogueUtilityScheme	curation	
 Analyte	community	http://purl.obolibrary.org/obo/CHMO_0002467
-AnnotationHypothesis	community	http://purl.obolibrary.org/obo/SEPIO_0000432
-AnnotationLevel	community	http://purl.obolibrary.org/obo/MS_1002955
+AnnotationHypothesis	community
+AnnotationLevel	community
 AnnotationLevelScheme	community	
 Calibration	curation	
 CandidateSet	curation	
@@ -14,7 +14,7 @@ CostClassScheme	curation
 CurationInstrument	curation	
 Decision	curation	
 DecisionScheme	curation	
-DirectionScheme	community	
+DirectionScheme	curation
 EpistemicStatusScheme	curation	
 EvidenceKindScheme	curation	
 EvidenceLevelScheme	curation	
@@ -28,7 +28,7 @@ MeasurementNode	curation
 MeasurementStatusScheme	curation	
 Model	curation	
 NoveltyClassScheme	curation	
-Observation	community	http://purl.obolibrary.org/obo/SEPIO_0000002
+Observation	community
 OpenQuestion	curation	
 PartialStructure	curation	
 ProbeKindScheme	curation	
@@ -87,9 +87,9 @@ curatedWith	curation
 dataUnit	curation	
 decision	curation	
 decoyRule	local	
-dependsOn	community	http://www.w3.org/ns/prov#wasDerivedFrom
+dependsOn	community
 derivedFormula	local	
-direction	community	http://purl.obolibrary.org/obo/SEPIO_0000183
+direction	curation
 ecoClass	curation	
 effortObserved	curation	
 effortRequested	curation	
@@ -156,7 +156,7 @@ queryPrecursorMz	curation
 querySmiles	local	
 questionMotive	curation	
 questionText	curation	
-rank	local	
+rank	curation
 rankingSha256	curation	
 rationale	curation	
 rawScore	community	

@@ -10,6 +10,7 @@
 # Hand-written SHACL-SPARQL rules of the msa shapes, split from ms_annotation.shapes.ttl
 # (which keeps every target, severity and core constraint). LinkML cannot generate these
 # multi-node rules; MsAnnotationAdapter.shacl_shapes() loads both files as one graph.
+# Not standalone: without the core file these shapes have no target and validate nothing.
 
 # msa:ObservationShape: sh:targetClass msa:Observation (in the core file).
 msa:ObservationShape
