@@ -280,6 +280,11 @@ def _clone_observation(graph: rdflib.Graph, source: URIRef, target: URIRef) -> N
         graph.add((target, predicate, value))
 
 
+def test_015_pipeline_graph_conforms_under_current_shapes():
+    ok, report = _conforms(_load("msa_015_graph.ttl"))
+    assert ok, report
+
+
 def test_014_graph_conforms_under_015_shapes():
     ok, report = _conforms(_load("msa_014_graph.ttl"))
     assert ok, report

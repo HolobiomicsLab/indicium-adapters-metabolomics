@@ -243,6 +243,53 @@ def test_external_iris_are_known_and_live():
     assert all(row["obsolete"] == "false" for row in known.values())
 
 
+PIPELINE_GRAPH = ROOT / "tests/fixtures/msa_015_graph.ttl"
+OWN_VERSION_IRI = "https://w3id.org/asb/msa/0.15.0"
+EXEMPT_PREFIXES = (
+    "https://w3id.org/asb/msa/run/",
+    "urn:",
+    str(rdflib.RDF),
+    str(rdflib.RDFS),
+    str(rdflib.XSD),
+)
+
+
+def test_w3c_rows_are_terms_of_their_vocabulary():
+    # rdflib's PROV, DCTERMS and SKOS namespaces are strict: an unknown name raises.
+    strict = {
+        str(rdflib.namespace.PROV): rdflib.namespace.PROV,
+        str(rdflib.namespace.DCTERMS): rdflib.namespace.DCTERMS,
+        str(rdflib.namespace.SKOS): rdflib.namespace.SKOS,
+    }
+    checked = 0
+    for iri, row in external_terms().items():
+        if row["ontology"] != "w3c":
+            continue
+        for base, namespace in strict.items():
+            if iri.startswith(base):
+                getattr(namespace, iri[len(base):])
+                checked += 1
+    assert checked >= 18  # dcat:Dataset is skipped: rdflib's DCAT namespace is not strict
+
+
+def test_every_iri_the_pipeline_graph_uses_is_declared_or_tabled():
+    vocabulary = MsAnnotationAdapter().vocabulary()
+    known = external_terms()
+    graph = rdflib.Graph().parse(PIPELINE_GRAPH, format="turtle")
+    used = {p for _, p, _ in graph} | {o for _, _, o in graph if isinstance(o, rdflib.URIRef)}
+    unknown = set()
+    for iri in used:
+        text = str(iri)
+        if text.startswith(EXEMPT_PREFIXES) or text == OWN_VERSION_IRI:
+            continue
+        if text.startswith(str(MSA)):
+            if vocabulary.value(iri, rdflib.RDFS.label) is None:
+                unknown.add(text)
+        elif text not in known:
+            unknown.add(text)
+    assert unknown == set()
+
+
 def test_external_term_table_is_well_formed():
     expected_columns = {
         "iri",

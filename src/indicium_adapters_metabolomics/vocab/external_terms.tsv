@@ -101,3 +101,8 @@ http://purl.obolibrary.org/obo/CHMO_0002467	chmo	class	analyte	"A portion of mat
 http://purl.obolibrary.org/obo/MS_1002888	ms	class	small molecule confidence measure	The confidence score produced by a small molecule analysis software.	http://purl.obolibrary.org/obo/ms/4.2.18/ms.owl	false		2026-11-30
 http://purl.obolibrary.org/obo/STATO_0000703	stato	class	posterior probability	A statistic that represents the likelihood of a parameter of interest, after updating its prior probability with the observed data from the study.	2026-04-20	false		2026-11-30
 http://purl.obolibrary.org/obo/MS_1002890	ms	class	fragmentation score	The fragmentation confidence score.	http://purl.obolibrary.org/obo/ms/4.2.18/ms.owl	false		2026-11-30
+http://www.w3.org/ns/prov#Agent	w3c	class	Agent	An agent is something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent's activity.	PROV-O 2013-04-30	false		2026-11-30
+http://www.w3.org/ns/prov#Entity	w3c	class	Entity	An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary.	PROV-O 2013-04-30	false		2026-11-30
+http://www.w3.org/ns/prov#actedOnBehalfOf	w3c	property	actedOnBehalfOf	An object property to express the accountability of an agent towards another agent. The subordinate agent acted on behalf of the responsible agent in an actual activity.	PROV-O 2013-04-30	false		2026-11-30
+http://www.w3.org/ns/prov#value	w3c	property	value	Provides a value that is a direct representation of an entity.	PROV-O 2013-04-30	false		2026-11-30
+http://purl.org/dc/terms/subject	w3c	property	subject	A topic of the resource.	DCMI Metadata Terms 2020-01-20	false		2026-11-30

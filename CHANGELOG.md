@@ -44,6 +44,14 @@ All notable changes to this project will be documented in this file.
   `msa:AnnotationLevel` ~ MS:1002896. MS:1002890 (fragmentation score), which the
   metabopipe writer uses as a score measure, joins the verified term table.
 
+- `tests/fixtures/msa_015_graph.ttl`: the graph metabopipe writes at msa 0.15.0 (fixture run
+  two_rounds, probe-code fingerprint held constant). Tests check that it conforms and that
+  every IRI it uses is an msa term or a row of the verified term table.
+- Five W3C rows the pipeline graph uses join the term table, with label and definition read
+  from PROV-O 2013-04-30 and DCMI Metadata Terms: `prov:Agent`, `prov:Entity`,
+  `prov:actedOnBehalfOf`, `prov:value`, `dcterms:subject`. A test checks every PROV, DCTERMS
+  and SKOS row against rdflib's strict namespaces.
+
 ### Fixed
 - The vocabulary test's "anchored or msa:internal" check was vacuous: `any()` over generator
   objects is always true. It now requires an anchor outside msa (an msa-to-msa link is not one),
