@@ -383,3 +383,24 @@ def test_count_once_is_a_warning():
     ok, report = _conforms(graph)
     assert ok, report
     assert "CountOnceShape" in report
+
+
+def _interpretation_by(actor_kind: str, verdict: str) -> rdflib.Graph:
+    from tests.test_ms_annotation import _valid_graph
+
+    graph = _valid_graph()
+    node = rdflib.URIRef("https://example.org/interpretation")
+    graph.set((node, MSA.actorKind, Literal(actor_kind)))
+    graph.set((node, MSA.verdict, Literal(verdict)))
+    graph.set((node, MSA.confidenceLabel, Literal("none")))
+    return graph
+
+
+def test_the_pipeline_may_record_that_nothing_was_decided():
+    ok, report = _conforms(_interpretation_by("tool", "undecidable"))
+    assert ok, report
+
+
+def test_a_tool_cannot_give_a_verdict():
+    _refused(_interpretation_by("tool", "plausible"),
+             "A tool-attributed interpretation can only say undecidable.")

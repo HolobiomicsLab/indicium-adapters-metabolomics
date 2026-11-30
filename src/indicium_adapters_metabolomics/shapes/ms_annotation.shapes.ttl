@@ -317,7 +317,22 @@ msa:InterpretationShape
         sh:path msa:actorKind ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:in ( "agent" "human" )
+        sh:in ( "agent" "human" "tool" )
+    ] ;
+    # 0.15: when no agent answered, the pipeline closes the run itself; it may only say
+    # that nothing was decided.
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A tool-attributed interpretation can only say undecidable." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:actorKind ?kind ;
+                      msa:verdict ?verdict .
+                FILTER (STR(?kind) = "tool" && STR(?verdict) != "undecidable")
+            }
+        """
     ] ;
     sh:property [
         sh:path msa:epistemicStatus ;
