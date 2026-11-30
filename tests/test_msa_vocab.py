@@ -43,6 +43,33 @@ def _msa_terms(graph: rdflib.Graph) -> set[rdflib.URIRef]:
     }
 
 
+def _unclassified(graph: rdflib.Graph) -> dict[str, list[str]]:
+    """msa terms missing a label, a definition, or an anchor outside msa (or msa:internal)."""
+    missing: dict[str, list[str]] = {}
+    for term in sorted(_msa_terms(graph), key=str):
+        absent = []
+        if graph.value(term, rdflib.RDFS.label) is None:
+            absent.append("rdfs:label")
+        if graph.value(term, SKOS.definition) is None:
+            absent.append("skos:definition")
+        aligned = any(
+            isinstance(obj, rdflib.URIRef) and not str(obj).startswith(str(MSA))
+            for predicate in MAPPING_PREDICATES
+            for obj in graph.objects(term, predicate)
+        )
+        application_value = (
+            (term, rdflib.RDF.type, SKOS.Concept) in graph
+            and graph.value(term, SKOS.inScheme) is not None
+        )
+        application_scheme = (term, rdflib.RDF.type, SKOS.ConceptScheme) in graph
+        internal = graph.value(term, MSA.internal) == rdflib.Literal(True)
+        if not (aligned or application_value or application_scheme or internal):
+            absent.append("alignment or msa:internal")
+        if absent:
+            missing[str(term)] = absent
+    return missing
+
+
 def _list_values(graph: rdflib.Graph, head: rdflib.term.Node) -> set[str]:
     return {str(value) for value in Collection(graph, head)}
 
@@ -88,26 +115,19 @@ def test_vocabulary_parses_and_declares_the_ontology():
 
 
 def test_every_msa_term_is_labelled_defined_and_mapped():
-    graph = MsAnnotationAdapter().vocabulary()
-    missing: dict[str, list[str]] = {}
-    for term in sorted(_msa_terms(graph), key=str):
-        absent = []
-        if graph.value(term, rdflib.RDFS.label) is None:
-            absent.append("rdfs:label")
-        if graph.value(term, SKOS.definition) is None:
-            absent.append("skos:definition")
-        aligned = any(graph.objects(term, predicate) for predicate in MAPPING_PREDICATES)
-        application_value = (
-            (term, rdflib.RDF.type, SKOS.Concept) in graph
-            and graph.value(term, SKOS.inScheme) is not None
-        )
-        application_scheme = (term, rdflib.RDF.type, SKOS.ConceptScheme) in graph
-        internal = graph.value(term, MSA.internal) == rdflib.Literal(True)
-        if not (aligned or application_value or application_scheme or internal):
-            absent.append("alignment or msa:internal")
-        if absent:
-            missing[str(term)] = absent
-    assert not missing
+    assert _unclassified(MsAnnotationAdapter().vocabulary()) == {}
+
+
+def test_unanchored_term_is_reported():
+    graph = rdflib.Graph()
+    for name in ("Foo", "Bar"):
+        graph.add((MSA[name], rdflib.RDFS.label, rdflib.Literal(name)))
+        graph.add((MSA[name], SKOS.definition, rdflib.Literal(f"A {name}.")))
+    graph.add((MSA.Foo, rdflib.RDF.type, rdflib.OWL.Class))
+    graph.add((MSA.Bar, rdflib.RDFS.subClassOf, MSA.Foo))  # msa to msa is not an anchor
+    reported = _unclassified(graph)
+    assert reported[str(MSA.Foo)] == ["alignment or msa:internal"]
+    assert reported[str(MSA.Bar)] == ["alignment or msa:internal"]
 
 
 def test_every_literal_the_shapes_allow_has_a_concept():

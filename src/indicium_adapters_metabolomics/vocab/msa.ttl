@@ -379,12 +379,12 @@ msa:roleVocabulary a skos:Concept ; rdfs:label "vocabulary" ; skos:prefLabel "vo
 
 # Curation loop: rounds, committed ranks and open questions (0.14.0)
 
-msa:OpenQuestion a owl:Class ; rdfs:label "open question" ; skos:definition "A question an agent leaves open after a curation round, with the probe it requests to settle it; resolved by the observations that probe produced." .
-msa:loopRound a owl:DatatypeProperty ; rdfs:label "loop round" ; skos:definition "Index of the curation round that produced an interpretation, decision or open question; round 0 is the tools-only round." ; rdfs:range xsd:nonNegativeInteger .
-msa:committedRank a owl:DatatypeProperty ; rdfs:label "committed rank" ; skos:definition "Rank an agent gave a candidate before seeing the tool results of the round, recorded to separate prior judgement from evidence-driven revision." ; rdfs:range xsd:positiveInteger .
-msa:questionText a owl:DatatypeProperty ; rdfs:label "question text" ; skos:definition "The open question as the agent wrote it." ; rdfs:domain msa:OpenQuestion ; rdfs:range xsd:string .
-msa:requestsProbe a owl:DatatypeProperty ; rdfs:label "requests probe" ; skos:definition "Name of the probe an open question asks the loop to run." ; rdfs:domain msa:OpenQuestion ; rdfs:range xsd:string .
-msa:resolvedBy a owl:ObjectProperty ; rdfs:label "resolved by" ; skos:definition "Links an open question to the observations that answered it." ; rdfs:domain msa:OpenQuestion ; rdfs:range msa:Observation .
+msa:OpenQuestion a owl:Class ; rdfs:label "open question" ; skos:definition "A question an agent leaves open after a curation round, with the probe it requests to settle it; resolved by the observations that probe produced." ; msa:internal true .
+msa:loopRound a owl:DatatypeProperty ; rdfs:label "loop round" ; skos:definition "Index of the curation round that produced an interpretation, decision or open question; round 0 is the tools-only round." ; rdfs:range xsd:nonNegativeInteger ; msa:internal true .
+msa:committedRank a owl:DatatypeProperty ; rdfs:label "committed rank" ; skos:definition "Rank an agent gave a candidate before seeing the tool results of the round, recorded to separate prior judgement from evidence-driven revision." ; rdfs:range xsd:positiveInteger ; msa:internal true .
+msa:questionText a owl:DatatypeProperty ; rdfs:label "question text" ; skos:definition "The open question as the agent wrote it." ; rdfs:domain msa:OpenQuestion ; rdfs:range xsd:string ; msa:internal true .
+msa:requestsProbe a owl:DatatypeProperty ; rdfs:label "requests probe" ; skos:definition "Name of the probe an open question asks the loop to run." ; rdfs:domain msa:OpenQuestion ; rdfs:range xsd:string ; msa:internal true .
+msa:resolvedBy a owl:ObjectProperty ; rdfs:label "resolved by" ; skos:definition "Links an open question to the observations that answered it." ; rdfs:domain msa:OpenQuestion ; rdfs:range msa:Observation ; msa:internal true .
 
 # Annotation graph: hypotheses, statements, tools (0.15.0)
 

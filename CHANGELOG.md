@@ -44,6 +44,14 @@ All notable changes to this project will be documented in this file.
   `msa:AnnotationLevel` ~ MS:1002896. MS:1002890 (fragmentation score), which the
   metabopipe writer uses as a score measure, joins the verified term table.
 
+### Fixed
+- The vocabulary test's "anchored or msa:internal" check was vacuous: `any()` over generator
+  objects is always true. It now requires an anchor outside msa (an msa-to-msa link is not one),
+  and the six curation-loop terms it then reported (`OpenQuestion`, `loopRound`,
+  `committedRank`, `questionText`, `requestsProbe`, `resolvedBy`) are flagged `msa:internal`.
+  Annotation only. A curation ledger that already catalogued 0.15.0 keeps the older text,
+  because the loader skips catalogued versions.
+
 ## [0.14.0] — 2026-11-29
 
 ### Added
