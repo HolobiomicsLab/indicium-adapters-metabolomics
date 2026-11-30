@@ -7,6 +7,8 @@
 @prefix obi: <http://purl.obolibrary.org/obo/OBI_> .
 @prefix ro: <http://purl.obolibrary.org/obo/RO_> .
 @prefix sepio: <http://purl.obolibrary.org/obo/SEPIO_> .
+@prefix chmo: <http://purl.obolibrary.org/obo/CHMO_> .
+@prefix stato: <http://purl.obolibrary.org/obo/STATO_> .
 @prefix sio: <http://semanticscience.org/resource/SIO_> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -86,7 +88,8 @@ msa:MeasurementNode a owl:Class ;
 msa:AnnotationLevel a owl:Class ;
     rdfs:label "annotation level" ;
     skos:definition "A node carrying a Schymanski high-resolution MS compound-identification level." ;
-    skos:closeMatch ms:1002955 .
+    skos:closeMatch ms:1002955 ;
+    skos:relatedMatch ms:1002896 .
 
 # Concept schemes
 
@@ -300,7 +303,7 @@ msa:verdict a owl:DatatypeProperty ; rdfs:label "verdict" ; skos:definition "Lit
 msa:decision a owl:DatatypeProperty ; rdfs:label "decision" ; skos:definition "Literal curator workflow transition retained for existing graphs." ; rdfs:domain msa:Decision ; rdfs:range xsd:string ; skos:relatedMatch prov:Activity .
 msa:confidenceLabel a owl:DatatypeProperty ; rdfs:label "confidence label" ; skos:definition "Literal qualitative confidence retained for existing graphs and joined to ConfidenceScheme by notation." ; rdfs:domain msa:Interpretation ; rdfs:range xsd:string ; skos:closeMatch sepio:0000167 .
 msa:confidenceValue a owl:DatatypeProperty ; rdfs:label "confidence value" ; skos:definition "Numeric confidence score from zero to one." ; rdfs:domain msa:Interpretation ; rdfs:range xsd:decimal ; skos:closeMatch sepio:0000168 .
-msa:probeStrength a owl:DatatypeProperty ; rdfs:label "probe strength" ; skos:definition "Numeric or calibration-state strength of an evidence line." ; rdfs:domain msa:Observation ; skos:closeMatch sepio:0000132 .
+msa:probeStrength a owl:DatatypeProperty ; rdfs:label "probe strength" ; skos:definition "Numeric or calibration-state strength of an evidence line." ; rdfs:domain msa:Observation ; skos:closeMatch sepio:0000132 ; skos:relatedMatch sepio:0000429 .
 msa:actorKind a owl:DatatypeProperty ; rdfs:label "actor kind" ; skos:definition "Literal kind of actor responsible for a curation record." ; rdfs:range xsd:string ; msa:internal true .
 msa:epistemicStatus a owl:DatatypeProperty ; rdfs:label "epistemic status" ; skos:definition "Literal observed, inferred, proposed or asserted status of a curation record." ; rdfs:range xsd:string ; msa:internal true .
 msa:measurement a owl:DatatypeProperty ; rdfs:label "measurement JSON" ; skos:definition "Replay-preserving JSON measurement payload retained for old and current graphs." ; rdfs:domain msa:Observation ; rdfs:range rdf:JSON ; msa:internal true .
@@ -388,7 +391,7 @@ msa:resolvedBy a owl:ObjectProperty ; rdfs:label "resolved by" ; skos:definition
 msa:Analyte a owl:Class ;
     rdfs:label "analyte" ;
     skos:definition "The unknown compound under study, shared by its ion signals and annotation hypotheses." ;
-    msa:internal true .
+    skos:closeMatch chmo:0002467 .
 msa:IonSignal a owl:Class ;
     rdfs:label "ion signal" ;
     skos:definition "One observed ion species of an analyte, with its measured mass-to-charge ratio." ;
@@ -523,11 +526,12 @@ msa:hypothesisKind a owl:DatatypeProperty ; rdfs:label "hypothesis kind" ; skos:
 msa:givenByInput a owl:DatatypeProperty ; rdfs:label "given by input" ; skos:definition "Whether an ion-form hypothesis was supplied by the input rather than inferred." ; rdfs:domain asb:Claim ; rdfs:range xsd:boolean ; msa:internal true .
 msa:rawScore a owl:DatatypeProperty ; rdfs:label "raw score" ; skos:definition "The tool's unmodified numeric score for the hypothesis." ; rdfs:domain msa:Observation ; rdfs:range xsd:decimal ; msa:internal true .
 msa:scoreName a owl:DatatypeProperty ; rdfs:label "score name" ; skos:definition "The tool-defined name of the raw score reported by an observation." ; rdfs:domain msa:Observation ; rdfs:range xsd:string ; msa:internal true .
+msa:scoreMeasure a owl:ObjectProperty ; rdfs:label "score measure" ; skos:definition "The ontology term naming the kind of score an observation reports, such as a PSI-MS small molecule confidence measure; written only when a verified term fits the score." ; rdfs:domain msa:Observation ; skos:relatedMatch ms:1002888 .
 msa:higherIsBetter a owl:DatatypeProperty ; rdfs:label "higher is better" ; skos:definition "Whether a larger raw score represents stronger support for the hypothesis." ; rdfs:domain msa:Observation ; rdfs:range xsd:boolean ; msa:internal true .
 msa:scoreRank a owl:DatatypeProperty ; rdfs:label "score rank" ; skos:definition "The positive ordinal place of a hypothesis in the named candidate set." ; rdfs:domain msa:Observation ; rdfs:range xsd:positiveInteger ; msa:internal true .
 msa:setSize a owl:DatatypeProperty ; rdfs:label "set size" ; skos:definition "The positive number of hypotheses in a candidate set or ranked observation." ; rdfs:range xsd:positiveInteger ; msa:internal true .
 msa:marginToNext a owl:DatatypeProperty ; rdfs:label "margin to next" ; skos:definition "The score gap from a ranked hypothesis to the next candidate in the tool's own unit." ; rdfs:domain msa:Observation ; rdfs:range xsd:decimal ; msa:internal true .
-msa:probability a owl:DatatypeProperty ; rdfs:label "probability" ; skos:definition "A calibrated probability from zero to one that the hypothesis holds." ; rdfs:domain msa:Observation ; rdfs:range xsd:decimal ; msa:internal true .
+msa:probability a owl:DatatypeProperty ; rdfs:label "probability" ; skos:definition "A calibrated probability from zero to one that the hypothesis holds." ; rdfs:domain msa:Observation ; rdfs:range xsd:decimal ; skos:relatedMatch stato:0000703 .
 msa:inDomain a owl:DatatypeProperty ; rdfs:label "in calibration domain" ; skos:definition "Whether a query lies inside, outside or at an unknown relation to the calibration domain." ; rdfs:domain msa:Observation ; rdfs:range xsd:string ; msa:internal true .
 msa:inDomainReason a owl:DatatypeProperty ; rdfs:label "in-domain reason" ; skos:definition "The reason for the observation's in-domain assessment." ; rdfs:domain msa:Observation ; rdfs:range xsd:string ; msa:internal true .
 msa:statementStatus a owl:DatatypeProperty ; rdfs:label "statement status" ; skos:definition "The computed, not-observed or not-computed status of an observation statement." ; rdfs:domain msa:Observation ; rdfs:range xsd:string ; msa:internal true .

@@ -77,6 +77,7 @@ msa:inCandidateSet a rdf:Property .
 msa:candidateSet a rdf:Property .
 msa:rawScore a rdf:Property .
 msa:scoreName a rdf:Property .
+msa:scoreMeasure a rdf:Property .
 msa:higherIsBetter a rdf:Property .
 msa:scoreRank a rdf:Property .
 msa:setSize a rdf:Property .
@@ -946,6 +947,11 @@ msa:ScoreStatementShape
         sh:path msa:scoreName ;
         sh:maxCount 1 ;
         sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:scoreMeasure ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
     ] ;
     sh:property [
         sh:path msa:rawScore ;

@@ -358,6 +358,7 @@ GRAPH_OBJECT_PROPERTIES = {
     "requestsTool": MSA.Tool,
     "produced": MSA.Observation,
     "onBehalfOf": None,
+    "scoreMeasure": None,
 }
 GRAPH_DATATYPE_PROPERTIES = {
     "signalMz": rdflib.XSD.decimal,
@@ -444,6 +445,25 @@ def test_graph_terms_present():
     for name, datatype in GRAPH_DATATYPE_PROPERTIES.items():
         assert (MSA[name], rdflib.RDF.type, rdflib.OWL.DatatypeProperty) in graph, name
         assert graph.value(MSA[name], rdflib.RDFS.range) == datatype, name
+
+
+OBO = rdflib.Namespace("http://purl.obolibrary.org/obo/")
+# The anchors msa shares with MetaboLinkAI, MetaboKG and indicium (study of 30 Nov 2026).
+SHARED_ANCHORS = {
+    (MSA.scoreMeasure, SKOS.relatedMatch, OBO.MS_1002888),
+    (MSA.probeStrength, SKOS.relatedMatch, OBO.SEPIO_0000429),
+    (MSA.probability, SKOS.relatedMatch, OBO.STATO_0000703),
+    (MSA.Analyte, SKOS.closeMatch, OBO.CHMO_0002467),
+    (MSA.AnnotationLevel, SKOS.relatedMatch, OBO.MS_1002896),
+}
+
+
+def test_anchors_shared_with_metabolinkai_and_indicium():
+    graph = MsAnnotationAdapter().vocabulary()
+    assert {triple for triple in SHARED_ANCHORS if triple not in graph} == set()
+    assert graph.value(MSA.scoreMeasure, rdflib.RDFS.domain) == MSA.Observation
+    known = external_terms()
+    assert all(str(obj) in known for _, _, obj in SHARED_ANCHORS)
 
 
 def test_closed_lists_match_the_python_sets():

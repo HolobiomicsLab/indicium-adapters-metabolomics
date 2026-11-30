@@ -73,6 +73,30 @@ def test_the_other_analyte_helper_alone_conforms():
     assert ok, report
 
 
+def test_score_measure_as_an_ontology_term_conforms():
+    graph = _ms2()
+    fragmentation_score = URIRef("http://purl.obolibrary.org/obo/MS_1002890")
+    graph.add((EX["obs-rank"], MSA.scoreMeasure, fragmentation_score))
+    ok, report = _conforms(graph)
+    assert ok, report
+
+
+def test_score_measure_as_a_literal_is_refused():
+    graph = _ms2()
+    graph.add((EX["obs-rank"], MSA.scoreMeasure, Literal("MS:1002890")))
+    ok, _ = _conforms(graph)
+    assert not ok
+
+
+def test_two_score_measures_are_refused():
+    graph = _ms2()
+    for term in ("MS_1002890", "MS_1002891"):
+        graph.add((EX["obs-rank"], MSA.scoreMeasure,
+                   URIRef(f"http://purl.obolibrary.org/obo/{term}")))
+    ok, _ = _conforms(graph)
+    assert not ok
+
+
 def test_probability_without_calibration_is_refused():
     graph = _ms2()
     graph.remove((EX["obs-prob"], MSA.calibratedBy, None))

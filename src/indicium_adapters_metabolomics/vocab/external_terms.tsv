@@ -97,3 +97,7 @@ https://w3id.org/indicium/eco_code	indicium	property	eco_code	ASB-subset ECO cla
 https://w3id.org/indicium/edam_operation	indicium	property	edam_operation	EDAM operation IRI (e.g. http://edamontology.org/operation_3215).	indicium-standard 2.0.0	false		2026-11-27
 https://w3id.org/indicium/of_dataset	indicium	property	of_dataset		indicium-standard 2.0.0	false		2026-11-27
 http://purl.org/dc/terms/conformsTo	w3c	property	conforms to	An established standard to which the described resource conforms.	DCMI Metadata Terms 2020-01-20	false		2026-11-29
+http://purl.obolibrary.org/obo/CHMO_0002467	chmo	class	analyte	"A portion of material that is ""the component of a system to be analysed""."	2026-05-27	false		2026-11-30
+http://purl.obolibrary.org/obo/MS_1002888	ms	class	small molecule confidence measure	The confidence score produced by a small molecule analysis software.	http://purl.obolibrary.org/obo/ms/4.2.18/ms.owl	false		2026-11-30
+http://purl.obolibrary.org/obo/SEPIO_0000429	sepio	property	evidence_line_strength_score	A numerical value that quantifies the strength of evidence provided by a line of evidence. This is a counterpart to the evidence_line_strength object property - for use when the strength of evidence is captured using a quantitiative score/measure.	2023-06-13	false		2026-11-30
+http://purl.obolibrary.org/obo/STATO_0000703	stato	class	posterior probability	A statistic that represents the likelihood of a parameter of interest, after updating its prior probability with the observed data from the study.	2026-04-20	false		2026-11-30
