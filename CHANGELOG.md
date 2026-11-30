@@ -37,6 +37,12 @@ All notable changes to this project will be documented in this file.
 - Closed concept schemes for acquisition levels, hypothesis kinds, calibration domains,
   tool statuses, cost classes, profile flags, set methods, question motives, request
   outcomes and novelty classes; statement statuses reuse the measurement-status scheme.
+- `msa:scoreMeasure`: the ontology term naming a score's kind (relatedMatch MS:1002888,
+  small molecule confidence measure), one IRI at most per observation.
+- Correspondences to anchors shared with MetaboLinkAI and indicium, each checked in OLS4
+  on 2026-11-30: `msa:probability` ~ STATO:0000703, `msa:Analyte` ~ CHMO:0002467,
+  `msa:AnnotationLevel` ~ MS:1002896. MS:1002890 (fragmentation score), which the
+  metabopipe writer uses as a score measure, joins the verified term table.
 
 ## [0.14.0] — 2026-11-29
 

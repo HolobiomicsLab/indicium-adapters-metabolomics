@@ -451,7 +451,6 @@ OBO = rdflib.Namespace("http://purl.obolibrary.org/obo/")
 # The anchors msa shares with MetaboLinkAI, MetaboKG and indicium (study of 30 Nov 2026).
 SHARED_ANCHORS = {
     (MSA.scoreMeasure, SKOS.relatedMatch, OBO.MS_1002888),
-    (MSA.probeStrength, SKOS.relatedMatch, OBO.SEPIO_0000429),
     (MSA.probability, SKOS.relatedMatch, OBO.STATO_0000703),
     (MSA.Analyte, SKOS.closeMatch, OBO.CHMO_0002467),
     (MSA.AnnotationLevel, SKOS.relatedMatch, OBO.MS_1002896),
@@ -464,6 +463,17 @@ def test_anchors_shared_with_metabolinkai_and_indicium():
     assert graph.value(MSA.scoreMeasure, rdflib.RDFS.domain) == MSA.Observation
     known = external_terms()
     assert all(str(obj) in known for _, _, obj in SHARED_ANCHORS)
+
+
+def test_probe_strength_is_not_tied_to_a_likelihood_ratio():
+    # SEPIO:0000429 (evidence_line_strength_score) holds a likelihood ratio in MetaboLinkAI;
+    # msa:probeStrength holds a calibration state or an uncalibrated number, never a ratio.
+    graph = MsAnnotationAdapter().vocabulary()
+    assert OBO.SEPIO_0000429 not in set(graph.objects(MSA.probeStrength, None))
+
+
+def test_the_score_measures_the_pipeline_writes_are_verified():
+    assert external_terms()[str(OBO.MS_1002890)]["label"] == "fragmentation score"
 
 
 def test_closed_lists_match_the_python_sets():
