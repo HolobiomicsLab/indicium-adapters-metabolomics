@@ -58,6 +58,10 @@ msa:Analyte a rdfs:Class .
 msa:IonSignal a rdfs:Class .
 msa:CandidateSet a rdfs:Class .
 msa:Calibration a rdfs:Class .
+msa:Tool a rdfs:Class .
+msa:Model a rdfs:Class .
+msa:Profile a rdfs:Class .
+msa:ToolRequest a rdfs:Class .
 msa:aboutAnalyte a rdf:Property .
 msa:aboutIonSignal a rdf:Property .
 msa:ionSignalOf a rdf:Property .
@@ -82,6 +86,31 @@ msa:calibratedBy a rdf:Property .
 msa:inDomain a rdf:Property .
 msa:inDomainReason a rdf:Property .
 msa:statementStatus a rdf:Property .
+msa:usesModel a rdf:Property .
+msa:underProfile a rdf:Property .
+msa:concerns a rdf:Property .
+msa:answersQuestion a rdf:Property .
+msa:requestsTool a rdf:Property .
+msa:produced a rdf:Property .
+msa:actorVersion a rdf:Property .
+msa:modelSha256 a rdf:Property .
+msa:competitionTrained a rdf:Property .
+msa:nistDerived a rdf:Property .
+msa:usesSirius a rdf:Property .
+msa:needsNetwork a rdf:Property .
+msa:toolStatus a rdf:Property .
+msa:profileName a rdf:Property .
+msa:refusesFlag a rdf:Property .
+msa:setLevel a rdf:Property .
+msa:setMethod a rdf:Property .
+msa:calibrationMethod a rdf:Property .
+msa:calibrationSet a rdf:Property .
+msa:calibrationSetSize a rdf:Property .
+msa:calibrationDate a rdf:Property .
+msa:questionMotive a rdf:Property .
+msa:requestOutcome a rdf:Property .
+msa:skipReason a rdf:Property .
+msa:finalRank a rdf:Property .
 
 msa:ObservationShape
     a sh:NodeShape ;
@@ -673,6 +702,23 @@ msa:OpenQuestionShape
     sh:property [
         sh:path msa:resolvedBy ;
         sh:class msa:Observation
+    ] ;
+    sh:property [
+        sh:path msa:questionMotive ;
+        sh:maxCount 1 ;
+        sh:in (
+            "small_margin" "tools_disagree" "coverage" "out_of_domain"
+            "missing_evidence"
+        )
+    ] ;
+    sh:property [
+        sh:path msa:concerns ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:or (
+            [ sh:class asb:Claim ]
+            [ sh:class msa:Analyte ]
+        )
     ] .
 
 msa:LoopRoundShape
@@ -1010,6 +1056,315 @@ msa:DependenceScopeShape
                 UNION
                 { ?other msa:aboutAnalyte ?theirs . }
                 FILTER (?mine != ?theirs)
+            }
+        """
+    ] .
+
+# Tools and trained artefacts are explicit actors with the policy flags that a
+# run profile can refuse.
+msa:ToolShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Tool ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:actorVersion ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:nistDerived ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path msa:usesSirius ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path msa:needsNetwork ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path msa:competitionTrained ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path msa:toolStatus ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "run" "available" "refused_by_profile" "not_implemented" )
+    ] .
+
+msa:ModelShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Model ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:modelSha256 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:competitionTrained ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] .
+
+msa:ProfileShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Profile ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:profileName ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:refusesFlag ;
+        sh:in ( "nist_derived" "sirius" "network" "competition_trained" )
+    ] .
+
+msa:ProfileRuleShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Observation ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The active profile refuses a flag used by this observation's tool or model." ;
+        sh:select """
+            PREFIX indicium: <https://w3id.org/indicium/>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this ?profile ?flag ?actor
+            WHERE {
+                $this indicium:of_dataset ?dataset ;
+                      prov:wasGeneratedBy ?activity .
+                ?dataset msa:underProfile ?profile .
+                ?profile msa:refusesFlag ?flag .
+                {
+                    ?activity prov:wasAssociatedWith ?actor .
+                    ?actor a msa:Tool .
+                }
+                UNION
+                {
+                    ?activity msa:usesModel ?actor .
+                    ?actor a msa:Model .
+                }
+                FILTER (
+                    (STR(?flag) = "nist_derived"
+                        && EXISTS { ?actor msa:nistDerived true . })
+                    || (STR(?flag) = "sirius"
+                        && EXISTS { ?actor msa:usesSirius true . })
+                    || (STR(?flag) = "network"
+                        && EXISTS { ?actor msa:needsNetwork true . })
+                    || (STR(?flag) = "competition_trained"
+                        && EXISTS { ?actor msa:competitionTrained true . })
+                )
+            }
+        """
+    ] .
+
+msa:CandidateSetShape
+    a sh:NodeShape ;
+    sh:targetClass msa:CandidateSet ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:setLevel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "ion" "formula" "class" "structure" )
+    ] ;
+    sh:property [
+        sh:path msa:setMethod ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "given" "blind_enumeration" "known_structures" "library_hits" "bottom_up"
+        )
+    ] ;
+    sh:property [
+        sh:path msa:setSize ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:positiveInteger
+    ] .
+
+msa:CalibrationShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Calibration ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:calibrationMethod ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:calibrationSet ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:calibrationSetSize ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:positiveInteger
+    ] ;
+    sh:property [
+        sh:path msa:calibrationDate ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date
+    ] .
+
+msa:ToolRequestShape
+    a sh:NodeShape ;
+    sh:targetClass msa:ToolRequest ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:answersQuestion ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:OpenQuestion
+    ] ;
+    sh:property [
+        sh:path msa:requestsTool ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Tool
+    ] ;
+    sh:property [
+        sh:path msa:requestOutcome ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "run" "skipped" "refused_by_profile" )
+    ] ;
+    sh:property [
+        sh:path msa:produced ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Observation
+    ] ;
+    sh:property [
+        sh:path msa:skipReason ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A run tool request needs at least one produced observation." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:requestOutcome "run" .
+                FILTER NOT EXISTS { $this msa:produced ?observation . }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A skipped or profile-refused tool request needs a skip reason." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:requestOutcome ?outcome .
+                FILTER (STR(?outcome) IN ("skipped", "refused_by_profile"))
+                FILTER NOT EXISTS { $this msa:skipReason ?reason . }
+            }
+        """
+    ] .
+
+msa:FinalRankShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:finalRank ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:finalRank ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:positiveInteger
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A final rank is allowed only on an overall interpretation." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:finalRank ?rank .
+                FILTER NOT EXISTS {
+                    $this a msa:Interpretation ;
+                          msa:evidenceLevel "overall" .
+                }
+            }
+        """
+    ] .
+
+msa:ConfirmedCapShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Interpretation ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A confirmed hypothesis cannot entail a currently contradicted hypothesis." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this ?claim ?entailed ?contradicted
+            WHERE {
+                $this msa:aboutClaim ?claim ;
+                      msa:evidenceLevel "overall" ;
+                      msa:verdict "confirmed" .
+                FILTER NOT EXISTS { $this msa:superseded true . }
+                FILTER NOT EXISTS { ?newer prov:wasRevisionOf $this . }
+                ?claim msa:entails ?entailed .
+                ?contradicted a msa:Interpretation ;
+                              msa:aboutClaim ?entailed ;
+                              msa:evidenceLevel "overall" ;
+                              msa:verdict "contradicted" .
+                FILTER NOT EXISTS { ?contradicted msa:superseded true . }
+                FILTER NOT EXISTS { ?newerContradicted prov:wasRevisionOf ?contradicted . }
+            }
+        """
+    ] .
+
+msa:CountOnceShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Interpretation ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "CountOnceShape: cited observations with the same evidence basis count once." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?basis ?first ?second
+            WHERE {
+                $this msa:citesEvidence ?first, ?second .
+                ?first a msa:Observation ;
+                       msa:evidenceBasis ?basis .
+                ?second a msa:Observation ;
+                        msa:evidenceBasis ?basis .
+                FILTER (STR(?first) < STR(?second))
             }
         """
     ] .

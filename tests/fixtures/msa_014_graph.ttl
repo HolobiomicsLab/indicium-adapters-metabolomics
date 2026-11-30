@@ -1,0 +1,1287 @@
+# A graph written by metabopipe at msa 0.14.0 (fixture run two_rounds of the MS2 loop tests,
+# synthetic molecule). Kept to show that 0.15 shapes accept graphs written before.
+@prefix asb: <https://w3id.org/asb#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix indicium: <https://w3id.org/indicium/> .
+@prefix msa: <https://w3id.org/asb/msa#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-1-formula> a asb:Claim,
+        msa:AnnotationHypothesis ;
+    prov:wasAttributedTo "db"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:domainQualifier "has_molecular_formula"^^xsd:string ;
+    asb:object "C10H12O"^^xsd:string ;
+    asb:relation "has_molecular_formula"^^xsd:string ;
+    asb:subject "urn:metabopipe:ms2:molecule:mol-7"^^xsd:string ;
+    indicium:claim_status "draft" .
+
+<https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-1-ion-form> a asb:Claim,
+        msa:AnnotationHypothesis ;
+    prov:wasAttributedTo "db"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:domainQualifier "has_ion_form"^^xsd:string ;
+    asb:object "[M+H]+"^^xsd:string ;
+    asb:relation "has_ion_form"^^xsd:string ;
+    asb:subject "urn:metabopipe:ms2:molecule:mol-7"^^xsd:string ;
+    indicium:claim_status "draft" .
+
+<https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-2-formula> a asb:Claim,
+        msa:AnnotationHypothesis ;
+    prov:wasAttributedTo "db"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:domainQualifier "has_molecular_formula"^^xsd:string ;
+    asb:object "C10H12O"^^xsd:string ;
+    asb:relation "has_molecular_formula"^^xsd:string ;
+    asb:subject "urn:metabopipe:ms2:molecule:mol-7"^^xsd:string ;
+    indicium:claim_status "draft" .
+
+<https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-2-ion-form> a asb:Claim,
+        msa:AnnotationHypothesis ;
+    prov:wasAttributedTo "db"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:domainQualifier "has_ion_form"^^xsd:string ;
+    asb:object "[M+H]+"^^xsd:string ;
+    asb:relation "has_ion_form"^^xsd:string ;
+    asb:subject "urn:metabopipe:ms2:molecule:mol-7"^^xsd:string ;
+    indicium:claim_status "draft" .
+
+<https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-3-formula> a asb:Claim,
+        msa:AnnotationHypothesis ;
+    prov:wasAttributedTo "db"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:domainQualifier "has_molecular_formula"^^xsd:string ;
+    asb:object "C10H12O"^^xsd:string ;
+    asb:relation "has_molecular_formula"^^xsd:string ;
+    asb:subject "urn:metabopipe:ms2:molecule:mol-7"^^xsd:string ;
+    indicium:claim_status "draft" .
+
+<https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-3-ion-form> a asb:Claim,
+        msa:AnnotationHypothesis ;
+    prov:wasAttributedTo "db"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:domainQualifier "has_ion_form"^^xsd:string ;
+    asb:object "[M+H]+"^^xsd:string ;
+    asb:relation "has_ion_form"^^xsd:string ;
+    asb:subject "urn:metabopipe:ms2:molecule:mol-7"^^xsd:string ;
+    indicium:claim_status "draft" .
+
+<https://w3id.org/asb/msa/run/loop-test/decision/dec-mol-7-r1-C1> a msa:Decision ;
+    prov:wasAttributedTo <urn:metabopipe:agent:fake:fake> ;
+    msa:aboutClaim <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-1> ;
+    msa:actorKind "agent" ;
+    msa:citesEvidence <https://w3id.org/asb/msa/run/loop-test/interpretation/int-mol-7-r1-C1> ;
+    msa:committedRank "1"^^xsd:positiveInteger ;
+    msa:decision "proceed" ;
+    msa:epistemicStatus "inferred" ;
+    msa:loopRound "1"^^xsd:nonNegativeInteger ;
+    msa:rationale "round 1: final rank 1"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/decision/dec-mol-7-r1-C2> a msa:Decision ;
+    prov:wasAttributedTo <urn:metabopipe:agent:fake:fake> ;
+    msa:aboutClaim <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-2> ;
+    msa:actorKind "agent" ;
+    msa:citesEvidence <https://w3id.org/asb/msa/run/loop-test/interpretation/int-mol-7-r1-C2> ;
+    msa:committedRank "2"^^xsd:positiveInteger ;
+    msa:decision "proceed" ;
+    msa:epistemicStatus "inferred" ;
+    msa:loopRound "1"^^xsd:nonNegativeInteger ;
+    msa:rationale "round 1: final rank 2"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/decision/dec-mol-7-r2-C1> a msa:Decision ;
+    prov:wasAttributedTo <urn:metabopipe:agent:fake:fake> ;
+    msa:aboutClaim <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-1> ;
+    msa:actorKind "agent" ;
+    msa:citesEvidence <https://w3id.org/asb/msa/run/loop-test/interpretation/int-mol-7-r2-C1> ;
+    msa:committedRank "1"^^xsd:positiveInteger ;
+    msa:decision "proceed" ;
+    msa:epistemicStatus "inferred" ;
+    msa:loopRound "2"^^xsd:nonNegativeInteger ;
+    msa:rationale "round 2: final rank 2"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/decision/dec-mol-7-r2-C2> a msa:Decision ;
+    prov:wasAttributedTo <urn:metabopipe:agent:fake:fake> ;
+    msa:aboutClaim <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-2> ;
+    msa:actorKind "agent" ;
+    msa:citesEvidence <https://w3id.org/asb/msa/run/loop-test/interpretation/int-mol-7-r2-C2> ;
+    msa:committedRank "2"^^xsd:positiveInteger ;
+    msa:decision "proceed" ;
+    msa:epistemicStatus "inferred" ;
+    msa:loopRound "2"^^xsd:nonNegativeInteger ;
+    msa:rationale "round 2: final rank 1"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/open-question/d4cff1bac7b29015d907b04d> a msa:OpenQuestion ;
+    rdfs:label "Which formulae explain the peaks?"^^xsd:string ;
+    dcterms:subject "urn:metabopipe:ms2:molecule:mol-7"^^xsd:string ;
+    msa:loopRound "1"^^xsd:nonNegativeInteger ;
+    msa:questionText "Which formulae explain the peaks?"^^xsd:string ;
+    msa:requestsProbe "ms2_formula"^^xsd:string ;
+    msa:resolvedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-139b0f85af16af6f-ms2_formula_agreement>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-20d15672c4b6ca50-ms2_formula>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-20d15672c4b6ca50-ms2_formula>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-fe82436efbec52c4-ms2_formula_agreement>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/observation/obs-20d15672c4b6ca50-ms2_formula>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/observation/obs-4f4f6c5dad179b76-ms2_formula_agreement> .
+
+<https://w3id.org/asb/msa/run/loop-test/agent/metabopipe> a prov:SoftwareAgent ;
+    dcterms:identifier "metabopipe 0.1.0"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-139b0f85af16af6f-ms2_formula_agreement-0> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "formula_rank"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-139b0f85af16af6f-ms2_formula_agreement-1> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "explained_share"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-139b0f85af16af6f-ms2_formula_agreement-2> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "best_explained_share"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-204e50975270f41a-ms2_library-0> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    msa:measurementName "exact_hits"^^xsd:string ;
+    msa:measurementReason "no spectral index loaded"^^xsd:string ;
+    msa:measurementStatus "not_computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-20d15672c4b6ca50-ms2_formula-0> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value "C10H12O"^^xsd:string ;
+    msa:measurementName "best_formula"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-20d15672c4b6ca50-ms2_formula-1> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "best_explained_share"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-20d15672c4b6ca50-ms2_formula-2> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value "C10H12O:1.00"^^xsd:string ;
+    msa:measurementName "top_formulae"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-20d15672c4b6ca50-ms2_formula-3> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "n_formulae_scored"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-8dfb32246e0fdd62-ms2_mass_error-0> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value -0.0 ;
+    msa:measurementName "mass_error_ppm"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-8dfb32246e0fdd62-ms2_mass_error-1> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value "C10H12O"^^xsd:string ;
+    msa:measurementName "candidate_formula"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-0> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 148.088815 ;
+    msa:measurementName "neutral_mass"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-1> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 0.0 ;
+    msa:measurementName "neutral_mass_spread_ppm"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-2> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 2.0 ;
+    msa:measurementName "n_spectra"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-3> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value "consistent"^^xsd:string ;
+    msa:measurementName "mass_consistency"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-c3a15eb1423002a3-ms2_fragments-0> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 0.6211 ;
+    msa:measurementName "explained_share"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-c3a15eb1423002a3-ms2_fragments-1> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "best_share_among_candidates"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-c3a15eb1423002a3-ms2_fragments-2> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value "105.0335:2;77.0386:2;71.0491:2;133.0648:1;105.0335:2;77.0386:2;71.0491:2;133.0648:1"^^xsd:string ;
+    msa:measurementName "explained_peaks"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-c3a15eb1423002a3-ms2_fragments-3> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value ""^^xsd:string ;
+    msa:measurementName "unexplained_peaks"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-c3a15eb1423002a3-ms2_fragments-4> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 31.0 ;
+    msa:measurementName "n_fragments_generated"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/software/obs-139b0f85af16af6f-ms2_formula_agreement> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_formula_agreement@metabopipe-ms2-aafad1a4116980fd"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_4074"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/software/obs-204e50975270f41a-ms2_library> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_library@metabopipe-ms2-753d840b04439fe7"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_3801"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/software/obs-20d15672c4b6ca50-ms2_formula> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_formula@metabopipe-ms2-aafad1a4116980fd"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_4074"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/software/obs-8dfb32246e0fdd62-ms2_mass_error> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_mass_error@metabopipe-ms2-fa6a750f18ba9aaa"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_3214"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/software/obs-993e8d086ae07a87-ms2_mass_consistency> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_mass_consistency@metabopipe-ms2-fa6a750f18ba9aaa"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_3214"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/software/obs-c3a15eb1423002a3-ms2_fragments> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_fragments@metabopipe-ms2-8a60665f865d24ed"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_4074"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-204e50975270f41a-ms2_library-0> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    msa:measurementName "exact_hits"^^xsd:string ;
+    msa:measurementReason "no spectral index loaded"^^xsd:string ;
+    msa:measurementStatus "not_computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-20d15672c4b6ca50-ms2_formula-0> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value "C10H12O"^^xsd:string ;
+    msa:measurementName "best_formula"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-20d15672c4b6ca50-ms2_formula-1> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "best_explained_share"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-20d15672c4b6ca50-ms2_formula-2> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value "C10H12O:1.00"^^xsd:string ;
+    msa:measurementName "top_formulae"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-20d15672c4b6ca50-ms2_formula-3> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "n_formulae_scored"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-31f5de3d834e652f-ms2_fragments-0> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "explained_share"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-31f5de3d834e652f-ms2_fragments-1> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "best_share_among_candidates"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-31f5de3d834e652f-ms2_fragments-2> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value "105.0335:1;77.0386:1;71.0491:1;133.0648:1;105.0335:1;77.0386:1;71.0491:1;133.0648:1"^^xsd:string ;
+    msa:measurementName "explained_peaks"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-31f5de3d834e652f-ms2_fragments-3> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value ""^^xsd:string ;
+    msa:measurementName "unexplained_peaks"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-31f5de3d834e652f-ms2_fragments-4> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 29.0 ;
+    msa:measurementName "n_fragments_generated"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-4a405b4d4acfa5fe-ms2_mass_error-0> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value -0.0 ;
+    msa:measurementName "mass_error_ppm"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-4a405b4d4acfa5fe-ms2_mass_error-1> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value "C10H12O"^^xsd:string ;
+    msa:measurementName "candidate_formula"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-0> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 148.088815 ;
+    msa:measurementName "neutral_mass"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-1> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 0.0 ;
+    msa:measurementName "neutral_mass_spread_ppm"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-2> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 2.0 ;
+    msa:measurementName "n_spectra"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-3> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value "consistent"^^xsd:string ;
+    msa:measurementName "mass_consistency"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-fe82436efbec52c4-ms2_formula_agreement-0> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "formula_rank"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-fe82436efbec52c4-ms2_formula_agreement-1> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "explained_share"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-fe82436efbec52c4-ms2_formula_agreement-2> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "best_explained_share"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/software/obs-204e50975270f41a-ms2_library> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_library@metabopipe-ms2-753d840b04439fe7"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_3801"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/software/obs-20d15672c4b6ca50-ms2_formula> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_formula@metabopipe-ms2-aafad1a4116980fd"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_4074"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/software/obs-31f5de3d834e652f-ms2_fragments> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_fragments@metabopipe-ms2-8a60665f865d24ed"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_4074"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/software/obs-4a405b4d4acfa5fe-ms2_mass_error> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_mass_error@metabopipe-ms2-fa6a750f18ba9aaa"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_3214"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/software/obs-993e8d086ae07a87-ms2_mass_consistency> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_mass_consistency@metabopipe-ms2-fa6a750f18ba9aaa"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_3214"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/software/obs-fe82436efbec52c4-ms2_formula_agreement> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_formula_agreement@metabopipe-ms2-aafad1a4116980fd"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_4074"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-17ea4db55032fce1-ms2_fragments-0> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "explained_share"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-17ea4db55032fce1-ms2_fragments-1> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "best_share_among_candidates"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-17ea4db55032fce1-ms2_fragments-2> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value "105.0335:1;77.0386:1;71.0491:1;133.0648:1;105.0335:1;77.0386:1;71.0491:1;133.0648:1"^^xsd:string ;
+    msa:measurementName "explained_peaks"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-17ea4db55032fce1-ms2_fragments-3> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value ""^^xsd:string ;
+    msa:measurementName "unexplained_peaks"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-17ea4db55032fce1-ms2_fragments-4> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 25.0 ;
+    msa:measurementName "n_fragments_generated"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-204e50975270f41a-ms2_library-0> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    msa:measurementName "exact_hits"^^xsd:string ;
+    msa:measurementReason "no spectral index loaded"^^xsd:string ;
+    msa:measurementStatus "not_computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-20d15672c4b6ca50-ms2_formula-0> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value "C10H12O"^^xsd:string ;
+    msa:measurementName "best_formula"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-20d15672c4b6ca50-ms2_formula-1> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "best_explained_share"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-20d15672c4b6ca50-ms2_formula-2> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value "C10H12O:1.00"^^xsd:string ;
+    msa:measurementName "top_formulae"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-20d15672c4b6ca50-ms2_formula-3> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "n_formulae_scored"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-4f4f6c5dad179b76-ms2_formula_agreement-0> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "formula_rank"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-4f4f6c5dad179b76-ms2_formula_agreement-1> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "explained_share"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-4f4f6c5dad179b76-ms2_formula_agreement-2> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 1.0 ;
+    msa:measurementName "best_explained_share"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-0> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 148.088815 ;
+    msa:measurementName "neutral_mass"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-1> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 0.0 ;
+    msa:measurementName "neutral_mass_spread_ppm"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-2> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value 2.0 ;
+    msa:measurementName "n_spectra"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-3> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value "consistent"^^xsd:string ;
+    msa:measurementName "mass_consistency"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-ef6cb09e55c75e43-ms2_mass_error-0> a obo:IAO_0000109,
+        msa:MeasurementNode ;
+    rdf:value -0.0 ;
+    msa:measurementName "mass_error_ppm"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-ef6cb09e55c75e43-ms2_mass_error-1> a obo:IAO_0000027,
+        msa:MeasurementNode ;
+    rdf:value "C10H12O"^^xsd:string ;
+    msa:measurementName "candidate_formula"^^xsd:string ;
+    msa:measurementStatus "computed"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/observation/obs-17ea4db55032fce1-ms2_fragments> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-17ea4db55032fce1-ms2_fragments> ;
+    obo:SEPIO_0000183 obo:SEPIO_0000403 ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-3> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-17ea4db55032fce1-ms2_fragments> ;
+    msa:actorKind "tool" ;
+    msa:direction "supports" ;
+    msa:ecoClass obo:ECO_0000251 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "structure" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-17ea4db55032fce1-ms2_fragments-0>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-17ea4db55032fce1-ms2_fragments-1>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-17ea4db55032fce1-ms2_fragments-2>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-17ea4db55032fce1-ms2_fragments-3>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-17ea4db55032fce1-ms2_fragments-4> ;
+    msa:measurement "{\"name\":\"best_share_among_candidates\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"explained_peaks\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"105.0335:1;77.0386:1;71.0491:1;133.0648:1;105.0335:1;77.0386:1;71.0491:1;133.0648:1\"}"^^rdf:JSON,
+        "{\"name\":\"explained_share\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"n_fragments_generated\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":25.0}"^^rdf:JSON,
+        "{\"name\":\"unexplained_peaks\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"\"}"^^rdf:JSON ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/observation/obs-204e50975270f41a-ms2_library> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-204e50975270f41a-ms2_library> ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-3> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-204e50975270f41a-ms2_library> ;
+    msa:actorKind "tool" ;
+    msa:direction "not_computed" ;
+    msa:ecoClass obo:ECO_0000251 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "sota" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-204e50975270f41a-ms2_library-0> ;
+    msa:measurement "{\"name\":\"exact_hits\",\"reason\":\"no spectral index loaded\",\"status\":\"not_computed\",\"unit\":null,\"value\":null}"^^rdf:JSON ;
+    msa:notComputedReason "no spectral index loaded"^^xsd:string ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/observation/obs-ef6cb09e55c75e43-ms2_mass_error> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-ef6cb09e55c75e43-ms2_mass_error> ;
+    obo:SEPIO_0000183 obo:SEPIO_0000403 ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-3> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-ef6cb09e55c75e43-ms2_mass_error> ;
+    msa:actorKind "tool" ;
+    msa:dependsOn <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/observation/obs-993e8d086ae07a87-ms2_mass_consistency> ;
+    msa:direction "supports" ;
+    msa:ecoClass obo:ECO_0001096 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "ion" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-ef6cb09e55c75e43-ms2_mass_error-0>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-ef6cb09e55c75e43-ms2_mass_error-1> ;
+    msa:measurement "{\"name\":\"candidate_formula\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"C10H12O\"}"^^rdf:JSON,
+        "{\"name\":\"mass_error_ppm\",\"reason\":null,\"status\":\"computed\",\"unit\":\"ppm\",\"value\":-0.0}"^^rdf:JSON ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/software/obs-17ea4db55032fce1-ms2_fragments> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_fragments@metabopipe-ms2-8a60665f865d24ed"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_4074"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/software/obs-204e50975270f41a-ms2_library> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_library@metabopipe-ms2-753d840b04439fe7"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_3801"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/software/obs-20d15672c4b6ca50-ms2_formula> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_formula@metabopipe-ms2-aafad1a4116980fd"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_4074"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/software/obs-4f4f6c5dad179b76-ms2_formula_agreement> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_formula_agreement@metabopipe-ms2-aafad1a4116980fd"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_4074"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/software/obs-993e8d086ae07a87-ms2_mass_consistency> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_mass_consistency@metabopipe-ms2-fa6a750f18ba9aaa"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_3214"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/software/obs-ef6cb09e55c75e43-ms2_mass_error> a prov:SoftwareAgent ;
+    rdfs:label "metabopipe.curate.ms2_mass_error@metabopipe-ms2-fa6a750f18ba9aaa"^^xsd:string ;
+    indicium:edam_operation "http://edamontology.org/operation_3214"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/interpretation/int-mol-7-r2-C1> a obo:SEPIO_0000001,
+        msa:Interpretation ;
+    obo:RO_0002558 obo:ECO_0007679 ;
+    obo:SEPIO_0000167 msa:confidenceHigh ;
+    obo:SEPIO_0000183 obo:SEPIO_0000405 ;
+    obo:SEPIO_0000197 msa:verdictPlausible ;
+    prov:wasAttributedTo <urn:metabopipe:agent:fake:fake> ;
+    prov:wasRevisionOf <https://w3id.org/asb/msa/run/loop-test/interpretation/int-mol-7-r1-C1> ;
+    msa:aboutClaim <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-1> ;
+    msa:actorKind "agent" ;
+    msa:candidateRank 1 ;
+    msa:citesEvidence <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-139b0f85af16af6f-ms2_formula_agreement>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-204e50975270f41a-ms2_library>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-20d15672c4b6ca50-ms2_formula>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-8dfb32246e0fdd62-ms2_mass_error>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-993e8d086ae07a87-ms2_mass_consistency>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-c3a15eb1423002a3-ms2_fragments> ;
+    msa:committedRank "1"^^xsd:positiveInteger ;
+    msa:confidenceLabel "high" ;
+    msa:epistemicStatus "inferred" ;
+    msa:evidenceLevel "structure" ;
+    msa:loopRound "2"^^xsd:nonNegativeInteger ;
+    msa:rationale "supporting: 105.0335 benzoyl. conflicting: none."^^xsd:string ;
+    msa:verdict "plausible" .
+
+<https://w3id.org/asb/msa/run/loop-test/interpretation/int-mol-7-r2-C2> a obo:SEPIO_0000001,
+        msa:Interpretation ;
+    obo:RO_0002558 obo:ECO_0007679 ;
+    obo:SEPIO_0000167 msa:confidenceLow ;
+    obo:SEPIO_0000183 obo:SEPIO_0000405 ;
+    obo:SEPIO_0000197 msa:verdictUndecidable ;
+    prov:wasAttributedTo <urn:metabopipe:agent:fake:fake> ;
+    prov:wasRevisionOf <https://w3id.org/asb/msa/run/loop-test/interpretation/int-mol-7-r1-C2> ;
+    msa:aboutClaim <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-2> ;
+    msa:actorKind "agent" ;
+    msa:candidateRank 2 ;
+    msa:citesEvidence <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-204e50975270f41a-ms2_library>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-20d15672c4b6ca50-ms2_formula>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-31f5de3d834e652f-ms2_fragments>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-4a405b4d4acfa5fe-ms2_mass_error>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-993e8d086ae07a87-ms2_mass_consistency>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-fe82436efbec52c4-ms2_formula_agreement> ;
+    msa:committedRank "2"^^xsd:positiveInteger ;
+    msa:confidenceLabel "low" ;
+    msa:epistemicStatus "inferred" ;
+    msa:evidenceLevel "structure" ;
+    msa:loopRound "2"^^xsd:nonNegativeInteger ;
+    msa:rationale "agent verdict disfavoured has no disfavoured-grade observation; recorded as undecidable. supporting: none. conflicting: 105.0335 needs two cuts."^^xsd:string ;
+    msa:verdict "undecidable" .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-139b0f85af16af6f-ms2_formula_agreement> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-139b0f85af16af6f-ms2_formula_agreement> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018>,
+        <https://w3id.org/asb/msa/run/loop-test/input/NODGRWCMFMEGJH> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/software/obs-139b0f85af16af6f-ms2_formula_agreement> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"candidate\":\"NODGRWCMFMEGJH\",\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{\"max_formulae\":30,\"ppm\":5.0,\"tol_da\":0.005,\"top_k\":5},\"stage\":\"curate\",\"tool\":\"ms2_formula_agreement\",\"tool_version\":\"metabopipe-ms2-aafad1a4116980fd\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-204e50975270f41a-ms2_library> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-204e50975270f41a-ms2_library> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/software/obs-204e50975270f41a-ms2_library> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{},\"stage\":\"curate\",\"tool\":\"ms2_library\",\"tool_version\":\"metabopipe-ms2-753d840b04439fe7\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-20d15672c4b6ca50-ms2_formula> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-20d15672c4b6ca50-ms2_formula> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/software/obs-20d15672c4b6ca50-ms2_formula> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{\"max_formulae\":30,\"ppm\":5.0,\"tol_da\":0.005,\"top_k\":5},\"stage\":\"curate\",\"tool\":\"ms2_formula\",\"tool_version\":\"metabopipe-ms2-aafad1a4116980fd\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-8dfb32246e0fdd62-ms2_mass_error> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-8dfb32246e0fdd62-ms2_mass_error> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018>,
+        <https://w3id.org/asb/msa/run/loop-test/input/NODGRWCMFMEGJH> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/software/obs-8dfb32246e0fdd62-ms2_mass_error> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"candidate\":\"NODGRWCMFMEGJH\",\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{\"ppm\":10.0,\"support_ppm\":5.0},\"stage\":\"curate\",\"tool\":\"ms2_mass_error\",\"tool_version\":\"metabopipe-ms2-fa6a750f18ba9aaa\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-993e8d086ae07a87-ms2_mass_consistency> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-993e8d086ae07a87-ms2_mass_consistency> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/software/obs-993e8d086ae07a87-ms2_mass_consistency> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{\"ppm\":10.0,\"support_ppm\":5.0},\"stage\":\"curate\",\"tool\":\"ms2_mass_consistency\",\"tool_version\":\"metabopipe-ms2-fa6a750f18ba9aaa\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-c3a15eb1423002a3-ms2_fragments> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-c3a15eb1423002a3-ms2_fragments> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018>,
+        <https://w3id.org/asb/msa/run/loop-test/input/NODGRWCMFMEGJH> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/software/obs-c3a15eb1423002a3-ms2_fragments> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"candidate\":\"NODGRWCMFMEGJH\",\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{\"max_pairs\":20000,\"tol_da\":0.005,\"two_bond_weight\":0.6},\"stage\":\"curate\",\"tool\":\"ms2_fragments\",\"tool_version\":\"metabopipe-ms2-8a60665f865d24ed\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-204e50975270f41a-ms2_library> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-204e50975270f41a-ms2_library> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/software/obs-204e50975270f41a-ms2_library> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{},\"stage\":\"curate\",\"tool\":\"ms2_library\",\"tool_version\":\"metabopipe-ms2-753d840b04439fe7\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-20d15672c4b6ca50-ms2_formula> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-20d15672c4b6ca50-ms2_formula> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/software/obs-20d15672c4b6ca50-ms2_formula> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{\"max_formulae\":30,\"ppm\":5.0,\"tol_da\":0.005,\"top_k\":5},\"stage\":\"curate\",\"tool\":\"ms2_formula\",\"tool_version\":\"metabopipe-ms2-aafad1a4116980fd\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-31f5de3d834e652f-ms2_fragments> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-31f5de3d834e652f-ms2_fragments> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018>,
+        <https://w3id.org/asb/msa/run/loop-test/input/FFSAXUULYPJSKH> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/software/obs-31f5de3d834e652f-ms2_fragments> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"candidate\":\"FFSAXUULYPJSKH\",\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{\"max_pairs\":20000,\"tol_da\":0.005,\"two_bond_weight\":0.6},\"stage\":\"curate\",\"tool\":\"ms2_fragments\",\"tool_version\":\"metabopipe-ms2-8a60665f865d24ed\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-4a405b4d4acfa5fe-ms2_mass_error> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-4a405b4d4acfa5fe-ms2_mass_error> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018>,
+        <https://w3id.org/asb/msa/run/loop-test/input/FFSAXUULYPJSKH> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/software/obs-4a405b4d4acfa5fe-ms2_mass_error> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"candidate\":\"FFSAXUULYPJSKH\",\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{\"ppm\":10.0,\"support_ppm\":5.0},\"stage\":\"curate\",\"tool\":\"ms2_mass_error\",\"tool_version\":\"metabopipe-ms2-fa6a750f18ba9aaa\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-993e8d086ae07a87-ms2_mass_consistency> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-993e8d086ae07a87-ms2_mass_consistency> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/software/obs-993e8d086ae07a87-ms2_mass_consistency> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{\"ppm\":10.0,\"support_ppm\":5.0},\"stage\":\"curate\",\"tool\":\"ms2_mass_consistency\",\"tool_version\":\"metabopipe-ms2-fa6a750f18ba9aaa\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-fe82436efbec52c4-ms2_formula_agreement> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-fe82436efbec52c4-ms2_formula_agreement> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018>,
+        <https://w3id.org/asb/msa/run/loop-test/input/FFSAXUULYPJSKH> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/software/obs-fe82436efbec52c4-ms2_formula_agreement> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"candidate\":\"FFSAXUULYPJSKH\",\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{\"max_formulae\":30,\"ppm\":5.0,\"tol_da\":0.005,\"top_k\":5},\"stage\":\"curate\",\"tool\":\"ms2_formula_agreement\",\"tool_version\":\"metabopipe-ms2-aafad1a4116980fd\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-17ea4db55032fce1-ms2_fragments> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/observation/obs-17ea4db55032fce1-ms2_fragments> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018>,
+        <https://w3id.org/asb/msa/run/loop-test/input/BSMGLVDZZMBWQB> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/software/obs-17ea4db55032fce1-ms2_fragments> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"candidate\":\"BSMGLVDZZMBWQB\",\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{\"max_pairs\":20000,\"tol_da\":0.005,\"two_bond_weight\":0.6},\"stage\":\"curate\",\"tool\":\"ms2_fragments\",\"tool_version\":\"metabopipe-ms2-8a60665f865d24ed\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-204e50975270f41a-ms2_library> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/observation/obs-204e50975270f41a-ms2_library> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/software/obs-204e50975270f41a-ms2_library> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{},\"stage\":\"curate\",\"tool\":\"ms2_library\",\"tool_version\":\"metabopipe-ms2-753d840b04439fe7\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-20d15672c4b6ca50-ms2_formula> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/observation/obs-20d15672c4b6ca50-ms2_formula> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/software/obs-20d15672c4b6ca50-ms2_formula> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{\"max_formulae\":30,\"ppm\":5.0,\"tol_da\":0.005,\"top_k\":5},\"stage\":\"curate\",\"tool\":\"ms2_formula\",\"tool_version\":\"metabopipe-ms2-aafad1a4116980fd\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-4f4f6c5dad179b76-ms2_formula_agreement> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/observation/obs-4f4f6c5dad179b76-ms2_formula_agreement> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018>,
+        <https://w3id.org/asb/msa/run/loop-test/input/BSMGLVDZZMBWQB> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/software/obs-4f4f6c5dad179b76-ms2_formula_agreement> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"candidate\":\"BSMGLVDZZMBWQB\",\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{\"max_formulae\":30,\"ppm\":5.0,\"tol_da\":0.005,\"top_k\":5},\"stage\":\"curate\",\"tool\":\"ms2_formula_agreement\",\"tool_version\":\"metabopipe-ms2-aafad1a4116980fd\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-993e8d086ae07a87-ms2_mass_consistency> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/observation/obs-993e8d086ae07a87-ms2_mass_consistency> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/software/obs-993e8d086ae07a87-ms2_mass_consistency> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{\"ppm\":10.0,\"support_ppm\":5.0},\"stage\":\"curate\",\"tool\":\"ms2_mass_consistency\",\"tool_version\":\"metabopipe-ms2-fa6a750f18ba9aaa\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-ef6cb09e55c75e43-ms2_mass_error> a obo:OBI_0200000,
+        prov:Activity,
+        msa:VerificationProbe ;
+    prov:generated <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/observation/obs-ef6cb09e55c75e43-ms2_mass_error> ;
+    prov:used <https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018>,
+        <https://w3id.org/asb/msa/run/loop-test/input/BSMGLVDZZMBWQB> ;
+    prov:wasAssociatedWith <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/software/obs-ef6cb09e55c75e43-ms2_mass_error> ;
+    msa:provenanceParams "{\"created_at\":null,\"input_hashes\":{\"candidate\":\"BSMGLVDZZMBWQB\",\"molecule\":\"562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018\"},\"params\":{\"ppm\":10.0,\"support_ppm\":5.0},\"stage\":\"curate\",\"tool\":\"ms2_mass_error\",\"tool_version\":\"metabopipe-ms2-fa6a750f18ba9aaa\"}"^^rdf:JSON .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/observation/obs-4f4f6c5dad179b76-ms2_formula_agreement> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-4f4f6c5dad179b76-ms2_formula_agreement> ;
+    obo:SEPIO_0000183 obo:SEPIO_0000403 ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-3> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-4f4f6c5dad179b76-ms2_formula_agreement> ;
+    msa:actorKind "tool" ;
+    msa:dependsOn <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/observation/obs-20d15672c4b6ca50-ms2_formula> ;
+    msa:direction "supports" ;
+    msa:ecoClass obo:ECO_0001096 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "formula" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-4f4f6c5dad179b76-ms2_formula_agreement-0>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-4f4f6c5dad179b76-ms2_formula_agreement-1>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-4f4f6c5dad179b76-ms2_formula_agreement-2> ;
+    msa:measurement "{\"name\":\"best_explained_share\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"explained_share\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"formula_rank\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/observation/obs-993e8d086ae07a87-ms2_mass_consistency> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-993e8d086ae07a87-ms2_mass_consistency> ;
+    obo:SEPIO_0000183 obo:SEPIO_0000405 ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-3> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-993e8d086ae07a87-ms2_mass_consistency> ;
+    msa:actorKind "tool" ;
+    msa:direction "inconclusive" ;
+    msa:ecoClass obo:ECO_0001096 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "ion" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-0>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-1>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-2>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-3> ;
+    msa:measurement "{\"name\":\"mass_consistency\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"consistent\"}"^^rdf:JSON,
+        "{\"name\":\"n_spectra\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":2.0}"^^rdf:JSON,
+        "{\"name\":\"neutral_mass\",\"reason\":null,\"status\":\"computed\",\"unit\":\"Da\",\"value\":148.088815}"^^rdf:JSON,
+        "{\"name\":\"neutral_mass_spread_ppm\",\"reason\":null,\"status\":\"computed\",\"unit\":\"ppm\",\"value\":0.0}"^^rdf:JSON ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/interpretation/int-mol-7-r1-C1> a obo:SEPIO_0000001,
+        msa:Interpretation ;
+    obo:RO_0002558 obo:ECO_0007679 ;
+    obo:SEPIO_0000167 msa:confidenceHigh ;
+    obo:SEPIO_0000183 obo:SEPIO_0000405 ;
+    obo:SEPIO_0000197 msa:verdictPlausible ;
+    prov:wasAttributedTo <urn:metabopipe:agent:fake:fake> ;
+    msa:aboutClaim <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-1> ;
+    msa:actorKind "agent" ;
+    msa:candidateRank 1 ;
+    msa:citesEvidence <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-139b0f85af16af6f-ms2_formula_agreement>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-204e50975270f41a-ms2_library>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-20d15672c4b6ca50-ms2_formula>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-8dfb32246e0fdd62-ms2_mass_error>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-993e8d086ae07a87-ms2_mass_consistency>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-c3a15eb1423002a3-ms2_fragments> ;
+    msa:committedRank "1"^^xsd:positiveInteger ;
+    msa:confidenceLabel "high" ;
+    msa:epistemicStatus "inferred" ;
+    msa:evidenceLevel "structure" ;
+    msa:loopRound "1"^^xsd:nonNegativeInteger ;
+    msa:rationale "supporting: 105.0335 benzoyl. conflicting: none."^^xsd:string ;
+    msa:superseded true ;
+    msa:verdict "plausible" .
+
+<https://w3id.org/asb/msa/run/loop-test/interpretation/int-mol-7-r1-C2> a obo:SEPIO_0000001,
+        msa:Interpretation ;
+    obo:RO_0002558 obo:ECO_0007679 ;
+    obo:SEPIO_0000167 msa:confidenceLow ;
+    obo:SEPIO_0000183 obo:SEPIO_0000405 ;
+    obo:SEPIO_0000197 msa:verdictUndecidable ;
+    prov:wasAttributedTo <urn:metabopipe:agent:fake:fake> ;
+    msa:aboutClaim <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-2> ;
+    msa:actorKind "agent" ;
+    msa:candidateRank 2 ;
+    msa:citesEvidence <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-204e50975270f41a-ms2_library>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-20d15672c4b6ca50-ms2_formula>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-31f5de3d834e652f-ms2_fragments>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-4a405b4d4acfa5fe-ms2_mass_error>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-993e8d086ae07a87-ms2_mass_consistency>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-fe82436efbec52c4-ms2_formula_agreement> ;
+    msa:committedRank "2"^^xsd:positiveInteger ;
+    msa:confidenceLabel "low" ;
+    msa:epistemicStatus "inferred" ;
+    msa:evidenceLevel "structure" ;
+    msa:loopRound "1"^^xsd:nonNegativeInteger ;
+    msa:rationale "agent verdict disfavoured has no disfavoured-grade observation; recorded as undecidable. supporting: none. conflicting: 105.0335 needs two cuts."^^xsd:string ;
+    msa:superseded true ;
+    msa:verdict "undecidable" .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-204e50975270f41a-ms2_library> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-204e50975270f41a-ms2_library> ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-1> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-204e50975270f41a-ms2_library> ;
+    msa:actorKind "tool" ;
+    msa:direction "not_computed" ;
+    msa:ecoClass obo:ECO_0000251 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "sota" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-204e50975270f41a-ms2_library-0> ;
+    msa:measurement "{\"name\":\"exact_hits\",\"reason\":\"no spectral index loaded\",\"status\":\"not_computed\",\"unit\":null,\"value\":null}"^^rdf:JSON ;
+    msa:notComputedReason "no spectral index loaded"^^xsd:string ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-8dfb32246e0fdd62-ms2_mass_error> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-8dfb32246e0fdd62-ms2_mass_error> ;
+    obo:SEPIO_0000183 obo:SEPIO_0000403 ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-1> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-8dfb32246e0fdd62-ms2_mass_error> ;
+    msa:actorKind "tool" ;
+    msa:dependsOn <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-993e8d086ae07a87-ms2_mass_consistency> ;
+    msa:direction "supports" ;
+    msa:ecoClass obo:ECO_0001096 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "ion" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-8dfb32246e0fdd62-ms2_mass_error-0>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-8dfb32246e0fdd62-ms2_mass_error-1> ;
+    msa:measurement "{\"name\":\"candidate_formula\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"C10H12O\"}"^^rdf:JSON,
+        "{\"name\":\"mass_error_ppm\",\"reason\":null,\"status\":\"computed\",\"unit\":\"ppm\",\"value\":-0.0}"^^rdf:JSON ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-c3a15eb1423002a3-ms2_fragments> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-c3a15eb1423002a3-ms2_fragments> ;
+    obo:SEPIO_0000183 obo:SEPIO_0000404 ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-1> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-c3a15eb1423002a3-ms2_fragments> ;
+    msa:actorKind "tool" ;
+    msa:direction "disfavours" ;
+    msa:ecoClass obo:ECO_0000251 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceKind "comparative"^^xsd:string ;
+    msa:evidenceLevel "structure" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-c3a15eb1423002a3-ms2_fragments-0>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-c3a15eb1423002a3-ms2_fragments-1>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-c3a15eb1423002a3-ms2_fragments-2>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-c3a15eb1423002a3-ms2_fragments-3>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-c3a15eb1423002a3-ms2_fragments-4> ;
+    msa:measurement "{\"name\":\"best_share_among_candidates\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"explained_peaks\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"105.0335:2;77.0386:2;71.0491:2;133.0648:1;105.0335:2;77.0386:2;71.0491:2;133.0648:1\"}"^^rdf:JSON,
+        "{\"name\":\"explained_share\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":0.6211}"^^rdf:JSON,
+        "{\"name\":\"n_fragments_generated\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":31.0}"^^rdf:JSON,
+        "{\"name\":\"unexplained_peaks\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"\"}"^^rdf:JSON ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-204e50975270f41a-ms2_library> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-204e50975270f41a-ms2_library> ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-2> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-204e50975270f41a-ms2_library> ;
+    msa:actorKind "tool" ;
+    msa:direction "not_computed" ;
+    msa:ecoClass obo:ECO_0000251 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "sota" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-204e50975270f41a-ms2_library-0> ;
+    msa:measurement "{\"name\":\"exact_hits\",\"reason\":\"no spectral index loaded\",\"status\":\"not_computed\",\"unit\":null,\"value\":null}"^^rdf:JSON ;
+    msa:notComputedReason "no spectral index loaded"^^xsd:string ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-31f5de3d834e652f-ms2_fragments> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-31f5de3d834e652f-ms2_fragments> ;
+    obo:SEPIO_0000183 obo:SEPIO_0000403 ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-2> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-31f5de3d834e652f-ms2_fragments> ;
+    msa:actorKind "tool" ;
+    msa:direction "supports" ;
+    msa:ecoClass obo:ECO_0000251 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "structure" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-31f5de3d834e652f-ms2_fragments-0>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-31f5de3d834e652f-ms2_fragments-1>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-31f5de3d834e652f-ms2_fragments-2>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-31f5de3d834e652f-ms2_fragments-3>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-31f5de3d834e652f-ms2_fragments-4> ;
+    msa:measurement "{\"name\":\"best_share_among_candidates\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"explained_peaks\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"105.0335:1;77.0386:1;71.0491:1;133.0648:1;105.0335:1;77.0386:1;71.0491:1;133.0648:1\"}"^^rdf:JSON,
+        "{\"name\":\"explained_share\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"n_fragments_generated\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":29.0}"^^rdf:JSON,
+        "{\"name\":\"unexplained_peaks\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"\"}"^^rdf:JSON ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-4a405b4d4acfa5fe-ms2_mass_error> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-4a405b4d4acfa5fe-ms2_mass_error> ;
+    obo:SEPIO_0000183 obo:SEPIO_0000403 ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-2> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-4a405b4d4acfa5fe-ms2_mass_error> ;
+    msa:actorKind "tool" ;
+    msa:dependsOn <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-993e8d086ae07a87-ms2_mass_consistency> ;
+    msa:direction "supports" ;
+    msa:ecoClass obo:ECO_0001096 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "ion" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-4a405b4d4acfa5fe-ms2_mass_error-0>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-4a405b4d4acfa5fe-ms2_mass_error-1> ;
+    msa:measurement "{\"name\":\"candidate_formula\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"C10H12O\"}"^^rdf:JSON,
+        "{\"name\":\"mass_error_ppm\",\"reason\":null,\"status\":\"computed\",\"unit\":\"ppm\",\"value\":-0.0}"^^rdf:JSON ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/observation/obs-20d15672c4b6ca50-ms2_formula> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-20d15672c4b6ca50-ms2_formula> ;
+    obo:SEPIO_0000183 obo:SEPIO_0000405 ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-3> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/activity/obs-20d15672c4b6ca50-ms2_formula> ;
+    msa:actorKind "tool" ;
+    msa:direction "inconclusive" ;
+    msa:ecoClass obo:ECO_0001096 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "formula" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-20d15672c4b6ca50-ms2_formula-0>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-20d15672c4b6ca50-ms2_formula-1>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-20d15672c4b6ca50-ms2_formula-2>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-3/measurement/obs-20d15672c4b6ca50-ms2_formula-3> ;
+    msa:measurement "{\"name\":\"best_explained_share\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"best_formula\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"C10H12O\"}"^^rdf:JSON,
+        "{\"name\":\"n_formulae_scored\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"top_formulae\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"C10H12O:1.00\"}"^^rdf:JSON ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/input/BSMGLVDZZMBWQB> a prov:Entity ;
+    dcterms:identifier "candidate"^^xsd:string ;
+    prov:value "BSMGLVDZZMBWQB"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/input/FFSAXUULYPJSKH> a prov:Entity ;
+    dcterms:identifier "candidate"^^xsd:string ;
+    prov:value "FFSAXUULYPJSKH"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/input/NODGRWCMFMEGJH> a prov:Entity ;
+    dcterms:identifier "candidate"^^xsd:string ;
+    prov:value "NODGRWCMFMEGJH"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/instrument/7eb056c93a669176da598d7db852155d1c0070a84b86bec4f1d0ffcfa6bce135> a msa:CurationInstrument ;
+    msa:instrumentModel "fake"^^xsd:string ;
+    msa:skillSha256 "93a2d9021dd575cf37323feeaf44453d7370f75b83c01c893a29f27dd4ab3f23"^^xsd:string ;
+    msa:toolPoolSha256 "4080ab61872e0dd8f5290b173674e572c7ae0ac3983f27925162d446ed37a596"^^xsd:string ;
+    msa:verificationCategory "agent"^^xsd:string .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-139b0f85af16af6f-ms2_formula_agreement> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-139b0f85af16af6f-ms2_formula_agreement> ;
+    obo:SEPIO_0000183 obo:SEPIO_0000403 ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-1> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-139b0f85af16af6f-ms2_formula_agreement> ;
+    msa:actorKind "tool" ;
+    msa:dependsOn <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-20d15672c4b6ca50-ms2_formula> ;
+    msa:direction "supports" ;
+    msa:ecoClass obo:ECO_0001096 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "formula" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-139b0f85af16af6f-ms2_formula_agreement-0>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-139b0f85af16af6f-ms2_formula_agreement-1>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-139b0f85af16af6f-ms2_formula_agreement-2> ;
+    msa:measurement "{\"name\":\"best_explained_share\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"explained_share\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"formula_rank\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-993e8d086ae07a87-ms2_mass_consistency> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-993e8d086ae07a87-ms2_mass_consistency> ;
+    obo:SEPIO_0000183 obo:SEPIO_0000405 ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-1> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-993e8d086ae07a87-ms2_mass_consistency> ;
+    msa:actorKind "tool" ;
+    msa:direction "inconclusive" ;
+    msa:ecoClass obo:ECO_0001096 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "ion" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-0>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-1>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-2>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-3> ;
+    msa:measurement "{\"name\":\"mass_consistency\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"consistent\"}"^^rdf:JSON,
+        "{\"name\":\"n_spectra\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":2.0}"^^rdf:JSON,
+        "{\"name\":\"neutral_mass\",\"reason\":null,\"status\":\"computed\",\"unit\":\"Da\",\"value\":148.088815}"^^rdf:JSON,
+        "{\"name\":\"neutral_mass_spread_ppm\",\"reason\":null,\"status\":\"computed\",\"unit\":\"ppm\",\"value\":0.0}"^^rdf:JSON ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-993e8d086ae07a87-ms2_mass_consistency> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-993e8d086ae07a87-ms2_mass_consistency> ;
+    obo:SEPIO_0000183 obo:SEPIO_0000405 ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-2> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-993e8d086ae07a87-ms2_mass_consistency> ;
+    msa:actorKind "tool" ;
+    msa:direction "inconclusive" ;
+    msa:ecoClass obo:ECO_0001096 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "ion" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-0>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-1>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-2>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-993e8d086ae07a87-ms2_mass_consistency-3> ;
+    msa:measurement "{\"name\":\"mass_consistency\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"consistent\"}"^^rdf:JSON,
+        "{\"name\":\"n_spectra\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":2.0}"^^rdf:JSON,
+        "{\"name\":\"neutral_mass\",\"reason\":null,\"status\":\"computed\",\"unit\":\"Da\",\"value\":148.088815}"^^rdf:JSON,
+        "{\"name\":\"neutral_mass_spread_ppm\",\"reason\":null,\"status\":\"computed\",\"unit\":\"ppm\",\"value\":0.0}"^^rdf:JSON ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-fe82436efbec52c4-ms2_formula_agreement> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-fe82436efbec52c4-ms2_formula_agreement> ;
+    obo:SEPIO_0000183 obo:SEPIO_0000403 ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-2> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-fe82436efbec52c4-ms2_formula_agreement> ;
+    msa:actorKind "tool" ;
+    msa:dependsOn <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-20d15672c4b6ca50-ms2_formula> ;
+    msa:direction "supports" ;
+    msa:ecoClass obo:ECO_0001096 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "formula" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-fe82436efbec52c4-ms2_formula_agreement-0>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-fe82436efbec52c4-ms2_formula_agreement-1>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-fe82436efbec52c4-ms2_formula_agreement-2> ;
+    msa:measurement "{\"name\":\"best_explained_share\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"explained_share\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"formula_rank\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/observation/obs-20d15672c4b6ca50-ms2_formula> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-20d15672c4b6ca50-ms2_formula> ;
+    obo:SEPIO_0000183 obo:SEPIO_0000405 ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-1> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/activity/obs-20d15672c4b6ca50-ms2_formula> ;
+    msa:actorKind "tool" ;
+    msa:direction "inconclusive" ;
+    msa:ecoClass obo:ECO_0001096 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "formula" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-20d15672c4b6ca50-ms2_formula-0>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-20d15672c4b6ca50-ms2_formula-1>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-20d15672c4b6ca50-ms2_formula-2>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-1/measurement/obs-20d15672c4b6ca50-ms2_formula-3> ;
+    msa:measurement "{\"name\":\"best_explained_share\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"best_formula\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"C10H12O\"}"^^rdf:JSON,
+        "{\"name\":\"n_formulae_scored\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"top_formulae\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"C10H12O:1.00\"}"^^rdf:JSON ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/observation/obs-20d15672c4b6ca50-ms2_formula> a obo:SEPIO_0000002,
+        msa:Observation ;
+    obo:SEPIO_0000085 <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-20d15672c4b6ca50-ms2_formula> ;
+    obo:SEPIO_0000183 obo:SEPIO_0000405 ;
+    obo:SEPIO_0000427 <https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-2> ;
+    prov:wasGeneratedBy <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/activity/obs-20d15672c4b6ca50-ms2_formula> ;
+    msa:actorKind "tool" ;
+    msa:direction "inconclusive" ;
+    msa:ecoClass obo:ECO_0001096 ;
+    msa:epistemicStatus "observed" ;
+    msa:evidenceLevel "formula" ;
+    msa:evidenceRole "data" ;
+    msa:hasMeasurement <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-20d15672c4b6ca50-ms2_formula-0>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-20d15672c4b6ca50-ms2_formula-1>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-20d15672c4b6ca50-ms2_formula-2>,
+        <https://w3id.org/asb/msa/run/loop-test/annotation/ann-mol-7-2/measurement/obs-20d15672c4b6ca50-ms2_formula-3> ;
+    msa:measurement "{\"name\":\"best_explained_share\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"best_formula\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"C10H12O\"}"^^rdf:JSON,
+        "{\"name\":\"n_formulae_scored\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":1.0}"^^rdf:JSON,
+        "{\"name\":\"top_formulae\",\"reason\":null,\"status\":\"computed\",\"unit\":null,\"value\":\"C10H12O:1.00\"}"^^rdf:JSON ;
+    msa:probeStrength "uncalibrated" ;
+    indicium:eco_code obo:ECO_0000251 ;
+    indicium:of_dataset <https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> .
+
+<https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-3> a asb:Claim,
+        msa:AnnotationHypothesis ;
+    prov:wasAttributedTo "db"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:domainQualifier "identifies"^^xsd:string ;
+    asb:object "BSMGLVDZZMBWQB"^^xsd:string ;
+    asb:relation "identifies"^^xsd:string ;
+    asb:subject "urn:metabopipe:ms2:molecule:mol-7"^^xsd:string ;
+    msa:annotationId "ann-mol-7-3"^^xsd:string ;
+    msa:candidateInChIKey "BSMGLVDZZMBWQB"^^xsd:string ;
+    msa:candidateRank 3 ;
+    msa:candidateSmiles "CC(C)C(=O)c1ccccc1"^^xsd:string ;
+    msa:curatedWith <https://w3id.org/asb/msa/run/loop-test/instrument/7eb056c93a669176da598d7db852155d1c0070a84b86bec4f1d0ffcfa6bce135> ;
+    msa:sourceScore 0.7 ;
+    indicium:claim_status "draft" .
+
+<urn:metabopipe:agent:fake:fake> a <http://kgmemory.org/ns#LLMAgent>,
+        prov:SoftwareAgent .
+
+<https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-1> a asb:Claim,
+        msa:AnnotationHypothesis ;
+    prov:wasAttributedTo "db"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:domainQualifier "identifies"^^xsd:string ;
+    asb:object "NODGRWCMFMEGJH"^^xsd:string ;
+    asb:relation "identifies"^^xsd:string ;
+    asb:subject "urn:metabopipe:ms2:molecule:mol-7"^^xsd:string ;
+    msa:annotationId "ann-mol-7-1"^^xsd:string ;
+    msa:candidateInChIKey "NODGRWCMFMEGJH"^^xsd:string ;
+    msa:candidateRank 1 ;
+    msa:candidateSmiles "CCc1ccc(cc1)C(C)=O"^^xsd:string ;
+    msa:curatedWith <https://w3id.org/asb/msa/run/loop-test/instrument/7eb056c93a669176da598d7db852155d1c0070a84b86bec4f1d0ffcfa6bce135> ;
+    msa:sourceScore 0.9 ;
+    indicium:claim_status "draft" .
+
+<https://w3id.org/asb/msa/run/loop-test/claim/ann-mol-7-2> a asb:Claim,
+        msa:AnnotationHypothesis ;
+    prov:wasAttributedTo "db"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:domainQualifier "identifies"^^xsd:string ;
+    asb:object "FFSAXUULYPJSKH"^^xsd:string ;
+    asb:relation "identifies"^^xsd:string ;
+    asb:subject "urn:metabopipe:ms2:molecule:mol-7"^^xsd:string ;
+    msa:annotationId "ann-mol-7-2"^^xsd:string ;
+    msa:candidateInChIKey "FFSAXUULYPJSKH"^^xsd:string ;
+    msa:candidateRank 2 ;
+    msa:candidateSmiles "CCCC(=O)c1ccccc1"^^xsd:string ;
+    msa:curatedWith <https://w3id.org/asb/msa/run/loop-test/instrument/7eb056c93a669176da598d7db852155d1c0070a84b86bec4f1d0ffcfa6bce135> ;
+    msa:sourceScore 0.8 ;
+    indicium:claim_status "draft" .
+
+<https://w3id.org/asb/msa/run/loop-test/dataset/loop-test> a dcat:Dataset ;
+    dcterms:conformsTo <https://w3id.org/asb/msa/0.14.0> ;
+    dcterms:identifier "unit"^^xsd:string ;
+    prov:wasAttributedTo <https://w3id.org/asb/msa/run/loop-test/agent/metabopipe> .
+
+<https://w3id.org/asb/msa/run/loop-test/input/562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018> a prov:Entity ;
+    dcterms:identifier "molecule"^^xsd:string ;
+    prov:value "562fa1459bdf6287f1d34b4dfc2c59bd7be9084f2a691e1fdf90996bda191018"^^xsd:string .
+
