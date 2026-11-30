@@ -1,0 +1,1391 @@
+# Frozen reference: ms_annotation.shapes.ttl as shipped in msa 0.15.0 (adapter a261a73), before the
+# split into a SHACL-core file and a SPARQL-rule file. Re-pin deliberately at 0.16.
+@prefix asb:  <https://w3id.org/asb#> .
+@prefix msa:  <https://w3id.org/asb/msa#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sepio: <http://purl.obolibrary.org/obo/SEPIO_> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Vocabulary classes. A Verdict is an Interpretation carrying the terminal
+# overall assessment. SHACL reads rdfs:subClassOf from the DATA graph, not from
+# this shapes graph: producers type a verdict node as both msa:Verdict and
+# msa:Interpretation so the Interpretation shape targets it.
+msa:Observation a rdfs:Class .
+msa:Interpretation a rdfs:Class .
+msa:Decision a rdfs:Class .
+msa:Verdict a rdfs:Class ;
+    rdfs:subClassOf msa:Interpretation .
+
+# Vocabulary properties used by the curation register.
+msa:evidenceLevel a rdf:Property .
+msa:evidenceBasis a rdf:Property .
+msa:evidenceRole a rdf:Property .
+msa:evidenceKind a rdf:Property .
+msa:direction a rdf:Property .
+msa:verdict a rdf:Property .
+msa:decision a rdf:Property .
+msa:confidenceLabel a rdf:Property .
+msa:confidenceValue a rdf:Property .
+msa:citesEvidence a rdf:Property .
+msa:dependsOn a rdf:Property .
+msa:actorKind a rdf:Property .
+msa:epistemicStatus a rdf:Property .
+msa:measurement a rdf:Property .
+msa:expectationTrue a rdf:Property .
+msa:expectationDecoy a rdf:Property .
+msa:probeStrength a rdf:Property .
+msa:candidateRank a rdf:Property .
+msa:leakageNote a rdf:Property .
+msa:rationale a rdf:Property .
+msa:aboutClaim a rdf:Property .
+msa:notComputedReason a rdf:Property .
+msa:annotationId a rdf:Property .
+msa:superseded a rdf:Property .
+msa:compatibleStructure a rdf:Property .
+msa:PartialStructure a rdfs:Class .
+msa:partialStructure a rdf:Property .
+msa:neighbour a rdf:Property .
+msa:neighbourSpectrum a rdf:Property .
+msa:coreSmiles a rdf:Property .
+msa:coreCxsmiles a rdf:Property .
+msa:coreFormula a rdf:Property .
+msa:openPosition a rdf:Property .
+msa:analogueUtility a rdf:Property .
+
+# Annotation graph (0.15): analyte, ion signals, hypotheses, links, score statements.
+msa:Analyte a rdfs:Class .
+msa:IonSignal a rdfs:Class .
+msa:CandidateSet a rdfs:Class .
+msa:Calibration a rdfs:Class .
+msa:Tool a rdfs:Class .
+msa:Model a rdfs:Class .
+msa:Profile a rdfs:Class .
+msa:ToolRequest a rdfs:Class .
+msa:aboutAnalyte a rdf:Property .
+msa:aboutIonSignal a rdf:Property .
+msa:ionSignalOf a rdf:Property .
+msa:signalMz a rdf:Property .
+msa:signalRt a rdf:Property .
+msa:signalCcs a rdf:Property .
+msa:acquisitionLevel a rdf:Property .
+msa:hypothesisKind a rdf:Property .
+msa:givenByInput a rdf:Property .
+msa:entails a rdf:Property .
+msa:readUnder a rdf:Property .
+msa:inCandidateSet a rdf:Property .
+msa:candidateSet a rdf:Property .
+msa:rawScore a rdf:Property .
+msa:scoreName a rdf:Property .
+msa:scoreMeasure a rdf:Property .
+msa:higherIsBetter a rdf:Property .
+msa:scoreRank a rdf:Property .
+msa:setSize a rdf:Property .
+msa:marginToNext a rdf:Property .
+msa:probability a rdf:Property .
+msa:calibratedBy a rdf:Property .
+msa:inDomain a rdf:Property .
+msa:inDomainReason a rdf:Property .
+msa:statementStatus a rdf:Property .
+msa:usesModel a rdf:Property .
+msa:underProfile a rdf:Property .
+msa:concerns a rdf:Property .
+msa:answersQuestion a rdf:Property .
+msa:requestsTool a rdf:Property .
+msa:produced a rdf:Property .
+msa:actorVersion a rdf:Property .
+msa:modelSha256 a rdf:Property .
+msa:competitionTrained a rdf:Property .
+msa:nistDerived a rdf:Property .
+msa:usesSirius a rdf:Property .
+msa:needsNetwork a rdf:Property .
+msa:toolStatus a rdf:Property .
+msa:profileName a rdf:Property .
+msa:refusesFlag a rdf:Property .
+msa:setLevel a rdf:Property .
+msa:setMethod a rdf:Property .
+msa:calibrationMethod a rdf:Property .
+msa:calibrationSet a rdf:Property .
+msa:calibrationSetSize a rdf:Property .
+msa:calibrationDate a rdf:Property .
+msa:questionMotive a rdf:Property .
+msa:requestOutcome a rdf:Property .
+msa:skipReason a rdf:Property .
+msa:finalRank a rdf:Property .
+
+msa:ObservationShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Observation ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:evidenceLevel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "signal" "ion" "formula" "class" "structure" "sota" "context" "analogue"
+            "overall"
+        )
+    ] ;
+    sh:property [
+        sh:path msa:direction ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "supports" "disputes" "disfavours" "inconclusive" "not_computed" )
+    ] ;
+    sh:property [
+        sh:path msa:evidenceKind ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:in ( "standalone"^^xsd:string "comparative"^^xsd:string )
+    ] ;
+    sh:property [
+        sh:path msa:evidenceBasis ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[a-z0-9-]+$"
+    ] ;
+    sh:property [
+        sh:path msa:evidenceRole ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "data" "prior" )
+    ] ;
+    sh:property [
+        sh:path prov:wasGeneratedBy ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ;
+    sh:property [
+        sh:path msa:actorKind ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "tool" )
+    ] ;
+    sh:property [
+        sh:path msa:epistemicStatus ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:hasValue "observed"
+    ] ;
+    # A record concerns one hypothesis, or the analyte itself when it says the same
+    # thing of every hypothesis (0.15): exactly one of the two links.
+    sh:property [
+        sh:path sepio:0000427 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class asb:Claim
+    ] ;
+    sh:property [
+        sh:path msa:aboutAnalyte ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Analyte
+    ] ;
+    sh:xone (
+        [ sh:property [ sh:path sepio:0000427 ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path msa:aboutAnalyte ; sh:minCount 1 ] ]
+    ) ;
+    # Measurement payloads are opaque rdf:JSON literals. SHACL deliberately
+    # does not inspect their status/value pairs; the Python model enforces them.
+    sh:property [
+        sh:path msa:measurement ;
+        sh:datatype rdf:JSON
+    ] ;
+    sh:property [
+        sh:path msa:dependsOn ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Observation
+    ] ;
+    sh:property [
+        sh:path msa:probeStrength ;
+        sh:maxCount 1 ;
+        sh:or (
+            [ sh:datatype xsd:decimal ]
+            [ sh:in ( "uncalibrated" ) ]
+        )
+    ] ;
+    sh:property [
+        sh:path msa:leakageNote ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:notComputedReason ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:or (
+        [ sh:not [
+            sh:property [
+                sh:path msa:direction ;
+                sh:hasValue "not_computed"
+            ]
+        ] ]
+        [ sh:property [
+            sh:path msa:notComputedReason ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:datatype xsd:string
+        ] ]
+    ) ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Direction disputes requires evidence kind standalone." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:direction "disputes" .
+                FILTER NOT EXISTS {
+                    $this msa:evidenceKind ?kind .
+                    FILTER (STR(?kind) = "standalone")
+                }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Direction disfavours requires evidence kind comparative." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:direction "disfavours" .
+                FILTER NOT EXISTS {
+                    $this msa:evidenceKind ?kind .
+                    FILTER (STR(?kind) = "comparative")
+                }
+            }
+        """
+    ] .
+
+msa:InterpretationShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Interpretation ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:evidenceLevel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "signal" "ion" "formula" "class" "structure" "sota" "context" "analogue"
+            "overall"
+        )
+    ] ;
+    sh:property [
+        sh:path msa:verdict ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "confirmed" "plausible" "undecidable" "disfavoured" "contradicted"
+            "not_computed"
+        )
+    ] ;
+    sh:property [
+        sh:path msa:confidenceLabel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "high" "moderate" "low" "none" )
+    ] ;
+    sh:property [
+        sh:path msa:confidenceValue ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1
+    ] ;
+    sh:property [
+        sh:path msa:rationale ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:aboutClaim ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class asb:Claim
+    ] ;
+    sh:property [
+        sh:path prov:wasAttributedTo ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ;
+    sh:property [
+        sh:path msa:actorKind ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "agent" "human" "tool" )
+    ] ;
+    # 0.15: when no agent answered, the pipeline closes the run itself; it may only say
+    # that nothing was decided.
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A tool-attributed interpretation can only say undecidable." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:actorKind ?kind ;
+                      msa:verdict ?verdict .
+                FILTER (STR(?kind) = "tool" && STR(?verdict) != "undecidable")
+            }
+        """
+    ] ;
+    sh:property [
+        sh:path msa:epistemicStatus ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:hasValue "inferred"
+    ] ;
+    sh:property [
+        sh:path msa:citesEvidence ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:or (
+            [ sh:class msa:Observation ]
+            [ sh:class msa:Interpretation ]
+        )
+    ] ;
+    sh:property [
+        sh:path msa:candidateRank ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1
+    ] ;
+    sh:property [
+        sh:path msa:superseded ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path msa:compatibleStructure ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[A-Z]{14}$"
+    ] ;
+    sh:property [
+        sh:path prov:wasRevisionOf ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Interpretation
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Every cited observation or interpretation must concern the interpretation's claim." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX sepio: <http://purl.obolibrary.org/obo/SEPIO_>
+            SELECT $this ?evidence
+            WHERE {
+                $this msa:aboutClaim ?claim ;
+                      msa:citesEvidence ?evidence .
+                FILTER NOT EXISTS {
+                    { ?evidence a msa:Observation ; sepio:0000427 ?claim . }
+                    UNION
+                    { ?evidence a msa:Interpretation ; msa:aboutClaim ?claim . }
+                }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A revision must be a different interpretation concerning the same claim." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this ?previous
+            WHERE {
+                $this msa:aboutClaim ?claim ;
+                      prov:wasRevisionOf ?previous .
+                FILTER (
+                    $this = ?previous ||
+                    NOT EXISTS { ?previous msa:aboutClaim ?claim . }
+                )
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Compatible structures are allowed only at structure or overall level." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?structure ?level
+            WHERE {
+                $this msa:compatibleStructure ?structure ;
+                      msa:evidenceLevel ?level .
+                FILTER (?level NOT IN ("structure", "overall"))
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A contradicted level interpretation needs a cited observation with direction disputes." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:verdict "contradicted" ;
+                      msa:evidenceLevel ?level .
+                FILTER (
+                    ?level != "overall" &&
+                    NOT EXISTS {
+                        $this msa:citesEvidence ?evidence .
+                        ?evidence msa:direction "disputes" .
+                    }
+                )
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A disfavoured level interpretation needs a cited observation with direction disfavours or disputes." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:verdict "disfavoured" ;
+                      msa:evidenceLevel ?level .
+                FILTER (
+                    ?level != "overall" &&
+                    NOT EXISTS {
+                        $this msa:citesEvidence ?evidence .
+                        ?evidence msa:direction ?direction .
+                        FILTER (?direction IN ("disfavours", "disputes"))
+                    }
+                )
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An overall contradicted interpretation needs a cited contradicted level interpretation." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:verdict "contradicted" ;
+                      msa:evidenceLevel "overall" .
+                FILTER NOT EXISTS {
+                    $this msa:citesEvidence ?interpretation .
+                    ?interpretation msa:verdict "contradicted" ;
+                                    msa:evidenceLevel ?level .
+                    FILTER (?level != "overall")
+                }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An overall disfavoured interpretation needs a cited disfavoured or contradicted level interpretation." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:verdict "disfavoured" ;
+                      msa:evidenceLevel "overall" .
+                FILTER NOT EXISTS {
+                    $this msa:citesEvidence ?interpretation .
+                    ?interpretation msa:verdict ?verdict ;
+                                    msa:evidenceLevel ?level .
+                    FILTER (
+                        ?verdict IN ("disfavoured", "contradicted") &&
+                        ?level != "overall"
+                    )
+                }
+            }
+        """
+    ] .
+
+msa:DecisionShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Decision ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:decision ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "proceed" "next_candidate" "stop_confirmed" "stop_undecidable"
+            "stop_contradicted"
+        )
+    ] ;
+    sh:property [
+        sh:path msa:citesEvidence ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Interpretation
+    ] ;
+    sh:property [
+        sh:path msa:aboutClaim ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class asb:Claim
+    ] ;
+    sh:property [
+        sh:path prov:wasAttributedTo ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Every interpretation cited by a decision must concern the decision's claim." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?interpretation
+            WHERE {
+                $this msa:aboutClaim ?claim ;
+                      msa:citesEvidence ?interpretation .
+                FILTER NOT EXISTS { ?interpretation msa:aboutClaim ?claim . }
+            }
+        """
+    ] .
+
+# Plain-SHACL conditional: claims outside this adapter's level qualifier take
+# the first branch; ms_annotation_level claims must take the enumerated branch.
+msa:AnnotationLevelClaimShape
+    a sh:NodeShape ;
+    sh:targetClass asb:Claim ;
+    sh:severity sh:Violation ;
+    sh:or (
+        [ sh:not [
+            sh:property [
+                sh:path asb:domainQualifier ;
+                sh:hasValue "ms_annotation_level"
+            ]
+        ] ]
+        [ sh:property [
+            sh:path asb:object ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:in ( "1" "2a" "2b" "3" "4" "5" "undecidable" )
+        ] ]
+    ) ;
+    sh:property [
+        sh:path msa:annotationId ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] .
+
+
+# Analogue claims (qualifier shares_partial_structure_with): the query shares a
+# partial structure with a neighbour. The current partial structure is the one
+# no other linked partial structure revises.
+msa:PartialStructureShape
+    a sh:NodeShape ;
+    sh:targetClass msa:PartialStructure ;
+    sh:severity sh:Violation ;
+    sh:property [ sh:path msa:coreSmiles ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path msa:coreCxsmiles ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path msa:coreFormula ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path msa:neighbour ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path msa:openPosition ; sh:datatype xsd:integer ; sh:minInclusive 0 ] .
+
+msa:AnalogueClaimShape
+    a sh:NodeShape ;
+    sh:targetClass asb:Claim ;
+    sh:severity sh:Violation ;
+    sh:or (
+        [ sh:not [ sh:property [
+            sh:path asb:domainQualifier ;
+            sh:minCount 1 ;
+            sh:in ( "shares_partial_structure_with"
+                    "shares_partial_structure_with"^^xsd:string )
+        ] ] ]
+        [ sh:property [ sh:path msa:neighbour ; sh:minCount 1 ; sh:maxCount 1 ] ;
+          sh:property [ sh:path msa:neighbourSpectrum ; sh:maxCount 1 ] ;
+          sh:property [ sh:path msa:partialStructure ; sh:class msa:PartialStructure ] ]
+    ) ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An analogue claim has at most one current partial structure." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this ?first ?second
+            WHERE {
+                $this asb:domainQualifier ?qualifier ;
+                      msa:partialStructure ?first, ?second .
+                FILTER (STR(?qualifier) = "shares_partial_structure_with")
+                FILTER (STR(?first) < STR(?second))
+                FILTER NOT EXISTS { $this msa:partialStructure ?r1 . ?r1 prov:wasRevisionOf ?first . }
+                FILTER NOT EXISTS { $this msa:partialStructure ?r2 . ?r2 prov:wasRevisionOf ?second . }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An analogue claim with a terminal decision needs a current partial structure." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this ?decision
+            WHERE {
+                $this asb:domainQualifier ?qualifier .
+                FILTER (STR(?qualifier) = "shares_partial_structure_with")
+                ?decision msa:aboutClaim $this ;
+                          msa:decision ?kind .
+                FILTER (STRSTARTS(STR(?kind), "stop_"))
+                FILTER NOT EXISTS {
+                    $this msa:partialStructure ?core .
+                    FILTER NOT EXISTS {
+                        $this msa:partialStructure ?newer .
+                        ?newer prov:wasRevisionOf ?core .
+                    }
+                }
+            }
+        """
+    ] .
+
+msa:AnalogueOverallUtilityShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Interpretation ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An overall interpretation of an analogue claim needs an analogue utility." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?claim
+            WHERE {
+                $this msa:evidenceLevel ?level ;
+                      msa:aboutClaim ?claim .
+                FILTER (STR(?level) = "overall")
+                ?claim asb:domainQualifier ?qualifier .
+                FILTER (STR(?qualifier) = "shares_partial_structure_with")
+                FILTER NOT EXISTS { $this msa:analogueUtility ?utility . }
+            }
+        """
+    ] .
+
+msa:AnalogueUtilityShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Interpretation ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:analogueUtility ;
+        sh:maxCount 1 ;
+        sh:in ( "useful_analogue" "family_hint" "to_review" "insufficient_evidence" )
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Analogue utility must agree with the verdict: useful_analogue and family_hint need confirmed or plausible; to_review needs undecidable; insufficient_evidence needs undecidable, disfavoured, contradicted or not_computed." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?utility ?verdict
+            WHERE {
+                $this msa:analogueUtility ?utility ;
+                      msa:verdict ?verdict .
+                FILTER (
+                    (STR(?utility) IN ("useful_analogue", "family_hint")
+                        && !(STR(?verdict) IN ("confirmed", "plausible")))
+                    || (STR(?utility) = "to_review" && STR(?verdict) != "undecidable")
+                    || (STR(?utility) = "insufficient_evidence"
+                        && !(STR(?verdict) IN ("undecidable", "disfavoured", "contradicted",
+                                               "not_computed")))
+                )
+            }
+        """
+    ] .
+
+msa:OpenQuestionShape
+    a sh:NodeShape ;
+    sh:targetClass msa:OpenQuestion ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:questionText ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:requestsProbe ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:loopRound ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:nonNegativeInteger
+    ] ;
+    sh:property [
+        sh:path msa:resolvedBy ;
+        sh:class msa:Observation
+    ] ;
+    sh:property [
+        sh:path msa:questionMotive ;
+        sh:maxCount 1 ;
+        sh:in (
+            "small_margin" "tools_disagree" "coverage" "out_of_domain"
+            "missing_evidence"
+        )
+    ] ;
+    sh:property [
+        sh:path msa:concerns ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:or (
+            [ sh:class asb:Claim ]
+            [ sh:class msa:Analyte ]
+        )
+    ] .
+
+msa:LoopRoundShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:loopRound ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:loopRound ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:nonNegativeInteger
+    ] .
+
+msa:CommittedRankShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:committedRank ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:committedRank ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:positiveInteger
+    ] .
+
+# ---------------------------------------------------------------------------
+# Annotation graph (0.15.0). None of these rules fires on a graph written
+# before 0.15: each is keyed on a term such a graph does not hold.
+# ---------------------------------------------------------------------------
+
+msa:AnalyteShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Analyte ;
+    sh:severity sh:Violation ;
+    sh:nodeKind sh:IRI .
+
+msa:IonSignalShape
+    a sh:NodeShape ;
+    sh:targetClass msa:IonSignal ;
+    sh:severity sh:Violation ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path msa:ionSignalOf ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Analyte
+    ] ;
+    sh:property [
+        sh:path msa:signalMz ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0
+    ] ;
+    sh:property [
+        sh:path msa:signalRt ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal
+    ] ;
+    sh:property [
+        sh:path msa:signalCcs ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal
+    ] .
+
+# A hypothesis of one of the four levels: a claim linked to its analyte.
+msa:HypothesisShape
+    a sh:NodeShape ;
+    sh:targetClass asb:Claim ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:aboutAnalyte ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Analyte
+    ] ;
+    sh:property [
+        sh:path msa:hypothesisKind ;
+        sh:maxCount 1 ;
+        sh:in ( "listed" "none_of_listed" )
+    ] ;
+    sh:property [
+        sh:path msa:givenByInput ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path msa:aboutIonSignal ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:IonSignal
+    ] ;
+    sh:property [
+        sh:path msa:inCandidateSet ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:CandidateSet
+    ] .
+
+msa:IonHypothesisShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:aboutAnalyte ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An ion-form hypothesis of an analyte names exactly one ion signal, and that signal is the analyte's." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:aboutAnalyte ?analyte ;
+                      asb:domainQualifier ?qualifier .
+                FILTER (STR(?qualifier) = "has_ion_form")
+                FILTER NOT EXISTS {
+                    $this msa:aboutIonSignal ?signal .
+                    ?signal msa:ionSignalOf ?analyte .
+                }
+            }
+        """
+    ] .
+
+msa:EntailsShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:entails ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:entails ;
+        sh:nodeKind sh:IRI ;
+        sh:class asb:Claim
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An entailment joins two hypotheses of one analyte." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?entailed
+            WHERE {
+                $this msa:entails ?entailed .
+                FILTER NOT EXISTS {
+                    $this msa:aboutAnalyte ?analyte .
+                    ?entailed msa:aboutAnalyte ?analyte .
+                }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An entailment goes from a structure to a formula or a class, or from a formula to a class." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?entailed
+            WHERE {
+                $this msa:entails ?entailed .
+                OPTIONAL { $this asb:domainQualifier ?fromQualifier . }
+                OPTIONAL { ?entailed asb:domainQualifier ?toQualifier . }
+                BIND (COALESCE(STR(?fromQualifier), "") AS ?from)
+                BIND (COALESCE(STR(?toQualifier), "") AS ?to)
+                FILTER (!(
+                    (?from = "identifies"
+                        && ?to IN ("has_molecular_formula", "has_chemical_class"))
+                    || (?from = "has_molecular_formula" && ?to = "has_chemical_class")
+                ))
+            }
+        """
+    ] .
+
+msa:ReadUnderShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:readUnder ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:readUnder ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class asb:Claim
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A statement is read under an ion-form hypothesis of its own analyte." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX sepio: <http://purl.obolibrary.org/obo/SEPIO_>
+            SELECT $this ?ion
+            WHERE {
+                $this msa:readUnder ?ion .
+                FILTER NOT EXISTS {
+                    ?ion asb:domainQualifier ?qualifier ;
+                         msa:aboutAnalyte ?analyte .
+                    FILTER (STR(?qualifier) = "has_ion_form")
+                    { $this sepio:0000427 ?claim . ?claim msa:aboutAnalyte ?analyte . }
+                    UNION
+                    { $this msa:aboutAnalyte ?analyte . }
+                }
+            }
+        """
+    ] .
+
+# What one tool says of one hypothesis: raw score, rank in a set, calibrated
+# probability. A probability never travels without its calibration and domain flag.
+msa:ScoreStatementShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Observation ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:statementStatus ;
+        sh:maxCount 1 ;
+        sh:in ( "computed" "not_observed" "not_computed" )
+    ] ;
+    sh:property [
+        sh:path msa:scoreName ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:scoreMeasure ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ;
+    sh:property [
+        sh:path msa:rawScore ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal
+    ] ;
+    sh:property [
+        sh:path msa:higherIsBetter ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path msa:scoreRank ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:positiveInteger
+    ] ;
+    sh:property [
+        sh:path msa:setSize ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:positiveInteger
+    ] ;
+    sh:property [
+        sh:path msa:marginToNext ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal
+    ] ;
+    sh:property [
+        sh:path msa:candidateSet ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:CandidateSet
+    ] ;
+    sh:property [
+        sh:path msa:probability ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1
+    ] ;
+    sh:property [
+        sh:path msa:calibratedBy ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Calibration
+    ] ;
+    sh:property [
+        sh:path msa:inDomain ;
+        sh:maxCount 1 ;
+        sh:in ( "yes" "no" "unknown" )
+    ] ;
+    sh:property [
+        sh:path msa:inDomainReason ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] .
+
+# The two rules below run only on the records that carry the term (a graph with no
+# probability and no rank pays nothing for them).
+msa:ProbabilityContextShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:probability ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:calibratedBy ;
+        sh:minCount 1 ;
+        sh:message "A probability needs its calibration and an in-domain flag."
+    ] ;
+    sh:property [
+        sh:path msa:inDomain ;
+        sh:minCount 1 ;
+        sh:message "A probability needs its calibration and an in-domain flag."
+    ] .
+
+msa:RankContextShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:scoreRank ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:candidateSet ;
+        sh:minCount 1 ;
+        sh:message "A rank needs the candidate set it refers to and the size of that set."
+    ] ;
+    sh:property [
+        sh:path msa:setSize ;
+        sh:minCount 1 ;
+        sh:message "A rank needs the candidate set it refers to and the size of that set."
+    ] ;
+    sh:property [
+        sh:path msa:scoreRank ;
+        sh:lessThanOrEquals msa:setSize ;
+        sh:message "A rank cannot exceed the size of its candidate set."
+    ] .
+
+msa:AcquisitionLevelShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:acquisitionLevel ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:acquisitionLevel ;
+        sh:maxCount 1 ;
+        sh:in ( "ms1_scan" "lcms_feature" "cross_sample" "ms2_spectrum" "ims" )
+    ] .
+
+msa:DependenceScopeShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:dependsOn ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A dependence joins records of one analyte." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX sepio: <http://purl.obolibrary.org/obo/SEPIO_>
+            SELECT $this ?other
+            WHERE {
+                $this msa:dependsOn ?other .
+                { $this sepio:0000427 ?claim . ?claim msa:aboutAnalyte ?mine . }
+                UNION
+                { $this msa:aboutAnalyte ?mine . }
+                { ?other sepio:0000427 ?otherClaim . ?otherClaim msa:aboutAnalyte ?theirs . }
+                UNION
+                { ?other msa:aboutAnalyte ?theirs . }
+                FILTER (?mine != ?theirs)
+            }
+        """
+    ] .
+
+# Tools and trained artefacts are explicit actors with the policy flags that a
+# run profile can refuse.
+msa:ToolShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Tool ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:actorVersion ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:nistDerived ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path msa:usesSirius ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path msa:needsNetwork ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path msa:competitionTrained ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ;
+    sh:property [
+        sh:path msa:toolStatus ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "run" "available" "refused_by_profile" "not_implemented" )
+    ] .
+
+msa:ModelShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Model ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:modelSha256 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:competitionTrained ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] .
+
+msa:ProfileShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Profile ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:profileName ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:refusesFlag ;
+        sh:in ( "nist_derived" "sirius" "network" "competition_trained" )
+    ] .
+
+msa:ProfileRuleShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Profile ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The active profile refuses a flag used by this observation's tool or model." ;
+        sh:select """
+            PREFIX indicium: <https://w3id.org/indicium/>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this ?observation ?flag ?actor
+            WHERE {
+                $this msa:refusesFlag ?flag .
+                ?dataset msa:underProfile $this .
+                ?observation indicium:of_dataset ?dataset ;
+                             prov:wasGeneratedBy ?activity .
+                {
+                    ?activity prov:wasAssociatedWith ?actor .
+                    ?actor a msa:Tool .
+                }
+                UNION
+                {
+                    ?activity msa:usesModel ?actor .
+                    ?actor a msa:Model .
+                }
+                FILTER (
+                    (STR(?flag) = "nist_derived"
+                        && EXISTS { ?actor msa:nistDerived true . })
+                    || (STR(?flag) = "sirius"
+                        && EXISTS { ?actor msa:usesSirius true . })
+                    || (STR(?flag) = "network"
+                        && EXISTS { ?actor msa:needsNetwork true . })
+                    || (STR(?flag) = "competition_trained"
+                        && EXISTS { ?actor msa:competitionTrained true . })
+                )
+            }
+        """
+    ] .
+
+msa:CandidateSetShape
+    a sh:NodeShape ;
+    sh:targetClass msa:CandidateSet ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:setLevel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "ion" "formula" "class" "structure" )
+    ] ;
+    sh:property [
+        sh:path msa:setMethod ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            "given" "blind_enumeration" "known_structures" "library_hits" "bottom_up"
+        )
+    ] ;
+    sh:property [
+        sh:path msa:setSize ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:positiveInteger
+    ] .
+
+msa:CalibrationShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Calibration ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:calibrationMethod ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:calibrationSet ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:property [
+        sh:path msa:calibrationSetSize ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:positiveInteger
+    ] ;
+    sh:property [
+        sh:path msa:calibrationDate ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date
+    ] .
+
+msa:ToolRequestShape
+    a sh:NodeShape ;
+    sh:targetClass msa:ToolRequest ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:answersQuestion ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:OpenQuestion
+    ] ;
+    sh:property [
+        sh:path msa:requestsTool ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Tool
+    ] ;
+    sh:property [
+        sh:path msa:requestOutcome ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "run" "skipped" "refused_by_profile" )
+    ] ;
+    sh:property [
+        sh:path msa:produced ;
+        sh:nodeKind sh:IRI ;
+        sh:class msa:Observation
+    ] ;
+    sh:property [
+        sh:path msa:skipReason ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A run tool request needs at least one produced observation." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:requestOutcome "run" .
+                FILTER NOT EXISTS { $this msa:produced ?observation . }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A skipped or profile-refused tool request needs a skip reason." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:requestOutcome ?outcome .
+                FILTER (STR(?outcome) IN ("skipped", "refused_by_profile"))
+                FILTER NOT EXISTS { $this msa:skipReason ?reason . }
+            }
+        """
+    ] .
+
+msa:FinalRankShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:finalRank ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:finalRank ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:positiveInteger
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A final rank is allowed only on an overall interpretation." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:finalRank ?rank .
+                FILTER NOT EXISTS {
+                    $this a msa:Interpretation ;
+                          msa:evidenceLevel "overall" .
+                }
+            }
+        """
+    ] .
+
+msa:ConfirmedCapShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Interpretation ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A confirmed hypothesis cannot entail a currently contradicted hypothesis." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this ?claim ?entailed ?contradicted
+            WHERE {
+                $this msa:aboutClaim ?claim ;
+                      msa:evidenceLevel "overall" ;
+                      msa:verdict "confirmed" .
+                FILTER NOT EXISTS { $this msa:superseded true . }
+                FILTER NOT EXISTS { ?newer prov:wasRevisionOf $this . }
+                ?claim msa:entails ?entailed .
+                ?contradicted a msa:Interpretation ;
+                              msa:aboutClaim ?entailed ;
+                              msa:evidenceLevel "overall" ;
+                              msa:verdict "contradicted" .
+                FILTER NOT EXISTS { ?contradicted msa:superseded true . }
+                FILTER NOT EXISTS { ?newerContradicted prov:wasRevisionOf ?contradicted . }
+            }
+        """
+    ] .
+
+msa:CountOnceShape
+    a sh:NodeShape ;
+    sh:targetClass msa:Interpretation ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "CountOnceShape: cited observations with the same evidence basis count once." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?basis ?first ?second
+            WHERE {
+                $this msa:citesEvidence ?first, ?second .
+                ?first a msa:Observation ;
+                       msa:evidenceBasis ?basis .
+                ?second a msa:Observation ;
+                        msa:evidenceBasis ?basis .
+                FILTER (STR(?first) < STR(?second))
+            }
+        """
+    ] .

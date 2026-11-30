@@ -1,0 +1,163 @@
+# msa 0.15 example, MS2 input: one analyte, a given ion form, two candidate structures of one
+# formula, a second formula no structure has, "none of the listed" formulae, a ranked statement
+# read under the ion form, and a calibrated statement. Synthetic molecule (butyrophenone and
+# 4-ethylacetophenone, C10H12O); no measured data.
+@prefix asb:  <https://w3id.org/asb#> .
+@prefix ex:   <https://example.org/ms2/> .
+@prefix msa:  <https://w3id.org/asb/msa#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sepio: <http://purl.obolibrary.org/obo/SEPIO_> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:metabopipe:ms2:molecule:mol-7> a msa:Analyte .
+
+<urn:metabopipe:ms2:molecule:mol-7#ion-M-H-pos> a msa:IonSignal ;
+    msa:ionSignalOf <urn:metabopipe:ms2:molecule:mol-7> ;
+    msa:signalMz 149.096091 ;
+    msa:dataUnit ex:spectrum-s0 .
+
+ex:spectrum-s0 a prov:Entity ;
+    msa:collisionEnergyEv 20.0 .
+
+# Ion hypothesis, given by the input.
+ex:claim-ion a asb:Claim, msa:AnnotationHypothesis ;
+    asb:subject "urn:metabopipe:ms2:molecule:mol-7#ion-M-H-pos"^^xsd:string ;
+    asb:object "[M+H]+"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:relation "has_ion_form"^^xsd:string ;
+    asb:domainQualifier "has_ion_form"^^xsd:string ;
+    msa:annotationId "ann-mol-7-ion-h3f1c2a9b7d10"^^xsd:string ;
+    msa:hypothesisKind "listed" ;
+    msa:givenByInput true ;
+    msa:aboutAnalyte <urn:metabopipe:ms2:molecule:mol-7> ;
+    msa:aboutIonSignal <urn:metabopipe:ms2:molecule:mol-7#ion-M-H-pos> .
+
+# Formula hypotheses: one two structures entail, one no structure has, and none of the listed.
+ex:claim-formula-1 a asb:Claim, msa:AnnotationHypothesis ;
+    asb:subject "urn:metabopipe:ms2:molecule:mol-7"^^xsd:string ;
+    asb:object "C10H12O"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:relation "has_molecular_formula"^^xsd:string ;
+    asb:domainQualifier "has_molecular_formula"^^xsd:string ;
+    msa:annotationId "ann-mol-7-formula-C10H12O"^^xsd:string ;
+    msa:hypothesisKind "listed" ;
+    msa:aboutAnalyte <urn:metabopipe:ms2:molecule:mol-7> ;
+    msa:inCandidateSet ex:set-formula .
+
+ex:claim-formula-2 a asb:Claim, msa:AnnotationHypothesis ;
+    asb:subject "urn:metabopipe:ms2:molecule:mol-7"^^xsd:string ;
+    asb:object "C9H12N2"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:relation "has_molecular_formula"^^xsd:string ;
+    asb:domainQualifier "has_molecular_formula"^^xsd:string ;
+    msa:annotationId "ann-mol-7-formula-C9H12N2"^^xsd:string ;
+    msa:hypothesisKind "listed" ;
+    msa:aboutAnalyte <urn:metabopipe:ms2:molecule:mol-7> ;
+    msa:inCandidateSet ex:set-formula .
+
+ex:claim-formula-none a asb:Claim, msa:AnnotationHypothesis ;
+    asb:subject "urn:metabopipe:ms2:molecule:mol-7"^^xsd:string ;
+    asb:object "none_of_listed"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:relation "has_molecular_formula"^^xsd:string ;
+    asb:domainQualifier "has_molecular_formula"^^xsd:string ;
+    msa:annotationId "ann-mol-7-formula-none_of_listed"^^xsd:string ;
+    msa:hypothesisKind "none_of_listed" ;
+    msa:aboutAnalyte <urn:metabopipe:ms2:molecule:mol-7> ;
+    msa:inCandidateSet ex:set-formula .
+
+# Structure hypotheses.
+ex:claim-structure-1 a asb:Claim, msa:AnnotationHypothesis ;
+    asb:subject "urn:metabopipe:ms2:molecule:mol-7"^^xsd:string ;
+    asb:object "FFSAXUULYPJSKH"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:relation "identifies"^^xsd:string ;
+    asb:domainQualifier "identifies"^^xsd:string ;
+    msa:annotationId "ann-mol-7-1"^^xsd:string ;
+    msa:hypothesisKind "listed" ;
+    msa:aboutAnalyte <urn:metabopipe:ms2:molecule:mol-7> ;
+    msa:entails ex:claim-formula-1 .
+
+ex:claim-structure-2 a asb:Claim, msa:AnnotationHypothesis ;
+    asb:subject "urn:metabopipe:ms2:molecule:mol-7"^^xsd:string ;
+    asb:object "NODGRWCMFMEGJH"^^xsd:string ;
+    asb:context "unit"^^xsd:string ;
+    asb:relation "identifies"^^xsd:string ;
+    asb:domainQualifier "identifies"^^xsd:string ;
+    msa:annotationId "ann-mol-7-2"^^xsd:string ;
+    msa:hypothesisKind "listed" ;
+    msa:aboutAnalyte <urn:metabopipe:ms2:molecule:mol-7> ;
+    msa:entails ex:claim-formula-1 .
+
+ex:set-formula a msa:CandidateSet ;
+    msa:setLevel "formula" ;
+    msa:setMethod "blind_enumeration" ;
+    msa:setSize "60"^^xsd:positiveInteger .
+
+ex:calibration-1 a msa:Calibration ;
+    msa:calibrationMethod "isotonic"^^xsd:string ;
+    msa:calibrationSet "synthetic-example"^^xsd:string ;
+    msa:calibrationSetSize "1200"^^xsd:positiveInteger ;
+    msa:calibrationDate "2026-11-30"^^xsd:date .
+
+# A ranked statement on a formula hypothesis, read under the given ion form.
+ex:obs-rank a msa:Observation ;
+    msa:evidenceLevel "formula" ;
+    msa:direction "supports" ;
+    msa:evidenceRole "data" ;
+    msa:evidenceBasis "explained-intensity"^^xsd:string ;
+    msa:acquisitionLevel "ms2_spectrum" ;
+    msa:actorKind "tool" ;
+    msa:epistemicStatus "observed" ;
+    prov:wasGeneratedBy ex:activity-formula ;
+    sepio:0000427 ex:claim-formula-1 ;
+    msa:readUnder ex:claim-ion ;
+    msa:statementStatus "computed" ;
+    msa:scoreName "explained_intensity_share"^^xsd:string ;
+    msa:rawScore 0.91 ;
+    msa:higherIsBetter true ;
+    msa:scoreRank "1"^^xsd:positiveInteger ;
+    msa:setSize "60"^^xsd:positiveInteger ;
+    msa:marginToNext 0.12 ;
+    msa:candidateSet ex:set-formula .
+
+# A second statement of the same run on the same hypothesis; it depends on the first.
+ex:obs-mass a msa:Observation ;
+    msa:evidenceLevel "formula" ;
+    msa:direction "supports" ;
+    msa:evidenceRole "data" ;
+    msa:evidenceBasis "precursor-mass"^^xsd:string ;
+    msa:acquisitionLevel "ms2_spectrum" ;
+    msa:actorKind "tool" ;
+    msa:epistemicStatus "observed" ;
+    prov:wasGeneratedBy ex:activity-formula ;
+    sepio:0000427 ex:claim-formula-1 ;
+    msa:dependsOn ex:obs-rank ;
+    msa:statementStatus "computed" ;
+    msa:scoreName "mass_error_ppm"^^xsd:string ;
+    msa:rawScore 1.4 ;
+    msa:higherIsBetter false .
+
+# A calibrated statement: the probability carries its calibration and its domain flag.
+ex:obs-prob a msa:Observation ;
+    msa:evidenceLevel "formula" ;
+    msa:direction "inconclusive" ;
+    msa:evidenceRole "data" ;
+    msa:evidenceBasis "formula-rank"^^xsd:string ;
+    msa:acquisitionLevel "ms2_spectrum" ;
+    msa:actorKind "tool" ;
+    msa:epistemicStatus "observed" ;
+    prov:wasGeneratedBy ex:activity-formula ;
+    sepio:0000427 ex:claim-formula-2 ;
+    msa:statementStatus "computed" ;
+    msa:scoreName "combined_log_score"^^xsd:string ;
+    msa:rawScore -3.2 ;
+    msa:higherIsBetter true ;
+    msa:scoreRank "7"^^xsd:positiveInteger ;
+    msa:setSize "60"^^xsd:positiveInteger ;
+    msa:candidateSet ex:set-formula ;
+    msa:probability 0.04 ;
+    msa:calibratedBy ex:calibration-1 ;
+    msa:inDomain "unknown" ;
+    msa:inDomainReason "instrument class not stated in the input"^^xsd:string .

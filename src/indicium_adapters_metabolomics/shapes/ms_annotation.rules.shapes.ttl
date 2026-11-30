@@ -1,0 +1,529 @@
+@prefix asb:  <https://w3id.org/asb#> .
+@prefix msa:  <https://w3id.org/asb/msa#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sepio: <http://purl.obolibrary.org/obo/SEPIO_> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Hand-written SHACL-SPARQL rules of the msa shapes, split from ms_annotation.shapes.ttl
+# (which keeps every target, severity and core constraint). LinkML cannot generate these
+# multi-node rules; MsAnnotationAdapter.shacl_shapes() loads both files as one graph.
+# Not standalone: without the core file these shapes have no target and validate nothing.
+
+# msa:ObservationShape: sh:targetClass msa:Observation (in the core file).
+msa:ObservationShape
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Direction disputes requires evidence kind standalone." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:direction "disputes" .
+                FILTER NOT EXISTS {
+                    $this msa:evidenceKind ?kind .
+                    FILTER (STR(?kind) = "standalone")
+                }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Direction disfavours requires evidence kind comparative." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:direction "disfavours" .
+                FILTER NOT EXISTS {
+                    $this msa:evidenceKind ?kind .
+                    FILTER (STR(?kind) = "comparative")
+                }
+            }
+        """
+    ] .
+
+# msa:InterpretationShape: sh:targetClass msa:Interpretation (in the core file).
+msa:InterpretationShape
+    # 0.15: when no agent answered, the pipeline closes the run itself; it may only say
+    # that nothing was decided.
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A tool-attributed interpretation can only say undecidable." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:actorKind ?kind ;
+                      msa:verdict ?verdict .
+                FILTER (STR(?kind) = "tool" && STR(?verdict) != "undecidable")
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Every cited observation or interpretation must concern the interpretation's claim." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX sepio: <http://purl.obolibrary.org/obo/SEPIO_>
+            SELECT $this ?evidence
+            WHERE {
+                $this msa:aboutClaim ?claim ;
+                      msa:citesEvidence ?evidence .
+                FILTER NOT EXISTS {
+                    { ?evidence a msa:Observation ; sepio:0000427 ?claim . }
+                    UNION
+                    { ?evidence a msa:Interpretation ; msa:aboutClaim ?claim . }
+                }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A revision must be a different interpretation concerning the same claim." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this ?previous
+            WHERE {
+                $this msa:aboutClaim ?claim ;
+                      prov:wasRevisionOf ?previous .
+                FILTER (
+                    $this = ?previous ||
+                    NOT EXISTS { ?previous msa:aboutClaim ?claim . }
+                )
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Compatible structures are allowed only at structure or overall level." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?structure ?level
+            WHERE {
+                $this msa:compatibleStructure ?structure ;
+                      msa:evidenceLevel ?level .
+                FILTER (?level NOT IN ("structure", "overall"))
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A contradicted level interpretation needs a cited observation with direction disputes." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:verdict "contradicted" ;
+                      msa:evidenceLevel ?level .
+                FILTER (
+                    ?level != "overall" &&
+                    NOT EXISTS {
+                        $this msa:citesEvidence ?evidence .
+                        ?evidence msa:direction "disputes" .
+                    }
+                )
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A disfavoured level interpretation needs a cited observation with direction disfavours or disputes." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:verdict "disfavoured" ;
+                      msa:evidenceLevel ?level .
+                FILTER (
+                    ?level != "overall" &&
+                    NOT EXISTS {
+                        $this msa:citesEvidence ?evidence .
+                        ?evidence msa:direction ?direction .
+                        FILTER (?direction IN ("disfavours", "disputes"))
+                    }
+                )
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An overall contradicted interpretation needs a cited contradicted level interpretation." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:verdict "contradicted" ;
+                      msa:evidenceLevel "overall" .
+                FILTER NOT EXISTS {
+                    $this msa:citesEvidence ?interpretation .
+                    ?interpretation msa:verdict "contradicted" ;
+                                    msa:evidenceLevel ?level .
+                    FILTER (?level != "overall")
+                }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An overall disfavoured interpretation needs a cited disfavoured or contradicted level interpretation." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:verdict "disfavoured" ;
+                      msa:evidenceLevel "overall" .
+                FILTER NOT EXISTS {
+                    $this msa:citesEvidence ?interpretation .
+                    ?interpretation msa:verdict ?verdict ;
+                                    msa:evidenceLevel ?level .
+                    FILTER (
+                        ?verdict IN ("disfavoured", "contradicted") &&
+                        ?level != "overall"
+                    )
+                }
+            }
+        """
+    ] .
+
+# msa:DecisionShape: sh:targetClass msa:Decision (in the core file).
+msa:DecisionShape
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Every interpretation cited by a decision must concern the decision's claim." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?interpretation
+            WHERE {
+                $this msa:aboutClaim ?claim ;
+                      msa:citesEvidence ?interpretation .
+                FILTER NOT EXISTS { ?interpretation msa:aboutClaim ?claim . }
+            }
+        """
+    ] .
+
+# msa:AnalogueClaimShape: sh:targetClass asb:Claim (in the core file).
+msa:AnalogueClaimShape
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An analogue claim has at most one current partial structure." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this ?first ?second
+            WHERE {
+                $this asb:domainQualifier ?qualifier ;
+                      msa:partialStructure ?first, ?second .
+                FILTER (STR(?qualifier) = "shares_partial_structure_with")
+                FILTER (STR(?first) < STR(?second))
+                FILTER NOT EXISTS { $this msa:partialStructure ?r1 . ?r1 prov:wasRevisionOf ?first . }
+                FILTER NOT EXISTS { $this msa:partialStructure ?r2 . ?r2 prov:wasRevisionOf ?second . }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An analogue claim with a terminal decision needs a current partial structure." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this ?decision
+            WHERE {
+                $this asb:domainQualifier ?qualifier .
+                FILTER (STR(?qualifier) = "shares_partial_structure_with")
+                ?decision msa:aboutClaim $this ;
+                          msa:decision ?kind .
+                FILTER (STRSTARTS(STR(?kind), "stop_"))
+                FILTER NOT EXISTS {
+                    $this msa:partialStructure ?core .
+                    FILTER NOT EXISTS {
+                        $this msa:partialStructure ?newer .
+                        ?newer prov:wasRevisionOf ?core .
+                    }
+                }
+            }
+        """
+    ] .
+
+# msa:AnalogueOverallUtilityShape: sh:targetClass msa:Interpretation (in the core file).
+msa:AnalogueOverallUtilityShape
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An overall interpretation of an analogue claim needs an analogue utility." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?claim
+            WHERE {
+                $this msa:evidenceLevel ?level ;
+                      msa:aboutClaim ?claim .
+                FILTER (STR(?level) = "overall")
+                ?claim asb:domainQualifier ?qualifier .
+                FILTER (STR(?qualifier) = "shares_partial_structure_with")
+                FILTER NOT EXISTS { $this msa:analogueUtility ?utility . }
+            }
+        """
+    ] .
+
+# msa:AnalogueUtilityShape: sh:targetClass msa:Interpretation (in the core file).
+msa:AnalogueUtilityShape
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Analogue utility must agree with the verdict: useful_analogue and family_hint need confirmed or plausible; to_review needs undecidable; insufficient_evidence needs undecidable, disfavoured, contradicted or not_computed." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?utility ?verdict
+            WHERE {
+                $this msa:analogueUtility ?utility ;
+                      msa:verdict ?verdict .
+                FILTER (
+                    (STR(?utility) IN ("useful_analogue", "family_hint")
+                        && !(STR(?verdict) IN ("confirmed", "plausible")))
+                    || (STR(?utility) = "to_review" && STR(?verdict) != "undecidable")
+                    || (STR(?utility) = "insufficient_evidence"
+                        && !(STR(?verdict) IN ("undecidable", "disfavoured", "contradicted",
+                                               "not_computed")))
+                )
+            }
+        """
+    ] .
+
+# msa:IonHypothesisShape: sh:targetSubjectsOf msa:aboutAnalyte (in the core file).
+msa:IonHypothesisShape
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An ion-form hypothesis of an analyte names exactly one ion signal, and that signal is the analyte's." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:aboutAnalyte ?analyte ;
+                      asb:domainQualifier ?qualifier .
+                FILTER (STR(?qualifier) = "has_ion_form")
+                FILTER NOT EXISTS {
+                    $this msa:aboutIonSignal ?signal .
+                    ?signal msa:ionSignalOf ?analyte .
+                }
+            }
+        """
+    ] .
+
+# msa:EntailsShape: sh:targetSubjectsOf msa:entails (in the core file).
+msa:EntailsShape
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An entailment joins two hypotheses of one analyte." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?entailed
+            WHERE {
+                $this msa:entails ?entailed .
+                FILTER NOT EXISTS {
+                    $this msa:aboutAnalyte ?analyte .
+                    ?entailed msa:aboutAnalyte ?analyte .
+                }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "An entailment goes from a structure to a formula or a class, or from a formula to a class." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?entailed
+            WHERE {
+                $this msa:entails ?entailed .
+                OPTIONAL { $this asb:domainQualifier ?fromQualifier . }
+                OPTIONAL { ?entailed asb:domainQualifier ?toQualifier . }
+                BIND (COALESCE(STR(?fromQualifier), "") AS ?from)
+                BIND (COALESCE(STR(?toQualifier), "") AS ?to)
+                FILTER (!(
+                    (?from = "identifies"
+                        && ?to IN ("has_molecular_formula", "has_chemical_class"))
+                    || (?from = "has_molecular_formula" && ?to = "has_chemical_class")
+                ))
+            }
+        """
+    ] .
+
+# msa:ReadUnderShape: sh:targetSubjectsOf msa:readUnder (in the core file).
+msa:ReadUnderShape
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A statement is read under an ion-form hypothesis of its own analyte." ;
+        sh:select """
+            PREFIX asb: <https://w3id.org/asb#>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX sepio: <http://purl.obolibrary.org/obo/SEPIO_>
+            SELECT $this ?ion
+            WHERE {
+                $this msa:readUnder ?ion .
+                FILTER NOT EXISTS {
+                    ?ion asb:domainQualifier ?qualifier ;
+                         msa:aboutAnalyte ?analyte .
+                    FILTER (STR(?qualifier) = "has_ion_form")
+                    { $this sepio:0000427 ?claim . ?claim msa:aboutAnalyte ?analyte . }
+                    UNION
+                    { $this msa:aboutAnalyte ?analyte . }
+                }
+            }
+        """
+    ] .
+
+# msa:DependenceScopeShape: sh:targetSubjectsOf msa:dependsOn (in the core file).
+msa:DependenceScopeShape
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A dependence joins records of one analyte." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX sepio: <http://purl.obolibrary.org/obo/SEPIO_>
+            SELECT $this ?other
+            WHERE {
+                $this msa:dependsOn ?other .
+                { $this sepio:0000427 ?claim . ?claim msa:aboutAnalyte ?mine . }
+                UNION
+                { $this msa:aboutAnalyte ?mine . }
+                { ?other sepio:0000427 ?otherClaim . ?otherClaim msa:aboutAnalyte ?theirs . }
+                UNION
+                { ?other msa:aboutAnalyte ?theirs . }
+                FILTER (?mine != ?theirs)
+            }
+        """
+    ] .
+
+# msa:ProfileRuleShape: sh:targetClass msa:Profile (in the core file).
+msa:ProfileRuleShape
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The active profile refuses a flag used by this observation's tool or model." ;
+        sh:select """
+            PREFIX indicium: <https://w3id.org/indicium/>
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this ?observation ?flag ?actor
+            WHERE {
+                $this msa:refusesFlag ?flag .
+                ?dataset msa:underProfile $this .
+                ?observation indicium:of_dataset ?dataset ;
+                             prov:wasGeneratedBy ?activity .
+                {
+                    ?activity prov:wasAssociatedWith ?actor .
+                    ?actor a msa:Tool .
+                }
+                UNION
+                {
+                    ?activity msa:usesModel ?actor .
+                    ?actor a msa:Model .
+                }
+                FILTER (
+                    (STR(?flag) = "nist_derived"
+                        && EXISTS { ?actor msa:nistDerived true . })
+                    || (STR(?flag) = "sirius"
+                        && EXISTS { ?actor msa:usesSirius true . })
+                    || (STR(?flag) = "network"
+                        && EXISTS { ?actor msa:needsNetwork true . })
+                    || (STR(?flag) = "competition_trained"
+                        && EXISTS { ?actor msa:competitionTrained true . })
+                )
+            }
+        """
+    ] .
+
+# msa:ToolRequestShape: sh:targetClass msa:ToolRequest (in the core file).
+msa:ToolRequestShape
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A run tool request needs at least one produced observation." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:requestOutcome "run" .
+                FILTER NOT EXISTS { $this msa:produced ?observation . }
+            }
+        """
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A skipped or profile-refused tool request needs a skip reason." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:requestOutcome ?outcome .
+                FILTER (STR(?outcome) IN ("skipped", "refused_by_profile"))
+                FILTER NOT EXISTS { $this msa:skipReason ?reason . }
+            }
+        """
+    ] .
+
+# msa:FinalRankShape: sh:targetSubjectsOf msa:finalRank (in the core file).
+msa:FinalRankShape
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A final rank is allowed only on an overall interpretation." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this
+            WHERE {
+                $this msa:finalRank ?rank .
+                FILTER NOT EXISTS {
+                    $this a msa:Interpretation ;
+                          msa:evidenceLevel "overall" .
+                }
+            }
+        """
+    ] .
+
+# msa:ConfirmedCapShape: sh:targetClass msa:Interpretation (in the core file).
+msa:ConfirmedCapShape
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A confirmed hypothesis cannot entail a currently contradicted hypothesis." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT $this ?claim ?entailed ?contradicted
+            WHERE {
+                $this msa:aboutClaim ?claim ;
+                      msa:evidenceLevel "overall" ;
+                      msa:verdict "confirmed" .
+                FILTER NOT EXISTS { $this msa:superseded true . }
+                FILTER NOT EXISTS { ?newer prov:wasRevisionOf $this . }
+                ?claim msa:entails ?entailed .
+                ?contradicted a msa:Interpretation ;
+                              msa:aboutClaim ?entailed ;
+                              msa:evidenceLevel "overall" ;
+                              msa:verdict "contradicted" .
+                FILTER NOT EXISTS { ?contradicted msa:superseded true . }
+                FILTER NOT EXISTS { ?newerContradicted prov:wasRevisionOf ?contradicted . }
+            }
+        """
+    ] .
+
+# msa:CountOnceShape: sh:targetClass msa:Interpretation (in the core file).
+msa:CountOnceShape
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "CountOnceShape: cited observations with the same evidence basis count once." ;
+        sh:select """
+            PREFIX msa: <https://w3id.org/asb/msa#>
+            SELECT $this ?basis ?first ?second
+            WHERE {
+                $this msa:citesEvidence ?first, ?second .
+                ?first a msa:Observation ;
+                       msa:evidenceBasis ?basis .
+                ?second a msa:Observation ;
+                        msa:evidenceBasis ?basis .
+                FILTER (STR(?first) < STR(?second))
+            }
+        """
+    ] .

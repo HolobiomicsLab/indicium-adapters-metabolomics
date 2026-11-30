@@ -11,13 +11,15 @@ If the last, skip it.
 
 ## Project shape
 
-Three sibling `DomainAdapter` classes in one wheel:
+Four sibling `DomainAdapter` classes in one wheel:
 
 - `MetabolomicsAdapter` (base) — generic MS/NMR claims, Wikidata+RefMet enrichment
 - `MetaboKGAdapter` — MetaboKG/GNPS analysis claims
 - `EMIAdapter` — ENPKG + METRIN-KG ecological claims
+- `MsAnnotationAdapter` — curated MS annotations: observation / interpretation / decision
+  vocabulary (`msa:`) and plain-SHACL shapes for the metabopipe curation register
 
-All three:
+All four:
 - have `api_version = 1` matching `indicium-adapters.CURRENT_API_VERSION`
 - implement both `DomainAdapter` and `SHACLProvider` protocols
 - are registered under the `indicium.adapters` entry-point group

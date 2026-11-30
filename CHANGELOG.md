@@ -27,6 +27,132 @@ All notable changes to this project will be documented in this file.
 - CI now tests Python 3.11, the declared floor, as well as 3.12 and 3.13; the
   classifiers list the same three versions and ruff targets py311.
 
+## [0.15.0] — 2026-11-30
+
+### Added
+- Annotation-graph classes for analytes, ion signals, candidate sets, calibrations,
+  tools, models, profiles and tool requests.
+- Properties for hypothesis links, score statements, calibration and model provenance,
+  tool capabilities, candidate-set coverage, requests, terminal decisions and actors.
+- Closed concept schemes for acquisition levels, hypothesis kinds, calibration domains,
+  tool statuses, cost classes, profile flags, set methods, question motives, request
+  outcomes and novelty classes; statement statuses reuse the measurement-status scheme.
+- `msa:scoreMeasure`: the ontology term naming a score's kind (relatedMatch MS:1002888,
+  small molecule confidence measure), one IRI at most per observation.
+- Correspondences to anchors shared with MetaboLinkAI and indicium, each checked in OLS4
+  on 2026-11-30: `msa:probability` ~ STATO:0000703, `msa:Analyte` ~ CHMO:0002467,
+  `msa:AnnotationLevel` ~ MS:1002896. MS:1002890 (fragmentation score), which the
+  metabopipe writer uses as a score measure, joins the verified term table.
+
+- `tests/fixtures/msa_015_graph.ttl`: the graph metabopipe writes at msa 0.15.0 (fixture run
+  two_rounds, probe-code fingerprint held constant). Tests check that it conforms and that
+  every IRI it uses is an msa term or a row of the verified term table.
+- Five W3C rows the pipeline graph uses join the term table, with label and definition read
+  from PROV-O 2013-04-30 and DCMI Metadata Terms: `prov:Agent`, `prov:Entity`,
+  `prov:actedOnBehalfOf`, `prov:value`, `dcterms:subject`. A test checks every PROV, DCTERMS
+  and SKOS row against rdflib's strict namespaces.
+
+- `vocab/msa_modules.tsv` and `msa_modules()`: a **draft** module for each of the 199 msa
+  terms that are not concepts (concepts take their scheme's module), for a later convergence
+  with a community schema. `community` (13) marks notions a community vocabulary already
+  carries; `replaced_by` names a swap only where it loses nothing: an exact or close match,
+  and one external value per value of the term's scheme. Only `Analyte` → CHMO_0002467
+  passes; `Observation` and `AnnotationHypothesis` are subclasses of their SEPIO terms,
+  `dependsOn` only relates to `prov:wasDerivedFrom`, and the seven annotation levels all
+  close-match one PSI-MS class. `curation` (162) marks the module msa would contribute,
+  including `direction` with its five values where SEPIO has three, and `msa:rank`, which
+  orders the verdicts. `local` (24) marks our own profile: plumbing, the curation ledger,
+  competition flags and evaluation notes. Tests check that every term has one module and that,
+  in the vocabulary graph, dependencies point down (community ← curation ← local): 129 RDFS
+  edges and the msa predicates a term carries, `msa:internal` exempt as metadata. The SHACL
+  shapes do not follow the modules (35 upward links, such as the Model shape naming
+  `msa:competitionTrained`), so a cut must split them too. LFX accepted the assignment on
+  30 Nov 2026 as a plan, not a commitment.
+- `msa.ttl` declares `dcterms:license` Apache-2.0 (LFX, 30 Nov 2026): the vocabulary, its
+  mappings, the module table and the msa shapes are under the Apache License 2.0, while the
+  package code stays MIT. `DATA_LICENSES.md` lists the five files; the labels and definitions
+  copied into `external_terms.tsv` stay under their sources' terms. The verified term table
+  gains `dcterms:license`. The pipeline's written graph does not change.
+
+### Changed
+- The msa shapes are split in two files: `ms_annotation.shapes.ttl` keeps every target,
+  severity and SHACL-core constraint, and `ms_annotation.rules.shapes.ttl` holds the 26
+  hand-written SHACL-SPARQL constraints (15 shapes), which LinkML cannot generate.
+  `MsAnnotationAdapter.shacl_shapes()` loads both as one graph. A test pins that union to a
+  frozen copy of the 0.15.0 shapes (`tests/fixtures/ms_annotation_0.15.0.shapes.ttl`), so
+  every data graph conforms or fails exactly as before. The rules file is not standalone: it
+  adds constraints to shapes whose targets and severity stay in the core file, so loaded alone
+  it validates nothing.
+
+### Fixed
+- The vocabulary test's "anchored or msa:internal" check was vacuous: `any()` over generator
+  objects is always true. It now requires an anchor outside msa (an msa-to-msa link is not one),
+  and the six curation-loop terms it then reported (`OpenQuestion`, `loopRound`,
+  `committedRank`, `questionText`, `requestsProbe`, `resolvedBy`) are flagged `msa:internal`.
+  Annotation only. A curation ledger that already catalogued 0.15.0 keeps the older text,
+  because the loader skips catalogued versions.
+
+## [0.14.0] — 2026-11-29
+
+### Added
+- `msa` 0.14.0: curation-loop terms. `msa:OpenQuestion` (`msa:questionText`,
+  `msa:requestsProbe`, `msa:resolvedBy`), `msa:loopRound` on interpretations,
+  decisions and open questions, and `msa:committedRank` (the rank an agent gave
+  before seeing the round's tool results), with SHACL shapes.
+
+## [0.13.0] — 2026-11-29
+
+### Added
+- `msa` 0.13.0: curation-ledger terms. `msa:TruthKeyEntry` with the truth flag, the label check (`msa:passesTruthCriteria`),
+  decoy rule, truth CSI rank, evaluation set, expert verdict and query
+  structure; derived facts (`msa:inchikeyFirstBlock`, `msa:murckoScaffold`,
+  `msa:derivedFormula`); `msa:validationReport`; the ledger graph role scheme
+  (dossier, key, derived, vocabulary).
+- Analogue claims, partial structures and analogue utility (shapes and terms),
+  added on `feat/ms-annotation-adapter` after 0.12.0 without a version bump
+  (`92b4c9d`, `112ed8e`, `debf841`); this release is the first to name them.
+
+## [0.12.0] — 2026-11-26
+
+### Added
+- Bundled the versioned `msa` OWL application ontology, aligned to verified SEPIO, SIO, OBI,
+  PSI-MS, IAO, RO, PROV, CHEMINF and EDAM terms without runtime imports.
+- Added offline vocabulary and external-term loaders plus contract tests for ontology metadata,
+  mappings, literal concept coverage, verdict ordering and external IRI verification.
+
+## [0.11.0] — Unreleased
+
+### Added
+- Verdict-ladder vocabulary for disfavoured interpretations, comparative disfavouring
+  evidence, evidence kinds, and SHACL grounding guards.
+
+## [0.10.0] — Unreleased
+
+### Added
+- MS annotation observations now declare a required data/prior evidence role and an optional
+  normalized evidence basis; structure-level interpretations can record validated compatible
+  2D InChIKey sets.
+
+## [0.9.0] — Unreleased
+
+### Added
+- **`MsAnnotationAdapter`** with a closed vocabulary for annotation levels,
+  evidence levels, nuanced verdicts, evidence directions, actor kinds,
+  epistemic statuses and curation decisions.
+- SHACL shapes for observations, interpretations and decisions, including
+  typed non-dangling evidence citations, tool-only observations, required
+  reasons for non-computed observations and valid MS annotation-level claims.
+  New qualifiers `has_molecular_formula`, `has_ion_form`, `ms_annotation_level`;
+  curated candidates reuse `identifies` (metabolomics) and `has_chemical_class`
+  (emi), so qualifier sets stay disjoint across the four adapters.
+
+### Fixed
+- Observation claim links and evidence dependencies now require typed nodes in
+  the graph. SPARQL constraints reject cross-claim citations, self/cross-claim
+  interpretation revisions, and decisions that omit or disagree on their claim.
+- Measurement JSON remains opaque to SHACL; the Python model owns status/value
+  consistency such as computed values being present and unavailable values absent.
+
 ## [0.8.0] — 2026-07-10
 
 Lockstep release with `indicium-standard` 2.0.0.
