@@ -813,7 +813,12 @@ msa:HypothesisShape
         sh:path msa:inCandidateSet ;
         sh:nodeKind sh:IRI ;
         sh:class msa:CandidateSet
-    ] ;
+    ] .
+
+msa:IonHypothesisShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:aboutAnalyte ;
+    sh:severity sh:Violation ;
     sh:sparql [
         a sh:SPARQLConstraint ;
         sh:message "An ion-form hypothesis of an analyte names exactly one ion signal, and that signal is the analyte's." ;
@@ -980,50 +985,43 @@ msa:ScoreStatementShape
         sh:path msa:inDomainReason ;
         sh:maxCount 1 ;
         sh:datatype xsd:string
+    ] .
+
+# The two rules below run only on the records that carry the term (a graph with no
+# probability and no rank pays nothing for them).
+msa:ProbabilityContextShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:probability ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:calibratedBy ;
+        sh:minCount 1 ;
+        sh:message "A probability needs its calibration and an in-domain flag."
     ] ;
-    sh:sparql [
-        a sh:SPARQLConstraint ;
-        sh:message "A probability needs its calibration and an in-domain flag." ;
-        sh:select """
-            PREFIX msa: <https://w3id.org/asb/msa#>
-            SELECT $this
-            WHERE {
-                $this msa:probability ?probability .
-                FILTER (
-                    NOT EXISTS { $this msa:calibratedBy ?calibration . }
-                    || NOT EXISTS { $this msa:inDomain ?flag . }
-                )
-            }
-        """
+    sh:property [
+        sh:path msa:inDomain ;
+        sh:minCount 1 ;
+        sh:message "A probability needs its calibration and an in-domain flag."
+    ] .
+
+msa:RankContextShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf msa:scoreRank ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path msa:candidateSet ;
+        sh:minCount 1 ;
+        sh:message "A rank needs the candidate set it refers to and the size of that set."
     ] ;
-    sh:sparql [
-        a sh:SPARQLConstraint ;
-        sh:message "A rank needs the candidate set it refers to and the size of that set." ;
-        sh:select """
-            PREFIX msa: <https://w3id.org/asb/msa#>
-            SELECT $this
-            WHERE {
-                $this msa:scoreRank ?rank .
-                FILTER (
-                    NOT EXISTS { $this msa:candidateSet ?set . }
-                    || NOT EXISTS { $this msa:setSize ?size . }
-                )
-            }
-        """
+    sh:property [
+        sh:path msa:setSize ;
+        sh:minCount 1 ;
+        sh:message "A rank needs the candidate set it refers to and the size of that set."
     ] ;
-    sh:sparql [
-        a sh:SPARQLConstraint ;
-        sh:message "A rank cannot exceed the size of its candidate set." ;
-        sh:select """
-            PREFIX msa: <https://w3id.org/asb/msa#>
-            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-            SELECT $this ?rank ?size
-            WHERE {
-                $this msa:scoreRank ?rank ;
-                      msa:setSize ?size .
-                FILTER (xsd:integer(?rank) > xsd:integer(?size))
-            }
-        """
+    sh:property [
+        sh:path msa:scoreRank ;
+        sh:lessThanOrEquals msa:setSize ;
+        sh:message "A rank cannot exceed the size of its candidate set."
     ] .
 
 msa:AcquisitionLevelShape
@@ -1143,7 +1141,7 @@ msa:ProfileShape
 
 msa:ProfileRuleShape
     a sh:NodeShape ;
-    sh:targetClass msa:Observation ;
+    sh:targetClass msa:Profile ;
     sh:severity sh:Violation ;
     sh:sparql [
         a sh:SPARQLConstraint ;
@@ -1152,12 +1150,12 @@ msa:ProfileRuleShape
             PREFIX indicium: <https://w3id.org/indicium/>
             PREFIX msa: <https://w3id.org/asb/msa#>
             PREFIX prov: <http://www.w3.org/ns/prov#>
-            SELECT $this ?profile ?flag ?actor
+            SELECT $this ?observation ?flag ?actor
             WHERE {
-                $this indicium:of_dataset ?dataset ;
-                      prov:wasGeneratedBy ?activity .
-                ?dataset msa:underProfile ?profile .
-                ?profile msa:refusesFlag ?flag .
+                $this msa:refusesFlag ?flag .
+                ?dataset msa:underProfile $this .
+                ?observation indicium:of_dataset ?dataset ;
+                             prov:wasGeneratedBy ?activity .
                 {
                     ?activity prov:wasAssociatedWith ?actor .
                     ?actor a msa:Tool .
