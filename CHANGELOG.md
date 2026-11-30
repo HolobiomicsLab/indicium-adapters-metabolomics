@@ -66,8 +66,13 @@ All notable changes to this project will be documented in this file.
   in the vocabulary graph, dependencies point down (community ← curation ← local): 129 RDFS
   edges and the msa predicates a term carries, `msa:internal` exempt as metadata. The SHACL
   shapes do not follow the modules (35 upward links, such as the Model shape naming
-  `msa:competitionTrained`), so a cut must split them too. The assignment is a plan for LFX
-  to review, not a commitment.
+  `msa:competitionTrained`), so a cut must split them too. LFX accepted the assignment on
+  30 Nov 2026 as a plan, not a commitment.
+- `msa.ttl` declares `dcterms:license` Apache-2.0 (LFX, 30 Nov 2026): the vocabulary, its
+  mappings, the module table and the msa shapes are under the Apache License 2.0, while the
+  package code stays MIT. `DATA_LICENSES.md` lists the five files; the labels and definitions
+  copied into `external_terms.tsv` stay under their sources' terms. The verified term table
+  gains `dcterms:license`. The pipeline's written graph does not change.
 
 ### Changed
 - The msa shapes are split in two files: `ms_annotation.shapes.ttl` keeps every target,

@@ -106,3 +106,4 @@ http://www.w3.org/ns/prov#Entity	w3c	class	Entity	An entity is a physical, digit
 http://www.w3.org/ns/prov#actedOnBehalfOf	w3c	property	actedOnBehalfOf	An object property to express the accountability of an agent towards another agent. The subordinate agent acted on behalf of the responsible agent in an actual activity.	PROV-O 2013-04-30	false		2026-11-30
 http://www.w3.org/ns/prov#value	w3c	property	value	Provides a value that is a direct representation of an entity.	PROV-O 2013-04-30	false		2026-11-30
 http://purl.org/dc/terms/subject	w3c	property	subject	A topic of the resource.	DCMI Metadata Terms 2020-01-20	false		2026-11-30
+http://purl.org/dc/terms/license	w3c	property	license	A legal document giving official permission to do something with the resource.	DCMI Metadata Terms 2020-01-20	false		2026-11-30

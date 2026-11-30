@@ -2,6 +2,7 @@
 @prefix asb: <https://w3id.org/asb#> .
 @prefix cheminf: <http://semanticscience.org/resource/CHEMINF_> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix iao: <http://purl.obolibrary.org/obo/IAO_> .
 @prefix ms: <http://purl.obolibrary.org/obo/MS_> .
 @prefix obi: <http://purl.obolibrary.org/obo/OBI_> .
@@ -20,6 +21,7 @@
 
 <https://w3id.org/asb/msa> a owl:Ontology ;
     rdfs:label "MS annotation application ontology" ;
+    dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     owl:versionInfo "0.15.0" ;
     owl:versionIRI <https://w3id.org/asb/msa/0.15.0> .
 

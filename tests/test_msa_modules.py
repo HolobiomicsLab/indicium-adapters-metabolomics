@@ -1,4 +1,4 @@
-"""Module of every msa term: community, curation or local (a draft plan, not yet reviewed by LFX).
+"""Module of every msa term: community, curation or local (a draft plan, accepted by LFX 30 Nov).
 
 community: the notion already exists in a community vocabulary, and msa aligns with it at
 convergence; replaced_by names a swap only where the swap loses nothing (today: Analyte);

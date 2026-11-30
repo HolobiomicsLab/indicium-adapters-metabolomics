@@ -59,3 +59,16 @@ def test_no_bridgedb_data_claim_in_docs_or_docstrings():
         if re.search(r"bridgedb", line, re.IGNORECASE)
     ]
     assert not hits, f"BridgeDb named as a data source in {hits}"
+
+
+def _msa_files() -> list[str]:
+    vocab = sorted(p.name for p in (_PKG / "vocab").iterdir() if p.suffix in {".ttl", ".tsv"})
+    shapes = sorted(p.name for p in (_PKG / "shapes").glob("ms_annotation*.ttl"))
+    return vocab + shapes
+
+
+def test_every_msa_vocabulary_file_is_listed_under_apache_2():
+    text = _NOTICE.read_text(encoding="utf-8")
+    missing = [name for name in _msa_files() if f"`{name}`" not in text]
+    assert len(_msa_files()) >= 5 and not missing, f"DATA_LICENSES.md does not list {missing}"
+    assert "Apache License 2.0" in text

@@ -228,8 +228,9 @@ def test_direction_concepts_map_to_sepio_and_sio():
 def test_external_iris_are_known_and_live():
     known = external_terms()
     graph = MsAnnotationAdapter().vocabulary() + MsAnnotationAdapter().shacl_shapes()
-    # The ontology's own IRI and version IRI are the only non-msa# IRIs it may mint.
-    own_iris = {"https://w3id.org/asb/msa", "https://w3id.org/asb/msa/0.15.0"}
+    # The ontology's own IRI and version IRI are the only non-msa# IRIs it may mint; the
+    # licence its header points to is a document, not a term.
+    own_iris = {"https://w3id.org/asb/msa", "https://w3id.org/asb/msa/0.15.0", str(APACHE_2)}
     unknown = {
         str(term)
         for triple in graph
@@ -559,3 +560,13 @@ def test_closed_lists_match_the_python_sets():
         for concept in graph.subjects(SKOS.inScheme, MSA.MeasurementStatusScheme)
     }
     assert statement_statuses == {"computed", "not_observed", "not_computed"}
+
+
+# The IRI MetaboKG's ontology uses for the same licence (dcterms:license).
+APACHE_2 = rdflib.URIRef("https://www.apache.org/licenses/LICENSE-2.0")
+
+
+def test_vocabulary_declares_apache_2():
+    """LFX, 30 Nov 2026: the msa vocabulary and its mappings are under Apache-2.0."""
+    graph = MsAnnotationAdapter().vocabulary()
+    assert (ONTOLOGY, rdflib.DCTERMS.license, APACHE_2) in graph
