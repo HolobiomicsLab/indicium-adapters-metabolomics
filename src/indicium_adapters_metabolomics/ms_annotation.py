@@ -21,6 +21,19 @@ def external_terms() -> dict[str, dict[str, str]]:
         rows = csv.DictReader(handle, delimiter="\t")
         return {row["iri"]: dict(row) for row in rows}
 
+
+def msa_modules() -> dict[str, dict[str, str]]:
+    """Return the module of each msa term that is not a concept, by local name.
+
+    ``community`` terms are expected to give way to existing community terms, ``curation`` terms
+    form the module msa would contribute, ``local`` terms stay in our own profile. The table is a
+    draft plan for the convergence with a community schema, not a commitment.
+    """
+    resource = files("indicium_adapters_metabolomics.vocab").joinpath("msa_modules.tsv")
+    with resource.open("r", encoding="utf-8", newline="") as handle:
+        rows = csv.DictReader(handle, delimiter="\t")
+        return {row["term"]: dict(row) for row in rows}
+
 ANNOTATION_LEVELS: Final[frozenset[str]] = frozenset(
     {"1", "2a", "2b", "3", "4", "5", "undecidable"}
 )

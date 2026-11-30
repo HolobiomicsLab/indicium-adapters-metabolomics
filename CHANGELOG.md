@@ -52,6 +52,16 @@ All notable changes to this project will be documented in this file.
   `prov:actedOnBehalfOf`, `prov:value`, `dcterms:subject`. A test checks every PROV, DCTERMS
   and SKOS row against rdflib's strict namespaces.
 
+- `vocab/msa_modules.tsv` and `msa_modules()`: a **draft** module for each of the 199 msa
+  terms that are not concepts (concepts take their scheme's module), for a later convergence
+  with a community schema. `community` (15) marks terms expected to give way to an existing
+  community term, with `replaced_by` only where msa.ttl already maps to that public term.
+  `curation` (160) marks the module msa would contribute. `local` (24) marks our own profile:
+  plumbing, the curation ledger, competition flags and evaluation notes. Tests check that
+  every term has one module and that dependencies point down (community ← curation ← local,
+  129 edges), so the vocabulary can be cut along these lines without a cycle. The assignment
+  is a plan for LFX to review, not a commitment.
+
 ### Changed
 - The msa shapes are split in two files: `ms_annotation.shapes.ttl` keeps every target,
   severity and SHACL-core constraint, and `ms_annotation.rules.shapes.ttl` holds the 26
